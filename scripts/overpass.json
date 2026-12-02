@@ -1,0 +1,7279 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-05-31T22:37:44Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 767962558,
+  "lat": 19.0910470,
+  "lon": 72.8593089,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 40"
+  }
+},
+{
+  "type": "node",
+  "id": 767962559,
+  "lat": 19.0921050,
+  "lon": 72.8587388,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 29"
+  }
+},
+{
+  "type": "node",
+  "id": 767962560,
+  "lat": 19.0916914,
+  "lon": 72.8596955,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 38",
+    "source": "Yahoo"
+  }
+},
+{
+  "type": "node",
+  "id": 767978082,
+  "lat": 19.0922143,
+  "lon": 72.8759461,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay R3"
+  }
+},
+{
+  "type": "node",
+  "id": 767978109,
+  "lat": 19.0925895,
+  "lon": 72.8752809,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay R2"
+  }
+},
+{
+  "type": "node",
+  "id": 767978111,
+  "lat": 19.0922194,
+  "lon": 72.8744144,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay R4"
+  }
+},
+{
+  "type": "node",
+  "id": 767978112,
+  "lat": 19.0940935,
+  "lon": 72.8727615,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V17"
+  }
+},
+{
+  "type": "node",
+  "id": 769195829,
+  "lat": 19.0931316,
+  "lon": 72.8720433,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V15"
+  }
+},
+{
+  "type": "node",
+  "id": 769195830,
+  "lat": 19.0934643,
+  "lon": 72.8725796,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V16"
+  }
+},
+{
+  "type": "node",
+  "id": 769203231,
+  "lat": 19.0930691,
+  "lon": 72.8714607,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V14"
+  }
+},
+{
+  "type": "node",
+  "id": 769203232,
+  "lat": 19.0969014,
+  "lon": 72.8728991,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V5"
+  }
+},
+{
+  "type": "node",
+  "id": 769203233,
+  "lat": 19.0963990,
+  "lon": 72.8723687,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V6"
+  }
+},
+{
+  "type": "node",
+  "id": 769203234,
+  "lat": 19.0957348,
+  "lon": 72.8717229,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V7"
+  }
+},
+{
+  "type": "node",
+  "id": 769203235,
+  "lat": 19.0952363,
+  "lon": 72.8711815,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V8"
+  }
+},
+{
+  "type": "node",
+  "id": 769204179,
+  "lat": 19.0919935,
+  "lon": 72.8598929,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 37"
+  }
+},
+{
+  "type": "node",
+  "id": 769204180,
+  "lat": 19.0923466,
+  "lon": 72.8600968,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 36"
+  }
+},
+{
+  "type": "node",
+  "id": 769204181,
+  "lat": 19.0926576,
+  "lon": 72.8602804,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 35"
+  }
+},
+{
+  "type": "node",
+  "id": 769204182,
+  "lat": 19.0929897,
+  "lon": 72.8604721,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 34"
+  }
+},
+{
+  "type": "node",
+  "id": 769204183,
+  "lat": 19.0908398,
+  "lon": 72.8591895,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 40A"
+  }
+},
+{
+  "type": "node",
+  "id": 958447126,
+  "lat": 19.0916132,
+  "lon": 72.8525777,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "16.71",
+    "ref": "Bay A9"
+  }
+},
+{
+  "type": "node",
+  "id": 958447133,
+  "lat": 19.0916156,
+  "lon": 72.8518153,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A11"
+  }
+},
+{
+  "type": "node",
+  "id": 958447142,
+  "lat": 19.0916154,
+  "lon": 72.8522424,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "17.67",
+    "ref": "Bay A10"
+  }
+},
+{
+  "type": "node",
+  "id": 1028158010,
+  "lat": 19.0941879,
+  "lon": 72.8667317,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay G1",
+    "wpt_description": "G2 to east"
+  }
+},
+{
+  "type": "node",
+  "id": 1028158019,
+  "lat": 19.0946069,
+  "lon": 72.8671375,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay G2"
+  }
+},
+{
+  "type": "node",
+  "id": 1042189251,
+  "lat": 19.0926359,
+  "lon": 72.8579357,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 7"
+  }
+},
+{
+  "type": "node",
+  "id": 1047547150,
+  "lat": 19.0929637,
+  "lon": 72.8581433,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 6"
+  }
+},
+{
+  "type": "node",
+  "id": 1047547157,
+  "lat": 19.0923401,
+  "lon": 72.8577518,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 8"
+  }
+},
+{
+  "type": "node",
+  "id": 1047547163,
+  "lat": 19.0920257,
+  "lon": 72.8575533,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 9"
+  }
+},
+{
+  "type": "node",
+  "id": 1192559682,
+  "lat": 19.0913668,
+  "lon": 72.8594975,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 39",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 1195422419,
+  "lat": 19.0916644,
+  "lon": 72.8584725,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 30"
+  }
+},
+{
+  "type": "node",
+  "id": 1195429276,
+  "lat": 19.0913518,
+  "lon": 72.8571464,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 11"
+  }
+},
+{
+  "type": "node",
+  "id": 1236194052,
+  "lat": 19.0935487,
+  "lon": 72.8585150,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 4"
+  }
+},
+{
+  "type": "node",
+  "id": 1236202569,
+  "lat": 19.0938784,
+  "lon": 72.8587182,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 3"
+  }
+},
+{
+  "type": "node",
+  "id": 1236202570,
+  "lat": 19.0942483,
+  "lon": 72.8589225,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 2"
+  }
+},
+{
+  "type": "node",
+  "id": 1236202571,
+  "lat": 19.0945450,
+  "lon": 72.8591163,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 1"
+  }
+},
+{
+  "type": "node",
+  "id": 1236202572,
+  "lat": 19.0932748,
+  "lon": 72.8583215,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 5"
+  }
+},
+{
+  "type": "node",
+  "id": 1236202573,
+  "lat": 19.0916679,
+  "lon": 72.8573456,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 10"
+  }
+},
+{
+  "type": "node",
+  "id": 1268493581,
+  "lat": 19.0916303,
+  "lon": 72.8539931,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay A6"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622863,
+  "lat": 19.0946453,
+  "lon": 72.8733559,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V18"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622864,
+  "lat": 19.0953438,
+  "lon": 72.8774172,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V25"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622865,
+  "lat": 19.0948669,
+  "lon": 72.8772188,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V24"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622866,
+  "lat": 19.0942128,
+  "lon": 72.8770487,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V23"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622867,
+  "lat": 19.0930944,
+  "lon": 72.8707217,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V13"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622868,
+  "lat": 19.0937849,
+  "lon": 72.8699592,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V11"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622869,
+  "lat": 19.0934738,
+  "lon": 72.8701798,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 12"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622870,
+  "lat": 19.0942757,
+  "lon": 72.8701979,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V10"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622871,
+  "lat": 19.0947921,
+  "lon": 72.8705977,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V9"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622872,
+  "lat": 19.0958336,
+  "lon": 72.8772274,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V26"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622873,
+  "lat": 19.0941035,
+  "lon": 72.8763946,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V22"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622874,
+  "lat": 19.0951220,
+  "lon": 72.8751480,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V20"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622875,
+  "lat": 19.0945538,
+  "lon": 72.8757177,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V21"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622876,
+  "lat": 19.0951812,
+  "lon": 72.8742040,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V19"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622877,
+  "lat": 19.0961470,
+  "lon": 72.8764629,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay V27"
+  }
+},
+{
+  "type": "node",
+  "id": 3815622878,
+  "lat": 19.0969705,
+  "lon": 72.8737908,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "name": "86",
+    "ref": "86"
+  }
+},
+{
+  "type": "node",
+  "id": 4553369900,
+  "lat": 19.0939223,
+  "lon": 72.8598307,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 25"
+  }
+},
+{
+  "type": "node",
+  "id": 4553369901,
+  "lat": 19.0934305,
+  "lon": 72.8595574,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 26"
+  }
+},
+{
+  "type": "node",
+  "id": 4553369902,
+  "lat": 19.0929916,
+  "lon": 72.8592812,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 27"
+  }
+},
+{
+  "type": "node",
+  "id": 4553369903,
+  "lat": 19.0925408,
+  "lon": 72.8590130,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 28"
+  }
+},
+{
+  "type": "node",
+  "id": 4553369904,
+  "lat": 19.0911912,
+  "lon": 72.8581881,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay 31"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058263,
+  "lat": 19.0916079,
+  "lon": 72.8512656,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A12"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058264,
+  "lat": 19.0916326,
+  "lon": 72.8530569,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A8"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058265,
+  "lat": 19.0916375,
+  "lon": 72.8535290,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A7"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058266,
+  "lat": 19.0916529,
+  "lon": 72.8544033,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A5"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058267,
+  "lat": 19.0916631,
+  "lon": 72.8548115,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A4"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058268,
+  "lat": 19.0916633,
+  "lon": 72.8551738,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A3"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058269,
+  "lat": 19.0915871,
+  "lon": 72.8556287,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A2"
+  }
+},
+{
+  "type": "node",
+  "id": 4555058270,
+  "lat": 19.0915896,
+  "lon": 72.8560133,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay A1"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106177,
+  "lat": 19.0911242,
+  "lon": 72.8568250,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 12"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106178,
+  "lat": 19.0916768,
+  "lon": 72.8603507,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 88"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106179,
+  "lat": 19.0914277,
+  "lon": 72.8606331,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 87"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106180,
+  "lat": 19.0911760,
+  "lon": 72.8609116,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 86"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106181,
+  "lat": 19.0914773,
+  "lon": 72.8619715,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 81"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106182,
+  "lat": 19.0910540,
+  "lon": 72.8624183,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 80"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106183,
+  "lat": 19.0917192,
+  "lon": 72.8616755,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 82"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106184,
+  "lat": 19.0919805,
+  "lon": 72.8614055,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 83"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106185,
+  "lat": 19.0922348,
+  "lon": 72.8611254,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 84"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106186,
+  "lat": 19.0924860,
+  "lon": 72.8608465,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay 85"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106187,
+  "lat": 19.0960865,
+  "lon": 72.8687299,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay G5"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106188,
+  "lat": 19.0954159,
+  "lon": 72.8680410,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay G4"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106189,
+  "lat": 19.0949887,
+  "lon": 72.8675642,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay G3"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106190,
+  "lat": 19.0978468,
+  "lon": 72.8726187,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay V4L"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106191,
+  "lat": 19.0978701,
+  "lon": 72.8729884,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay V4"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106192,
+  "lat": 19.0974857,
+  "lon": 72.8728898,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay V4R"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106193,
+  "lat": 19.0969941,
+  "lon": 72.8761528,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay V28"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106194,
+  "lat": 19.0979495,
+  "lon": 72.8763179,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "V29"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106195,
+  "lat": 19.0986261,
+  "lon": 72.8766701,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay V30"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106196,
+  "lat": 19.0993072,
+  "lon": 72.8770759,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay V31"
+  }
+},
+{
+  "type": "node",
+  "id": 4555106197,
+  "lat": 19.0998515,
+  "lon": 72.8774094,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay V32"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175633,
+  "lat": 19.0922852,
+  "lon": 72.8688639,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay S1L"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175634,
+  "lat": 19.0928035,
+  "lon": 72.8683731,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay S2"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175635,
+  "lat": 19.0932585,
+  "lon": 72.8677133,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay S3"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175636,
+  "lat": 19.0949829,
+  "lon": 72.8795814,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay K1"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175637,
+  "lat": 19.0954391,
+  "lon": 72.8797423,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay K2"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175638,
+  "lat": 19.0959359,
+  "lon": 72.8800105,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay K3"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175639,
+  "lat": 19.0966051,
+  "lon": 72.8803110,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay K4"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175640,
+  "lat": 19.0973452,
+  "lon": 72.8801286,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay K5"
+  }
+},
+{
+  "type": "node",
+  "id": 4555175641,
+  "lat": 19.0979028,
+  "lon": 72.8795492,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay K6"
+  }
+},
+{
+  "type": "node",
+  "id": 4711678164,
+  "lat": 19.0925180,
+  "lon": 72.8685742,
+  "tags": {
+    "aeroway": "parking_position",
+    "ele": "29.93",
+    "ref": "Bay S1R"
+  }
+},
+{
+  "type": "node",
+  "id": 4711678165,
+  "lat": 19.0925852,
+  "lon": 72.8744543,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay R5"
+  }
+},
+{
+  "type": "node",
+  "id": 4711678170,
+  "lat": 19.0930794,
+  "lon": 72.8745542,
+  "tags": {
+    "aeroway": "parking_position",
+    "ref": "Bay R1"
+  }
+},
+{
+  "type": "node",
+  "id": 5441737456,
+  "lat": 19.0957244,
+  "lon": 72.8322975,
+  "tags": {
+    "aeroway": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678640,
+  "lat": 19.0917008,
+  "lon": 72.8570474,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 17"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678641,
+  "lat": 19.0915973,
+  "lon": 72.8569848,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 19"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678642,
+  "lat": 19.0916491,
+  "lon": 72.8570161,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 18"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678643,
+  "lat": 19.0917525,
+  "lon": 72.8570788,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 16"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678644,
+  "lat": 19.0918043,
+  "lon": 72.8571101,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 15"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678645,
+  "lat": 19.0919077,
+  "lon": 72.8571728,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 13"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678646,
+  "lat": 19.0919594,
+  "lon": 72.8572041,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 12"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678647,
+  "lat": 19.0920112,
+  "lon": 72.8572354,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 11"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678648,
+  "lat": 19.0920629,
+  "lon": 72.8572668,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 10"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678649,
+  "lat": 19.0918560,
+  "lon": 72.8571414,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 14"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678650,
+  "lat": 19.0915456,
+  "lon": 72.8569534,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 20"
+  }
+},
+{
+  "type": "node",
+  "id": 11069678651,
+  "lat": 19.0921146,
+  "lon": 72.8572981,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "Gate 9"
+  }
+},
+{
+  "type": "node",
+  "id": 12144450994,
+  "lat": 19.0950942,
+  "lon": 72.8763140,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "53"
+  }
+},
+{
+  "type": "node",
+  "id": 12144450995,
+  "lat": 19.0956011,
+  "lon": 72.8731469,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "65"
+  }
+},
+{
+  "type": "node",
+  "id": 12144450996,
+  "lat": 19.0969360,
+  "lon": 72.8753010,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "44"
+  }
+},
+{
+  "type": "node",
+  "id": 12144450997,
+  "lat": 19.0980878,
+  "lon": 72.8756440,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "43"
+  }
+},
+{
+  "type": "node",
+  "id": 12144450998,
+  "lat": 19.0986352,
+  "lon": 72.8760089,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "42"
+  }
+},
+{
+  "type": "node",
+  "id": 12144450999,
+  "lat": 19.0992222,
+  "lon": 72.8764447,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "41"
+  }
+},
+{
+  "type": "node",
+  "id": 12144451000,
+  "lat": 19.0998336,
+  "lon": 72.8768531,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "40"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458801,
+  "lat": 19.0963111,
+  "lon": 72.8754170,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "45"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458803,
+  "lat": 19.0983467,
+  "lon": 72.8731467,
+  "tags": {
+    "aeroway": "gate",
+    "level": "3",
+    "ref": "87"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458804,
+  "lat": 19.0948697,
+  "lon": 72.8727237,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "68"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458805,
+  "lat": 19.0951378,
+  "lon": 72.8725728,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "67"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458806,
+  "lat": 19.0947571,
+  "lon": 72.8721299,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "69"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458807,
+  "lat": 19.0943542,
+  "lon": 72.8714893,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "78"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458808,
+  "lat": 19.0940945,
+  "lon": 72.8711787,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "77"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458809,
+  "lat": 19.0937350,
+  "lon": 72.8712448,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "74"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458810,
+  "lat": 19.0937426,
+  "lon": 72.8715606,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "73"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458811,
+  "lat": 19.0937477,
+  "lon": 72.8717943,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "72"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458812,
+  "lat": 19.0937989,
+  "lon": 72.8721142,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "71"
+  }
+},
+{
+  "type": "node",
+  "id": 12144458813,
+  "lat": 19.0940865,
+  "lon": 72.8722100,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "70"
+  }
+},
+{
+  "type": "node",
+  "id": 13390759571,
+  "lat": 19.0948765,
+  "lon": 72.8765758,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "52"
+  }
+},
+{
+  "type": "node",
+  "id": 13390775548,
+  "lat": 19.0949602,
+  "lon": 72.8766642,
+  "tags": {
+    "aeroway": "gate",
+    "ref": "51"
+  }
+},
+{
+  "type": "node",
+  "id": 13892575897,
+  "lat": 19.0937940,
+  "lon": 72.8710679,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "75"
+  }
+},
+{
+  "type": "node",
+  "id": 13892612150,
+  "lat": 19.0939892,
+  "lon": 72.8711103,
+  "tags": {
+    "aeroway": "gate",
+    "level": "4",
+    "ref": "76"
+  }
+},
+{
+  "type": "way",
+  "id": 14378475,
+  "bounds": {
+    "minlat": 19.0817021,
+    "minlon": 72.8599434,
+    "maxlat": 19.0959931,
+    "maxlon": 72.8754246
+  },
+  "geometry": [
+    { "lat": 19.0817021, "lon": 72.8754246 },
+    { "lat": 19.0829579, "lon": 72.8740643 },
+    { "lat": 19.0859464, "lon": 72.8708270 },
+    { "lat": 19.0863426, "lon": 72.8703978 },
+    { "lat": 19.0865259, "lon": 72.8701993 },
+    { "lat": 19.0868551, "lon": 72.8698426 },
+    { "lat": 19.0871691, "lon": 72.8695024 },
+    { "lat": 19.0874788, "lon": 72.8691670 },
+    { "lat": 19.0876704, "lon": 72.8689594 },
+    { "lat": 19.0886977, "lon": 72.8678466 },
+    { "lat": 19.0895482, "lon": 72.8669253 },
+    { "lat": 19.0898406, "lon": 72.8666085 },
+    { "lat": 19.0898658, "lon": 72.8665812 },
+    { "lat": 19.0903813, "lon": 72.8660199 },
+    { "lat": 19.0906352, "lon": 72.8657477 },
+    { "lat": 19.0911063, "lon": 72.8652374 },
+    { "lat": 19.0913201, "lon": 72.8650057 },
+    { "lat": 19.0916434, "lon": 72.8646555 },
+    { "lat": 19.0920875, "lon": 72.8641744 },
+    { "lat": 19.0929496, "lon": 72.8632405 },
+    { "lat": 19.0946208, "lon": 72.8614301 },
+    { "lat": 19.0951035, "lon": 72.8609072 },
+    { "lat": 19.0952523, "lon": 72.8607459 },
+    { "lat": 19.0954145, "lon": 72.8605702 },
+    { "lat": 19.0955692, "lon": 72.8604027 },
+    { "lat": 19.0957817, "lon": 72.8601724 },
+    { "lat": 19.0958758, "lon": 72.8600705 },
+    { "lat": 19.0959931, "lon": 72.8599434 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "length": "2925",
+    "ref": "14/32",
+    "surface": "asphalt",
+    "width": "46"
+  }
+},
+{
+  "type": "way",
+  "id": 40105193,
+  "bounds": {
+    "minlat": 19.0940069,
+    "minlon": 72.8333032,
+    "maxlat": 19.0999794,
+    "maxlon": 72.8359070
+  },
+  "geometry": [
+    { "lat": 19.0940069, "lon": 72.8359070 },
+    { "lat": 19.0941941, "lon": 72.8358254 },
+    { "lat": 19.0945402, "lon": 72.8356745 },
+    { "lat": 19.0957888, "lon": 72.8351301 },
+    { "lat": 19.0961343, "lon": 72.8349795 },
+    { "lat": 19.0971608, "lon": 72.8345320 },
+    { "lat": 19.0976293, "lon": 72.8343277 },
+    { "lat": 19.0983111, "lon": 72.8340305 },
+    { "lat": 19.0999794, "lon": 72.8333032 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "name": "16/34",
+    "ref": "16/34",
+    "source": "Yahoo",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 40105805,
+  "bounds": {
+    "minlat": 19.0958462,
+    "minlon": 72.8349795,
+    "maxlat": 19.0975761,
+    "maxlon": 72.8384494
+  },
+  "geometry": [
+    { "lat": 19.0961343, "lon": 72.8349795 },
+    { "lat": 19.0960775, "lon": 72.8350364 },
+    { "lat": 19.0960573, "lon": 72.8350653 },
+    { "lat": 19.0960395, "lon": 72.8351042 },
+    { "lat": 19.0960072, "lon": 72.8352416 },
+    { "lat": 19.0958462, "lon": 72.8360534 },
+    { "lat": 19.0958757, "lon": 72.8361069 },
+    { "lat": 19.0959202, "lon": 72.8361605 },
+    { "lat": 19.0960183, "lon": 72.8362355 },
+    { "lat": 19.0963913, "lon": 72.8363585 },
+    { "lat": 19.0964493, "lon": 72.8363826 },
+    { "lat": 19.0965044, "lon": 72.8364257 },
+    { "lat": 19.0968746, "lon": 72.8369306 },
+    { "lat": 19.0969275, "lon": 72.8371404 },
+    { "lat": 19.0969766, "lon": 72.8374320 },
+    { "lat": 19.0969918, "lon": 72.8375226 },
+    { "lat": 19.0970171, "lon": 72.8375793 },
+    { "lat": 19.0971080, "lon": 72.8377828 },
+    { "lat": 19.0972235, "lon": 72.8379473 },
+    { "lat": 19.0975761, "lon": 72.8384494 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "source": "Yahoo"
+  }
+},
+{
+  "type": "way",
+  "id": 40105813,
+  "bounds": {
+    "minlat": 19.0941941,
+    "minlon": 72.8358254,
+    "maxlat": 19.0958462,
+    "maxlon": 72.8364459
+  },
+  "geometry": [
+    { "lat": 19.0941941, "lon": 72.8358254 },
+    { "lat": 19.0943204, "lon": 72.8360533 },
+    { "lat": 19.0944846, "lon": 72.8362324 },
+    { "lat": 19.0946797, "lon": 72.8363729 },
+    { "lat": 19.0947570, "lon": 72.8364117 },
+    { "lat": 19.0948501, "lon": 72.8364424 },
+    { "lat": 19.0949650, "lon": 72.8364459 },
+    { "lat": 19.0955947, "lon": 72.8363514 },
+    { "lat": 19.0956579, "lon": 72.8363319 },
+    { "lat": 19.0957350, "lon": 72.8362848 },
+    { "lat": 19.0957975, "lon": 72.8362213 },
+    { "lat": 19.0958276, "lon": 72.8361530 },
+    { "lat": 19.0958462, "lon": 72.8360534 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "source": "Yahoo"
+  }
+},
+{
+  "type": "way",
+  "id": 40105817,
+  "bounds": {
+    "minlat": 19.0957350,
+    "minlon": 72.8362355,
+    "maxlat": 19.0960183,
+    "maxlon": 72.8362848
+  },
+  "geometry": [
+    { "lat": 19.0957350, "lon": 72.8362848 },
+    { "lat": 19.0960183, "lon": 72.8362355 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "source": "Yahoo"
+  }
+},
+{
+  "type": "way",
+  "id": 40766936,
+  "bounds": {
+    "minlat": 19.0884632,
+    "minlon": 72.8512351,
+    "maxlat": 19.0901607,
+    "maxlon": 72.8518700
+  },
+  "geometry": [
+    { "lat": 19.0884632, "lon": 72.8518700 },
+    { "lat": 19.0884938, "lon": 72.8517231 },
+    { "lat": 19.0885636, "lon": 72.8515859 },
+    { "lat": 19.0887032, "lon": 72.8514236 },
+    { "lat": 19.0888739, "lon": 72.8512986 },
+    { "lat": 19.0890772, "lon": 72.8512402 },
+    { "lat": 19.0893257, "lon": 72.8512401 },
+    { "lat": 19.0894760, "lon": 72.8512401 },
+    { "lat": 19.0896573, "lon": 72.8512401 },
+    { "lat": 19.0898115, "lon": 72.8512417 },
+    { "lat": 19.0900920, "lon": 72.8512365 },
+    { "lat": 19.0901607, "lon": 72.8512351 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40766941,
+  "bounds": {
+    "minlat": 19.0902262,
+    "minlon": 72.8556282,
+    "maxlat": 19.0903813,
+    "maxlon": 72.8660199
+  },
+  "geometry": [
+    { "lat": 19.0902262, "lon": 72.8556282 },
+    { "lat": 19.0902427, "lon": 72.8567346 },
+    { "lat": 19.0902523, "lon": 72.8573802 },
+    { "lat": 19.0902624, "lon": 72.8580557 },
+    { "lat": 19.0902709, "lon": 72.8586269 },
+    { "lat": 19.0902900, "lon": 72.8599026 },
+    { "lat": 19.0903013, "lon": 72.8606589 },
+    { "lat": 19.0903159, "lon": 72.8616370 },
+    { "lat": 19.0903195, "lon": 72.8618812 },
+    { "lat": 19.0903292, "lon": 72.8625335 },
+    { "lat": 19.0903358, "lon": 72.8629759 },
+    { "lat": 19.0903424, "lon": 72.8634162 },
+    { "lat": 19.0903441, "lon": 72.8635295 },
+    { "lat": 19.0903589, "lon": 72.8645227 },
+    { "lat": 19.0903638, "lon": 72.8648481 },
+    { "lat": 19.0903813, "lon": 72.8660199 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N"
+  }
+},
+{
+  "type": "way",
+  "id": 40767982,
+  "bounds": {
+    "minlat": 19.0945129,
+    "minlon": 72.8608011,
+    "maxlat": 19.0946903,
+    "maxlon": 72.8614301
+  },
+  "geometry": [
+    { "lat": 19.0946208, "lon": 72.8614301 },
+    { "lat": 19.0946903, "lon": 72.8612112 },
+    { "lat": 19.0946504, "lon": 72.8609825 },
+    { "lat": 19.0945129, "lon": 72.8608011 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "K3"
+  }
+},
+{
+  "type": "way",
+  "id": 40767985,
+  "bounds": {
+    "minlat": 19.0945129,
+    "minlon": 72.8608011,
+    "maxlat": 19.0951035,
+    "maxlon": 72.8609564
+  },
+  "geometry": [
+    { "lat": 19.0945129, "lon": 72.8608011 },
+    { "lat": 19.0946896, "lon": 72.8609204 },
+    { "lat": 19.0948963, "lon": 72.8609564 },
+    { "lat": 19.0951035, "lon": 72.8609072 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40767987,
+  "bounds": {
+    "minlat": 19.0951610,
+    "minlon": 72.8601589,
+    "maxlat": 19.0957817,
+    "maxlon": 72.8602827
+  },
+  "geometry": [
+    { "lat": 19.0957817, "lon": 72.8601724 },
+    { "lat": 19.0956364, "lon": 72.8602577 },
+    { "lat": 19.0954703, "lon": 72.8602827 },
+    { "lat": 19.0953058, "lon": 72.8602485 },
+    { "lat": 19.0951610, "lon": 72.8601589 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "K1"
+  }
+},
+{
+  "type": "way",
+  "id": 40767989,
+  "bounds": {
+    "minlat": 19.0951610,
+    "minlon": 72.8601589,
+    "maxlat": 19.0953012,
+    "maxlon": 72.8607459
+  },
+  "geometry": [
+    { "lat": 19.0951610, "lon": 72.8601589 },
+    { "lat": 19.0952680, "lon": 72.8603365 },
+    { "lat": 19.0953012, "lon": 72.8605441 },
+    { "lat": 19.0952523, "lon": 72.8607459 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40767993,
+  "bounds": {
+    "minlat": 19.0903358,
+    "minlon": 72.8629759,
+    "maxlat": 19.0957202,
+    "maxlon": 72.8703860
+  },
+  "geometry": [
+    { "lat": 19.0903358, "lon": 72.8629759 },
+    { "lat": 19.0903746, "lon": 72.8631051 },
+    { "lat": 19.0904417, "lon": 72.8632097 },
+    { "lat": 19.0907939, "lon": 72.8636148 },
+    { "lat": 19.0912373, "lon": 72.8641527 },
+    { "lat": 19.0916434, "lon": 72.8646555 },
+    { "lat": 19.0919821, "lon": 72.8650541 },
+    { "lat": 19.0922003, "lon": 72.8653192 },
+    { "lat": 19.0925617, "lon": 72.8657582 },
+    { "lat": 19.0930270, "lon": 72.8663078 },
+    { "lat": 19.0935894, "lon": 72.8669733 },
+    { "lat": 19.0939760, "lon": 72.8674330 },
+    { "lat": 19.0942417, "lon": 72.8677488 },
+    { "lat": 19.0942881, "lon": 72.8678064 },
+    { "lat": 19.0946683, "lon": 72.8682783 },
+    { "lat": 19.0956708, "lon": 72.8694455 },
+    { "lat": 19.0957089, "lon": 72.8695434 },
+    { "lat": 19.0957202, "lon": 72.8696207 },
+    { "lat": 19.0956847, "lon": 72.8697663 },
+    { "lat": 19.0956162, "lon": 72.8698870 },
+    { "lat": 19.0955098, "lon": 72.8700158 },
+    { "lat": 19.0954768, "lon": 72.8701419 },
+    { "lat": 19.0954844, "lon": 72.8702652 },
+    { "lat": 19.0955225, "lon": 72.8703860 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40768002,
+  "bounds": {
+    "minlat": 19.0885701,
+    "minlon": 72.8594290,
+    "maxlat": 19.0903159,
+    "maxlon": 72.8616370
+  },
+  "geometry": [
+    { "lat": 19.0885701, "lon": 72.8594290 },
+    { "lat": 19.0886726, "lon": 72.8595533 },
+    { "lat": 19.0888192, "lon": 72.8597312 },
+    { "lat": 19.0891872, "lon": 72.8601662 },
+    { "lat": 19.0892206, "lon": 72.8602057 },
+    { "lat": 19.0894503, "lon": 72.8605202 },
+    { "lat": 19.0896655, "lon": 72.8607574 },
+    { "lat": 19.0897389, "lon": 72.8608384 },
+    { "lat": 19.0901813, "lon": 72.8613721 },
+    { "lat": 19.0902605, "lon": 72.8614837 },
+    { "lat": 19.0903159, "lon": 72.8616370 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40768276,
+  "bounds": {
+    "minlat": 19.0913201,
+    "minlon": 72.8648686,
+    "maxlat": 19.0919821,
+    "maxlon": 72.8650541
+  },
+  "geometry": [
+    { "lat": 19.0913201, "lon": 72.8650057 },
+    { "lat": 19.0914360, "lon": 72.8649076 },
+    { "lat": 19.0915824, "lon": 72.8648686 },
+    { "lat": 19.0917328, "lon": 72.8648818 },
+    { "lat": 19.0918711, "lon": 72.8649459 },
+    { "lat": 19.0919821, "lon": 72.8650541 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40769961,
+  "bounds": {
+    "minlat": 19.0873358,
+    "minlon": 72.8576507,
+    "maxlat": 19.0886551,
+    "maxlon": 72.8666905
+  },
+  "geometry": [
+    { "lat": 19.0886551, "lon": 72.8652888 },
+    { "lat": 19.0884956, "lon": 72.8654594 },
+    { "lat": 19.0879732, "lon": 72.8660183 },
+    { "lat": 19.0877848, "lon": 72.8662198 },
+    { "lat": 19.0873447, "lon": 72.8666905 },
+    { "lat": 19.0873358, "lon": 72.8659656 },
+    { "lat": 19.0874166, "lon": 72.8656679 },
+    { "lat": 19.0874482, "lon": 72.8654311 },
+    { "lat": 19.0873381, "lon": 72.8598500 },
+    { "lat": 19.0876351, "lon": 72.8593329 },
+    { "lat": 19.0877878, "lon": 72.8590858 },
+    { "lat": 19.0880050, "lon": 72.8587346 },
+    { "lat": 19.0882215, "lon": 72.8583454 },
+    { "lat": 19.0884793, "lon": 72.8578820 },
+    { "lat": 19.0885217, "lon": 72.8577796 },
+    { "lat": 19.0885482, "lon": 72.8576507 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40772723,
+  "bounds": {
+    "minlat": 19.0973998,
+    "minlon": 72.8582494,
+    "maxlat": 19.0994072,
+    "maxlon": 72.8602369
+  },
+  "geometry": [
+    { "lat": 19.0973998, "lon": 72.8584140 },
+    { "lat": 19.0975679, "lon": 72.8582972 },
+    { "lat": 19.0977648, "lon": 72.8582494 },
+    { "lat": 19.0980396, "lon": 72.8582730 },
+    { "lat": 19.0982910, "lon": 72.8584342 },
+    { "lat": 19.0984292, "lon": 72.8585674 },
+    { "lat": 19.0985382, "lon": 72.8586726 },
+    { "lat": 19.0989564, "lon": 72.8592429 },
+    { "lat": 19.0992247, "lon": 72.8598345 },
+    { "lat": 19.0994072, "lon": 72.8602369 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40809386,
+  "bounds": {
+    "minlat": 19.0957125,
+    "minlon": 72.8326863,
+    "maxlat": 19.0976293,
+    "maxlon": 72.8343277
+  },
+  "geometry": [
+    { "lat": 19.0976293, "lon": 72.8343277 },
+    { "lat": 19.0974507, "lon": 72.8343202 },
+    { "lat": 19.0973736, "lon": 72.8343071 },
+    { "lat": 19.0973220, "lon": 72.8342874 },
+    { "lat": 19.0972555, "lon": 72.8342454 },
+    { "lat": 19.0963992, "lon": 72.8333706 },
+    { "lat": 19.0962486, "lon": 72.8332198 },
+    { "lat": 19.0961153, "lon": 72.8330863 },
+    { "lat": 19.0960008, "lon": 72.8329758 },
+    { "lat": 19.0958918, "lon": 72.8328650 },
+    { "lat": 19.0957125, "lon": 72.8326863 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40809387,
+  "bounds": {
+    "minlat": 19.0971608,
+    "minlon": 72.8342454,
+    "maxlat": 19.0972573,
+    "maxlon": 72.8345320
+  },
+  "geometry": [
+    { "lat": 19.0971608, "lon": 72.8345320 },
+    { "lat": 19.0972080, "lon": 72.8344645 },
+    { "lat": 19.0972385, "lon": 72.8344015 },
+    { "lat": 19.0972573, "lon": 72.8343227 },
+    { "lat": 19.0972555, "lon": 72.8342454 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40809392,
+  "bounds": {
+    "minlat": 19.0949338,
+    "minlon": 72.8297506,
+    "maxlat": 19.0979696,
+    "maxlon": 72.8320391
+  },
+  "geometry": [
+    { "lat": 19.0979696, "lon": 72.8320391 },
+    { "lat": 19.0979290, "lon": 72.8319889 },
+    { "lat": 19.0978629, "lon": 72.8319493 },
+    { "lat": 19.0974731, "lon": 72.8317193 },
+    { "lat": 19.0973084, "lon": 72.8316342 },
+    { "lat": 19.0968570, "lon": 72.8313731 },
+    { "lat": 19.0964421, "lon": 72.8311010 },
+    { "lat": 19.0950672, "lon": 72.8302164 },
+    { "lat": 19.0950358, "lon": 72.8301783 },
+    { "lat": 19.0950143, "lon": 72.8301354 },
+    { "lat": 19.0949338, "lon": 72.8297506 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "width": "14"
+  }
+},
+{
+  "type": "way",
+  "id": 40809496,
+  "bounds": {
+    "minlat": 19.0974731,
+    "minlon": 72.8313699,
+    "maxlat": 19.0978549,
+    "maxlon": 72.8317252
+  },
+  "geometry": [
+    { "lat": 19.0978549, "lon": 72.8313699 },
+    { "lat": 19.0978518, "lon": 72.8314483 },
+    { "lat": 19.0978331, "lon": 72.8315218 },
+    { "lat": 19.0978074, "lon": 72.8315784 },
+    { "lat": 19.0977690, "lon": 72.8316337 },
+    { "lat": 19.0976841, "lon": 72.8316909 },
+    { "lat": 19.0975893, "lon": 72.8317252 },
+    { "lat": 19.0974731, "lon": 72.8317193 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "width": "14"
+  }
+},
+{
+  "type": "way",
+  "id": 40809942,
+  "bounds": {
+    "minlat": 19.0924012,
+    "minlon": 72.8349356,
+    "maxlat": 19.0945402,
+    "maxlon": 72.8356745
+  },
+  "geometry": [
+    { "lat": 19.0945402, "lon": 72.8356745 },
+    { "lat": 19.0938685, "lon": 72.8350216 },
+    { "lat": 19.0937786, "lon": 72.8349620 },
+    { "lat": 19.0936710, "lon": 72.8349356 },
+    { "lat": 19.0935340, "lon": 72.8349371 },
+    { "lat": 19.0933199, "lon": 72.8349403 },
+    { "lat": 19.0924012, "lon": 72.8349586 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40810640,
+  "bounds": {
+    "minlat": 19.0984821,
+    "minlon": 72.8350418,
+    "maxlat": 19.1002451,
+    "maxlon": 72.8364241
+  },
+  "geometry": [
+    { "lat": 19.0984821, "lon": 72.8350418 },
+    { "lat": 19.0984993, "lon": 72.8350727 },
+    { "lat": 19.0985158, "lon": 72.8350934 },
+    { "lat": 19.1002451, "lon": 72.8364241 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40812957,
+  "bounds": {
+    "minlat": 19.0903846,
+    "minlon": 72.8582998,
+    "maxlat": 19.0909558,
+    "maxlon": 72.8586475
+  },
+  "geometry": [
+    { "lat": 19.0909558, "lon": 72.8586475 },
+    { "lat": 19.0908396, "lon": 72.8585767 },
+    { "lat": 19.0907063, "lon": 72.8584956 },
+    { "lat": 19.0905841, "lon": 72.8584212 },
+    { "lat": 19.0903846, "lon": 72.8582998 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 40812959,
+  "bounds": {
+    "minlat": 19.0902709,
+    "minlon": 72.8584212,
+    "maxlat": 19.0905841,
+    "maxlon": 72.8586269
+  },
+  "geometry": [
+    { "lat": 19.0902709, "lon": 72.8586269 },
+    { "lat": 19.0903389, "lon": 72.8585037 },
+    { "lat": 19.0904531, "lon": 72.8584274 },
+    { "lat": 19.0905841, "lon": 72.8584212 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 59395088,
+  "bounds": {
+    "minlat": 19.0905782,
+    "minlon": 72.8573830,
+    "maxlat": 19.0938070,
+    "maxlon": 72.8593764
+  },
+  "geometry": [
+    { "lat": 19.0938070, "lon": 72.8593764 },
+    { "lat": 19.0937655, "lon": 72.8593508 },
+    { "lat": 19.0912620, "lon": 72.8578052 },
+    { "lat": 19.0906970, "lon": 72.8574563 },
+    { "lat": 19.0905782, "lon": 72.8573830 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "K1"
+  }
+},
+{
+  "type": "way",
+  "id": 59395091,
+  "bounds": {
+    "minlat": 19.0909558,
+    "minlon": 72.8586475,
+    "maxlat": 19.0934285,
+    "maxlon": 72.8601528
+  },
+  "geometry": [
+    { "lat": 19.0934285, "lon": 72.8601528 },
+    { "lat": 19.0933889, "lon": 72.8601287 },
+    { "lat": 19.0925792, "lon": 72.8596358 },
+    { "lat": 19.0912917, "lon": 72.8588520 },
+    { "lat": 19.0909558, "lon": 72.8586475 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "K3"
+  }
+},
+{
+  "type": "way",
+  "id": 59396139,
+  "bounds": {
+    "minlat": 19.0888512,
+    "minlon": 72.8791783,
+    "maxlat": 19.0905713,
+    "maxlon": 72.8805284
+  },
+  "geometry": [
+    { "lat": 19.0905713, "lon": 72.8800684 },
+    { "lat": 19.0905575, "lon": 72.8802292 },
+    { "lat": 19.0904548, "lon": 72.8804143 },
+    { "lat": 19.0903166, "lon": 72.8804894 },
+    { "lat": 19.0898651, "lon": 72.8805173 },
+    { "lat": 19.0897334, "lon": 72.8805239 },
+    { "lat": 19.0896427, "lon": 72.8805284 },
+    { "lat": 19.0895736, "lon": 72.8804885 },
+    { "lat": 19.0895102, "lon": 72.8804389 },
+    { "lat": 19.0894291, "lon": 72.8803450 },
+    { "lat": 19.0889982, "lon": 72.8795886 },
+    { "lat": 19.0889019, "lon": 72.8793606 },
+    { "lat": 19.0888512, "lon": 72.8791783 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N1"
+  }
+},
+{
+  "type": "way",
+  "id": 61569812,
+  "bounds": {
+    "minlat": 19.0888259,
+    "minlon": 72.8774491,
+    "maxlat": 19.0905400,
+    "maxlon": 72.8780730
+  },
+  "geometry": [
+    { "lat": 19.0905400, "lon": 72.8780730 },
+    { "lat": 19.0901693, "lon": 72.8780721 },
+    { "lat": 19.0898271, "lon": 72.8780713 },
+    { "lat": 19.0897000, "lon": 72.8780710 },
+    { "lat": 19.0894900, "lon": 72.8780705 },
+    { "lat": 19.0893328, "lon": 72.8780571 },
+    { "lat": 19.0892010, "lon": 72.8780141 },
+    { "lat": 19.0890337, "lon": 72.8778854 },
+    { "lat": 19.0889019, "lon": 72.8777164 },
+    { "lat": 19.0888259, "lon": 72.8774491 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N3"
+  }
+},
+{
+  "type": "way",
+  "id": 61569813,
+  "bounds": {
+    "minlat": 19.0914556,
+    "minlon": 72.8512913,
+    "maxlat": 19.0941563,
+    "maxlon": 72.8580062
+  },
+  "geometry": [
+    { "lat": 19.0940676, "lon": 72.8573645 },
+    { "lat": 19.0941563, "lon": 72.8571787 },
+    { "lat": 19.0941119, "lon": 72.8571399 },
+    { "lat": 19.0941370, "lon": 72.8570584 },
+    { "lat": 19.0937736, "lon": 72.8568159 },
+    { "lat": 19.0931215, "lon": 72.8563807 },
+    { "lat": 19.0928710, "lon": 72.8562135 },
+    { "lat": 19.0927963, "lon": 72.8561848 },
+    { "lat": 19.0926051, "lon": 72.8560639 },
+    { "lat": 19.0923409, "lon": 72.8559184 },
+    { "lat": 19.0924215, "lon": 72.8557742 },
+    { "lat": 19.0924006, "lon": 72.8536742 },
+    { "lat": 19.0928825, "lon": 72.8536639 },
+    { "lat": 19.0928670, "lon": 72.8528475 },
+    { "lat": 19.0928397, "lon": 72.8528481 },
+    { "lat": 19.0928381, "lon": 72.8527597 },
+    { "lat": 19.0926304, "lon": 72.8527641 },
+    { "lat": 19.0926313, "lon": 72.8528090 },
+    { "lat": 19.0925305, "lon": 72.8528111 },
+    { "lat": 19.0925288, "lon": 72.8527215 },
+    { "lat": 19.0922694, "lon": 72.8527271 },
+    { "lat": 19.0922722, "lon": 72.8528727 },
+    { "lat": 19.0921015, "lon": 72.8528763 },
+    { "lat": 19.0920927, "lon": 72.8524132 },
+    { "lat": 19.0921514, "lon": 72.8524044 },
+    { "lat": 19.0921400, "lon": 72.8512967 },
+    { "lat": 19.0919017, "lon": 72.8512926 },
+    { "lat": 19.0917446, "lon": 72.8512913 },
+    { "lat": 19.0917446, "lon": 72.8513570 },
+    { "lat": 19.0919233, "lon": 72.8513651 },
+    { "lat": 19.0919199, "lon": 72.8518158 },
+    { "lat": 19.0917223, "lon": 72.8518200 },
+    { "lat": 19.0917240, "lon": 72.8519088 },
+    { "lat": 19.0919167, "lon": 72.8519047 },
+    { "lat": 19.0919250, "lon": 72.8523420 },
+    { "lat": 19.0917430, "lon": 72.8523458 },
+    { "lat": 19.0917443, "lon": 72.8524159 },
+    { "lat": 19.0919775, "lon": 72.8524109 },
+    { "lat": 19.0919864, "lon": 72.8528774 },
+    { "lat": 19.0917431, "lon": 72.8528826 },
+    { "lat": 19.0917445, "lon": 72.8529525 },
+    { "lat": 19.0919984, "lon": 72.8529471 },
+    { "lat": 19.0920065, "lon": 72.8533764 },
+    { "lat": 19.0917583, "lon": 72.8533817 },
+    { "lat": 19.0917600, "lon": 72.8534674 },
+    { "lat": 19.0920052, "lon": 72.8534621 },
+    { "lat": 19.0920221, "lon": 72.8538300 },
+    { "lat": 19.0918130, "lon": 72.8538407 },
+    { "lat": 19.0918193, "lon": 72.8538957 },
+    { "lat": 19.0920208, "lon": 72.8538863 },
+    { "lat": 19.0920182, "lon": 72.8541606 },
+    { "lat": 19.0918211, "lon": 72.8541661 },
+    { "lat": 19.0918216, "lon": 72.8542114 },
+    { "lat": 19.0920178, "lon": 72.8542028 },
+    { "lat": 19.0920264, "lon": 72.8545813 },
+    { "lat": 19.0918108, "lon": 72.8545853 },
+    { "lat": 19.0918108, "lon": 72.8546519 },
+    { "lat": 19.0920278, "lon": 72.8546444 },
+    { "lat": 19.0920362, "lon": 72.8550123 },
+    { "lat": 19.0918301, "lon": 72.8550231 },
+    { "lat": 19.0918340, "lon": 72.8550707 },
+    { "lat": 19.0920374, "lon": 72.8550653 },
+    { "lat": 19.0920442, "lon": 72.8553645 },
+    { "lat": 19.0918325, "lon": 72.8553768 },
+    { "lat": 19.0918344, "lon": 72.8554231 },
+    { "lat": 19.0920452, "lon": 72.8554080 },
+    { "lat": 19.0920524, "lon": 72.8557242 },
+    { "lat": 19.0918217, "lon": 72.8557322 },
+    { "lat": 19.0918211, "lon": 72.8557798 },
+    { "lat": 19.0920534, "lon": 72.8557678 },
+    { "lat": 19.0920290, "lon": 72.8559319 },
+    { "lat": 19.0914556, "lon": 72.8569373 },
+    { "lat": 19.0925639, "lon": 72.8576280 },
+    { "lat": 19.0926019, "lon": 72.8575496 },
+    { "lat": 19.0926571, "lon": 72.8575811 },
+    { "lat": 19.0926393, "lon": 72.8576133 },
+    { "lat": 19.0929669, "lon": 72.8578144 },
+    { "lat": 19.0929853, "lon": 72.8577889 },
+    { "lat": 19.0933015, "lon": 72.8579955 },
+    { "lat": 19.0933965, "lon": 72.8578392 },
+    { "lat": 19.0937197, "lon": 72.8580062 },
+    { "lat": 19.0938642, "lon": 72.8577132 },
+    { "lat": 19.0939719, "lon": 72.8575294 },
+    { "lat": 19.0940049, "lon": 72.8575549 },
+    { "lat": 19.0940980, "lon": 72.8573866 },
+    { "lat": 19.0940676, "lon": 72.8573645 }
+  ],
+  "tags": {
+    "aeroway": "terminal",
+    "alt_name": "SantaCruz",
+    "building": "transportation",
+    "description": "domestic terminal",
+    "layer": "1",
+    "name": "Terminal 1",
+    "name:zh": "1号航站楼",
+    "wheelchair": "yes",
+    "wikidata": "Q57418742"
+  }
+},
+{
+  "type": "way",
+  "id": 107577174,
+  "bounds": {
+    "minlat": 19.0807355,
+    "minlon": 72.8702757,
+    "maxlat": 19.0887250,
+    "maxlon": 72.8770468
+  },
+  "geometry": [
+    { "lat": 19.0807876, "lon": 72.8764250 },
+    { "lat": 19.0807469, "lon": 72.8765213 },
+    { "lat": 19.0807355, "lon": 72.8766063 },
+    { "lat": 19.0807413, "lon": 72.8766956 },
+    { "lat": 19.0807531, "lon": 72.8767942 },
+    { "lat": 19.0807955, "lon": 72.8768820 },
+    { "lat": 19.0808538, "lon": 72.8769662 },
+    { "lat": 19.0809456, "lon": 72.8770278 },
+    { "lat": 19.0810279, "lon": 72.8770448 },
+    { "lat": 19.0811299, "lon": 72.8770468 },
+    { "lat": 19.0812994, "lon": 72.8770349 },
+    { "lat": 19.0814898, "lon": 72.8769947 },
+    { "lat": 19.0816576, "lon": 72.8769301 },
+    { "lat": 19.0817469, "lon": 72.8768851 },
+    { "lat": 19.0820007, "lon": 72.8767545 },
+    { "lat": 19.0821725, "lon": 72.8766673 },
+    { "lat": 19.0829410, "lon": 72.8762081 },
+    { "lat": 19.0836311, "lon": 72.8758326 },
+    { "lat": 19.0844902, "lon": 72.8749079 },
+    { "lat": 19.0846071, "lon": 72.8747793 },
+    { "lat": 19.0855977, "lon": 72.8736890 },
+    { "lat": 19.0863042, "lon": 72.8729119 },
+    { "lat": 19.0863748, "lon": 72.8728241 },
+    { "lat": 19.0869533, "lon": 72.8721970 },
+    { "lat": 19.0873566, "lon": 72.8717668 },
+    { "lat": 19.0876677, "lon": 72.8714350 },
+    { "lat": 19.0879017, "lon": 72.8711854 },
+    { "lat": 19.0881587, "lon": 72.8709113 },
+    { "lat": 19.0887250, "lon": 72.8702757 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "E1"
+  }
+},
+{
+  "type": "way",
+  "id": 111312516,
+  "bounds": {
+    "minlat": 19.0951035,
+    "minlon": 72.8598060,
+    "maxlat": 19.0981984,
+    "maxlon": 72.8609072
+  },
+  "geometry": [
+    { "lat": 19.0951035, "lon": 72.8609072 },
+    { "lat": 19.0955095, "lon": 72.8607427 },
+    { "lat": 19.0958304, "lon": 72.8605589 },
+    { "lat": 19.0958927, "lon": 72.8605314 },
+    { "lat": 19.0961206, "lon": 72.8604114 },
+    { "lat": 19.0965713, "lon": 72.8602354 },
+    { "lat": 19.0969931, "lon": 72.8601241 },
+    { "lat": 19.0972223, "lon": 72.8600636 },
+    { "lat": 19.0981984, "lon": 72.8598060 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "E8"
+  }
+},
+{
+  "type": "way",
+  "id": 111312517,
+  "bounds": {
+    "minlat": 19.0980080,
+    "minlon": 72.8575811,
+    "maxlat": 19.0991430,
+    "maxlon": 72.8598060
+  },
+  "geometry": [
+    { "lat": 19.0981984, "lon": 72.8598060 },
+    { "lat": 19.0983218, "lon": 72.8597587 },
+    { "lat": 19.0986952, "lon": 72.8595541 },
+    { "lat": 19.0989564, "lon": 72.8592429 },
+    { "lat": 19.0990923, "lon": 72.8588709 },
+    { "lat": 19.0991430, "lon": 72.8583988 },
+    { "lat": 19.0990417, "lon": 72.8580019 },
+    { "lat": 19.0990003, "lon": 72.8579483 },
+    { "lat": 19.0988592, "lon": 72.8577658 },
+    { "lat": 19.0986665, "lon": 72.8576263 },
+    { "lat": 19.0984955, "lon": 72.8575811 },
+    { "lat": 19.0982598, "lon": 72.8575999 },
+    { "lat": 19.0980080, "lon": 72.8577453 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "E10"
+  }
+},
+{
+  "type": "way",
+  "id": 123268601,
+  "bounds": {
+    "minlat": 19.0974334,
+    "minlon": 72.8289014,
+    "maxlat": 19.0983034,
+    "maxlon": 72.8339855
+  },
+  "geometry": [
+    { "lat": 19.0983034, "lon": 72.8339855 },
+    { "lat": 19.0979696, "lon": 72.8320391 },
+    { "lat": 19.0978549, "lon": 72.8313699 },
+    { "lat": 19.0974334, "lon": 72.8289014 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "name": "08/26",
+    "ref": "08/26",
+    "source": "Yahoo",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 256709170,
+  "bounds": {
+    "minlat": 19.0802108,
+    "minlon": 72.8713277,
+    "maxlat": 19.0822390,
+    "maxlon": 72.8761752
+  },
+  "geometry": [
+    { "lat": 19.0810863, "lon": 72.8760989 },
+    { "lat": 19.0809890, "lon": 72.8761404 },
+    { "lat": 19.0809158, "lon": 72.8761621 },
+    { "lat": 19.0808590, "lon": 72.8761750 },
+    { "lat": 19.0807803, "lon": 72.8761752 },
+    { "lat": 19.0806920, "lon": 72.8761675 },
+    { "lat": 19.0805812, "lon": 72.8761067 },
+    { "lat": 19.0803996, "lon": 72.8759232 },
+    { "lat": 19.0802517, "lon": 72.8757054 },
+    { "lat": 19.0802259, "lon": 72.8755816 },
+    { "lat": 19.0802108, "lon": 72.8754542 },
+    { "lat": 19.0802435, "lon": 72.8752936 },
+    { "lat": 19.0809044, "lon": 72.8737024 },
+    { "lat": 19.0809607, "lon": 72.8735987 },
+    { "lat": 19.0813584, "lon": 72.8731644 },
+    { "lat": 19.0814364, "lon": 72.8730741 },
+    { "lat": 19.0822390, "lon": 72.8713277 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 257481859,
+  "bounds": {
+    "minlat": 19.0887250,
+    "minlon": 72.8662985,
+    "maxlat": 19.0925089,
+    "maxlon": 72.8702757
+  },
+  "geometry": [
+    { "lat": 19.0925089, "lon": 72.8662985 },
+    { "lat": 19.0915481, "lon": 72.8672853 },
+    { "lat": 19.0913961, "lon": 72.8674033 },
+    { "lat": 19.0912921, "lon": 72.8675348 },
+    { "lat": 19.0912255, "lon": 72.8676839 },
+    { "lat": 19.0911079, "lon": 72.8678187 },
+    { "lat": 19.0908483, "lon": 72.8681003 },
+    { "lat": 19.0906346, "lon": 72.8683396 },
+    { "lat": 19.0905565, "lon": 72.8684273 },
+    { "lat": 19.0904874, "lon": 72.8684802 },
+    { "lat": 19.0904124, "lon": 72.8685190 },
+    { "lat": 19.0903530, "lon": 72.8685567 },
+    { "lat": 19.0902858, "lon": 72.8686089 },
+    { "lat": 19.0898382, "lon": 72.8690833 },
+    { "lat": 19.0898095, "lon": 72.8691146 },
+    { "lat": 19.0895814, "lon": 72.8693671 },
+    { "lat": 19.0890188, "lon": 72.8699898 },
+    { "lat": 19.0889193, "lon": 72.8700866 },
+    { "lat": 19.0887250, "lon": 72.8702757 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 259335432,
+  "bounds": {
+    "minlat": 19.0910734,
+    "minlon": 72.8662632,
+    "maxlat": 19.1000697,
+    "maxlon": 72.8802106
+  },
+  "geometry": [
+    { "lat": 19.0952248, "lon": 72.8768021 },
+    { "lat": 19.0950992, "lon": 72.8767803 },
+    { "lat": 19.0949192, "lon": 72.8765952 },
+    { "lat": 19.0948977, "lon": 72.8764638 },
+    { "lat": 19.0949047, "lon": 72.8763268 },
+    { "lat": 19.0949649, "lon": 72.8761956 },
+    { "lat": 19.0953856, "lon": 72.8756659 },
+    { "lat": 19.0956632, "lon": 72.8752890 },
+    { "lat": 19.0957321, "lon": 72.8751231 },
+    { "lat": 19.0958263, "lon": 72.8747918 },
+    { "lat": 19.0958456, "lon": 72.8744744 },
+    { "lat": 19.0957858, "lon": 72.8741494 },
+    { "lat": 19.0956878, "lon": 72.8738935 },
+    { "lat": 19.0955713, "lon": 72.8736951 },
+    { "lat": 19.0953418, "lon": 72.8734219 },
+    { "lat": 19.0949676, "lon": 72.8729787 },
+    { "lat": 19.0945941, "lon": 72.8725540 },
+    { "lat": 19.0945271, "lon": 72.8724766 },
+    { "lat": 19.0944764, "lon": 72.8724356 },
+    { "lat": 19.0943968, "lon": 72.8724177 },
+    { "lat": 19.0942134, "lon": 72.8724190 },
+    { "lat": 19.0939855, "lon": 72.8723939 },
+    { "lat": 19.0938909, "lon": 72.8723304 },
+    { "lat": 19.0938349, "lon": 72.8722820 },
+    { "lat": 19.0937810, "lon": 72.8722092 },
+    { "lat": 19.0937199, "lon": 72.8720921 },
+    { "lat": 19.0936987, "lon": 72.8719831 },
+    { "lat": 19.0936983, "lon": 72.8719436 },
+    { "lat": 19.0936895, "lon": 72.8710875 },
+    { "lat": 19.0937258, "lon": 72.8709114 },
+    { "lat": 19.0937847, "lon": 72.8708359 },
+    { "lat": 19.0939029, "lon": 72.8707313 },
+    { "lat": 19.0939624, "lon": 72.8707222 },
+    { "lat": 19.0941246, "lon": 72.8707591 },
+    { "lat": 19.0942075, "lon": 72.8708242 },
+    { "lat": 19.0949689, "lon": 72.8716988 },
+    { "lat": 19.0950160, "lon": 72.8717736 },
+    { "lat": 19.0950407, "lon": 72.8718550 },
+    { "lat": 19.0951252, "lon": 72.8720282 },
+    { "lat": 19.0958841, "lon": 72.8729247 },
+    { "lat": 19.0960130, "lon": 72.8730234 },
+    { "lat": 19.0961129, "lon": 72.8730211 },
+    { "lat": 19.0962252, "lon": 72.8729753 },
+    { "lat": 19.0963419, "lon": 72.8729905 },
+    { "lat": 19.0964729, "lon": 72.8730703 },
+    { "lat": 19.0965532, "lon": 72.8732422 },
+    { "lat": 19.0966332, "lon": 72.8733733 },
+    { "lat": 19.0967148, "lon": 72.8734479 },
+    { "lat": 19.0968471, "lon": 72.8735354 },
+    { "lat": 19.0969866, "lon": 72.8735658 },
+    { "lat": 19.0971895, "lon": 72.8735589 },
+    { "lat": 19.0974227, "lon": 72.8735180 },
+    { "lat": 19.0976894, "lon": 72.8734172 },
+    { "lat": 19.0978669, "lon": 72.8733068 },
+    { "lat": 19.0984727, "lon": 72.8728522 },
+    { "lat": 19.0973651, "lon": 72.8708225 },
+    { "lat": 19.0960739, "lon": 72.8693015 },
+    { "lat": 19.0965842, "lon": 72.8688426 },
+    { "lat": 19.0966092, "lon": 72.8688077 },
+    { "lat": 19.0966110, "lon": 72.8687624 },
+    { "lat": 19.0966007, "lon": 72.8687001 },
+    { "lat": 19.0965687, "lon": 72.8686283 },
+    { "lat": 19.0953682, "lon": 72.8671939 },
+    { "lat": 19.0951427, "lon": 72.8671968 },
+    { "lat": 19.0943916, "lon": 72.8662632 },
+    { "lat": 19.0937747, "lon": 72.8668180 },
+    { "lat": 19.0937046, "lon": 72.8667366 },
+    { "lat": 19.0933889, "lon": 72.8670238 },
+    { "lat": 19.0933219, "lon": 72.8672715 },
+    { "lat": 19.0919255, "lon": 72.8688326 },
+    { "lat": 19.0925014, "lon": 72.8694116 },
+    { "lat": 19.0923184, "lon": 72.8696050 },
+    { "lat": 19.0917818, "lon": 72.8696184 },
+    { "lat": 19.0914314, "lon": 72.8696187 },
+    { "lat": 19.0912113, "lon": 72.8696260 },
+    { "lat": 19.0912522, "lon": 72.8712947 },
+    { "lat": 19.0910734, "lon": 72.8722447 },
+    { "lat": 19.0910907, "lon": 72.8729705 },
+    { "lat": 19.0911470, "lon": 72.8731365 },
+    { "lat": 19.0918857, "lon": 72.8731249 },
+    { "lat": 19.0918789, "lon": 72.8741580 },
+    { "lat": 19.0918773, "lon": 72.8743889 },
+    { "lat": 19.0916134, "lon": 72.8743780 },
+    { "lat": 19.0916102, "lon": 72.8740984 },
+    { "lat": 19.0911292, "lon": 72.8741050 },
+    { "lat": 19.0911190, "lon": 72.8749005 },
+    { "lat": 19.0912854, "lon": 72.8757524 },
+    { "lat": 19.0913072, "lon": 72.8766599 },
+    { "lat": 19.0911887, "lon": 72.8775813 },
+    { "lat": 19.0911328, "lon": 72.8777244 },
+    { "lat": 19.0911268, "lon": 72.8783606 },
+    { "lat": 19.0911789, "lon": 72.8784724 },
+    { "lat": 19.0915856, "lon": 72.8784703 },
+    { "lat": 19.0916664, "lon": 72.8778861 },
+    { "lat": 19.0917507, "lon": 72.8777969 },
+    { "lat": 19.0918688, "lon": 72.8777503 },
+    { "lat": 19.0926755, "lon": 72.8776822 },
+    { "lat": 19.0933391, "lon": 72.8778375 },
+    { "lat": 19.0935556, "lon": 72.8779149 },
+    { "lat": 19.0937555, "lon": 72.8780270 },
+    { "lat": 19.0947592, "lon": 72.8786798 },
+    { "lat": 19.0947752, "lon": 72.8791632 },
+    { "lat": 19.0947920, "lon": 72.8793855 },
+    { "lat": 19.0948964, "lon": 72.8795108 },
+    { "lat": 19.0950561, "lon": 72.8796476 },
+    { "lat": 19.0953007, "lon": 72.8797492 },
+    { "lat": 19.0955453, "lon": 72.8798327 },
+    { "lat": 19.0957455, "lon": 72.8799587 },
+    { "lat": 19.0959686, "lon": 72.8801706 },
+    { "lat": 19.0960522, "lon": 72.8802082 },
+    { "lat": 19.0961506, "lon": 72.8802106 },
+    { "lat": 19.0964450, "lon": 72.8801386 },
+    { "lat": 19.0967869, "lon": 72.8800219 },
+    { "lat": 19.0971576, "lon": 72.8798509 },
+    { "lat": 19.0975273, "lon": 72.8795725 },
+    { "lat": 19.0977631, "lon": 72.8793392 },
+    { "lat": 19.0980007, "lon": 72.8790620 },
+    { "lat": 19.0983889, "lon": 72.8784519 },
+    { "lat": 19.0996811, "lon": 72.8787014 },
+    { "lat": 19.1000608, "lon": 72.8777264 },
+    { "lat": 19.1000697, "lon": 72.8773573 },
+    { "lat": 19.1000329, "lon": 72.8772625 },
+    { "lat": 19.0998679, "lon": 72.8770730 },
+    { "lat": 19.0996623, "lon": 72.8768882 },
+    { "lat": 19.0992762, "lon": 72.8766328 },
+    { "lat": 19.0988606, "lon": 72.8763700 },
+    { "lat": 19.0978430, "lon": 72.8757080 },
+    { "lat": 19.0976636, "lon": 72.8756156 },
+    { "lat": 19.0974513, "lon": 72.8755170 },
+    { "lat": 19.0972410, "lon": 72.8755063 },
+    { "lat": 19.0968903, "lon": 72.8755303 },
+    { "lat": 19.0967239, "lon": 72.8756002 },
+    { "lat": 19.0965898, "lon": 72.8757454 },
+    { "lat": 19.0964951, "lon": 72.8759271 },
+    { "lat": 19.0964552, "lon": 72.8760427 },
+    { "lat": 19.0963437, "lon": 72.8761500 },
+    { "lat": 19.0962195, "lon": 72.8761607 },
+    { "lat": 19.0960298, "lon": 72.8761505 },
+    { "lat": 19.0958013, "lon": 72.8763619 },
+    { "lat": 19.0955022, "lon": 72.8767669 },
+    { "lat": 19.0953045, "lon": 72.8767964 },
+    { "lat": 19.0952248, "lon": 72.8768021 }
+  ],
+  "tags": {
+    "aeroway": "apron",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 307959865,
+  "bounds": {
+    "minlat": 19.0903813,
+    "minlon": 72.8660199,
+    "maxlat": 19.0904922,
+    "maxlon": 72.8745392
+  },
+  "geometry": [
+    { "lat": 19.0903813, "lon": 72.8660199 },
+    { "lat": 19.0903869, "lon": 72.8665926 },
+    { "lat": 19.0903885, "lon": 72.8667146 },
+    { "lat": 19.0903959, "lon": 72.8672751 },
+    { "lat": 19.0904000, "lon": 72.8675825 },
+    { "lat": 19.0904092, "lon": 72.8682780 },
+    { "lat": 19.0904124, "lon": 72.8685190 },
+    { "lat": 19.0904156, "lon": 72.8687621 },
+    { "lat": 19.0904223, "lon": 72.8692647 },
+    { "lat": 19.0904470, "lon": 72.8711289 },
+    { "lat": 19.0904612, "lon": 72.8722018 },
+    { "lat": 19.0904664, "lon": 72.8725900 },
+    { "lat": 19.0904702, "lon": 72.8728762 },
+    { "lat": 19.0904722, "lon": 72.8730281 },
+    { "lat": 19.0904818, "lon": 72.8737549 },
+    { "lat": 19.0904873, "lon": 72.8741708 },
+    { "lat": 19.0904922, "lon": 72.8745392 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N1"
+  }
+},
+{
+  "type": "way",
+  "id": 307959867,
+  "bounds": {
+    "minlat": 19.0923049,
+    "minlon": 72.8682338,
+    "maxlat": 19.0942096,
+    "maxlon": 72.8729844
+  },
+  "geometry": [
+    { "lat": 19.0942096, "lon": 72.8682338 },
+    { "lat": 19.0941131, "lon": 72.8683168 },
+    { "lat": 19.0936755, "lon": 72.8687542 },
+    { "lat": 19.0926054, "lon": 72.8698538 },
+    { "lat": 19.0924530, "lon": 72.8700104 },
+    { "lat": 19.0923770, "lon": 72.8701124 },
+    { "lat": 19.0923237, "lon": 72.8702331 },
+    { "lat": 19.0923049, "lon": 72.8704901 },
+    { "lat": 19.0923087, "lon": 72.8711772 },
+    { "lat": 19.0923134, "lon": 72.8720410 },
+    { "lat": 19.0923145, "lon": 72.8722471 },
+    { "lat": 19.0923176, "lon": 72.8729844 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "H"
+  }
+},
+{
+  "type": "way",
+  "id": 307959868,
+  "bounds": {
+    "minlat": 19.0904664,
+    "minlon": 72.8725900,
+    "maxlat": 19.0923176,
+    "maxlon": 72.8729844
+  },
+  "geometry": [
+    { "lat": 19.0904664, "lon": 72.8725900 },
+    { "lat": 19.0905621, "lon": 72.8726457 },
+    { "lat": 19.0906977, "lon": 72.8726591 },
+    { "lat": 19.0908460, "lon": 72.8726551 },
+    { "lat": 19.0910298, "lon": 72.8726504 },
+    { "lat": 19.0916674, "lon": 72.8726339 },
+    { "lat": 19.0917756, "lon": 72.8726311 },
+    { "lat": 19.0919904, "lon": 72.8726256 },
+    { "lat": 19.0920994, "lon": 72.8726779 },
+    { "lat": 19.0921818, "lon": 72.8727557 },
+    { "lat": 19.0922591, "lon": 72.8728335 },
+    { "lat": 19.0923176, "lon": 72.8729844 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "M7"
+  }
+},
+{
+  "type": "way",
+  "id": 307959869,
+  "bounds": {
+    "minlat": 19.0904922,
+    "minlon": 72.8745392,
+    "maxlat": 19.0905713,
+    "maxlon": 72.8800684
+  },
+  "geometry": [
+    { "lat": 19.0904922, "lon": 72.8745392 },
+    { "lat": 19.0905017, "lon": 72.8748841 },
+    { "lat": 19.0905354, "lon": 72.8776870 },
+    { "lat": 19.0905400, "lon": 72.8780730 },
+    { "lat": 19.0905461, "lon": 72.8784595 },
+    { "lat": 19.0905560, "lon": 72.8790928 },
+    { "lat": 19.0905713, "lon": 72.8800684 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N1"
+  }
+},
+{
+  "type": "way",
+  "id": 307959870,
+  "bounds": {
+    "minlat": 19.0904922,
+    "minlon": 72.8745392,
+    "maxlat": 19.0914141,
+    "maxlon": 72.8778977
+  },
+  "geometry": [
+    { "lat": 19.0913179, "lon": 72.8778977 },
+    { "lat": 19.0913888, "lon": 72.8777567 },
+    { "lat": 19.0914141, "lon": 72.8776078 },
+    { "lat": 19.0914136, "lon": 72.8772176 },
+    { "lat": 19.0914133, "lon": 72.8770646 },
+    { "lat": 19.0913989, "lon": 72.8764613 },
+    { "lat": 19.0913901, "lon": 72.8748747 },
+    { "lat": 19.0912963, "lon": 72.8746870 },
+    { "lat": 19.0911629, "lon": 72.8745916 },
+    { "lat": 19.0910279, "lon": 72.8745476 },
+    { "lat": 19.0908714, "lon": 72.8745448 },
+    { "lat": 19.0904922, "lon": 72.8745392 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "M6",
+    "source": "GPS"
+  }
+},
+{
+  "type": "way",
+  "id": 307959873,
+  "bounds": {
+    "minlat": 19.0868551,
+    "minlon": 72.8666905,
+    "maxlat": 19.0873447,
+    "maxlon": 72.8698426
+  },
+  "geometry": [
+    { "lat": 19.0873447, "lon": 72.8666905 },
+    { "lat": 19.0868719, "lon": 72.8672754 },
+    { "lat": 19.0868980, "lon": 72.8676020 },
+    { "lat": 19.0869264, "lon": 72.8680473 },
+    { "lat": 19.0869520, "lon": 72.8684393 },
+    { "lat": 19.0869866, "lon": 72.8691952 },
+    { "lat": 19.0869975, "lon": 72.8694377 },
+    { "lat": 19.0869552, "lon": 72.8696255 },
+    { "lat": 19.0868551, "lon": 72.8698426 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "S1"
+  }
+},
+{
+  "type": "way",
+  "id": 315613891,
+  "bounds": {
+    "minlat": 19.0902276,
+    "minlon": 72.8635049,
+    "maxlat": 19.0907939,
+    "maxlon": 72.8636148
+  },
+  "geometry": [
+    { "lat": 19.0907939, "lon": 72.8636148 },
+    { "lat": 19.0906924, "lon": 72.8635488 },
+    { "lat": 19.0905786, "lon": 72.8635114 },
+    { "lat": 19.0904596, "lon": 72.8635049 },
+    { "lat": 19.0903441, "lon": 72.8635295 },
+    { "lat": 19.0902276, "lon": 72.8635893 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N"
+  }
+},
+{
+  "type": "way",
+  "id": 315613892,
+  "bounds": {
+    "minlat": 19.0903292,
+    "minlon": 72.8596358,
+    "maxlat": 19.0925792,
+    "maxlon": 72.8625335
+  },
+  "geometry": [
+    { "lat": 19.0903292, "lon": 72.8625335 },
+    { "lat": 19.0903518, "lon": 72.8624225 },
+    { "lat": 19.0904050, "lon": 72.8623474 },
+    { "lat": 19.0905545, "lon": 72.8621945 },
+    { "lat": 19.0906956, "lon": 72.8620306 },
+    { "lat": 19.0909653, "lon": 72.8617386 },
+    { "lat": 19.0920923, "lon": 72.8605187 },
+    { "lat": 19.0922339, "lon": 72.8602620 },
+    { "lat": 19.0925792, "lon": 72.8596358 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N"
+  }
+},
+{
+  "type": "way",
+  "id": 315613914,
+  "bounds": {
+    "minlat": 19.0932120,
+    "minlon": 72.8703347,
+    "maxlat": 19.0999472,
+    "maxlon": 72.8773336
+  },
+  "geometry": [
+    { "lat": 19.0958985, "lon": 72.8747770 },
+    { "lat": 19.0958260, "lon": 72.8750119 },
+    { "lat": 19.0957549, "lon": 72.8752610 },
+    { "lat": 19.0953416, "lon": 72.8750572 },
+    { "lat": 19.0953358, "lon": 72.8751465 },
+    { "lat": 19.0957173, "lon": 72.8753393 },
+    { "lat": 19.0956290, "lon": 72.8755117 },
+    { "lat": 19.0954604, "lon": 72.8757434 },
+    { "lat": 19.0953970, "lon": 72.8757235 },
+    { "lat": 19.0949357, "lon": 72.8756994 },
+    { "lat": 19.0949801, "lon": 72.8757879 },
+    { "lat": 19.0954047, "lon": 72.8758121 },
+    { "lat": 19.0950377, "lon": 72.8762636 },
+    { "lat": 19.0945049, "lon": 72.8762698 },
+    { "lat": 19.0945235, "lon": 72.8763320 },
+    { "lat": 19.0949988, "lon": 72.8763243 },
+    { "lat": 19.0948173, "lon": 72.8765423 },
+    { "lat": 19.0948311, "lon": 72.8765574 },
+    { "lat": 19.0945133, "lon": 72.8765849 },
+    { "lat": 19.0945189, "lon": 72.8766385 },
+    { "lat": 19.0948738, "lon": 72.8766194 },
+    { "lat": 19.0949242, "lon": 72.8766519 },
+    { "lat": 19.0947038, "lon": 72.8769256 },
+    { "lat": 19.0947462, "lon": 72.8769638 },
+    { "lat": 19.0949610, "lon": 72.8767036 },
+    { "lat": 19.0950072, "lon": 72.8767455 },
+    { "lat": 19.0950920, "lon": 72.8771521 },
+    { "lat": 19.0951448, "lon": 72.8771364 },
+    { "lat": 19.0950701, "lon": 72.8767596 },
+    { "lat": 19.0952460, "lon": 72.8765364 },
+    { "lat": 19.0953754, "lon": 72.8771062 },
+    { "lat": 19.0954362, "lon": 72.8770898 },
+    { "lat": 19.0953293, "lon": 72.8764542 },
+    { "lat": 19.0956765, "lon": 72.8760161 },
+    { "lat": 19.0958315, "lon": 72.8765768 },
+    { "lat": 19.0958869, "lon": 72.8765665 },
+    { "lat": 19.0957360, "lon": 72.8759274 },
+    { "lat": 19.0959902, "lon": 72.8756684 },
+    { "lat": 19.0961916, "lon": 72.8755170 },
+    { "lat": 19.0964221, "lon": 72.8753877 },
+    { "lat": 19.0966018, "lon": 72.8753227 },
+    { "lat": 19.0969091, "lon": 72.8753055 },
+    { "lat": 19.0967246, "lon": 72.8758081 },
+    { "lat": 19.0967882, "lon": 72.8758375 },
+    { "lat": 19.0969920, "lon": 72.8752955 },
+    { "lat": 19.0971586, "lon": 72.8752879 },
+    { "lat": 19.0974260, "lon": 72.8753111 },
+    { "lat": 19.0976452, "lon": 72.8753947 },
+    { "lat": 19.0978864, "lon": 72.8755224 },
+    { "lat": 19.0980458, "lon": 72.8756269 },
+    { "lat": 19.0976081, "lon": 72.8760556 },
+    { "lat": 19.0976808, "lon": 72.8760809 },
+    { "lat": 19.0981216, "lon": 72.8756766 },
+    { "lat": 19.0986004, "lon": 72.8759905 },
+    { "lat": 19.0983018, "lon": 72.8764477 },
+    { "lat": 19.0983541, "lon": 72.8764905 },
+    { "lat": 19.0986641, "lon": 72.8760322 },
+    { "lat": 19.0991847, "lon": 72.8764336 },
+    { "lat": 19.0989152, "lon": 72.8768731 },
+    { "lat": 19.0989793, "lon": 72.8769176 },
+    { "lat": 19.0992539, "lon": 72.8764730 },
+    { "lat": 19.0998043, "lon": 72.8768373 },
+    { "lat": 19.0995274, "lon": 72.8772763 },
+    { "lat": 19.0995713, "lon": 72.8773336 },
+    { "lat": 19.0998567, "lon": 72.8768796 },
+    { "lat": 19.0999428, "lon": 72.8769225 },
+    { "lat": 19.0999451, "lon": 72.8768165 },
+    { "lat": 19.0999472, "lon": 72.8767230 },
+    { "lat": 19.0990943, "lon": 72.8761420 },
+    { "lat": 19.0993582, "lon": 72.8761118 },
+    { "lat": 19.0994105, "lon": 72.8760937 },
+    { "lat": 19.0995157, "lon": 72.8760320 },
+    { "lat": 19.0996210, "lon": 72.8759274 },
+    { "lat": 19.0996779, "lon": 72.8758555 },
+    { "lat": 19.0997362, "lon": 72.8757691 },
+    { "lat": 19.0997858, "lon": 72.8756872 },
+    { "lat": 19.0998097, "lon": 72.8755497 },
+    { "lat": 19.0997926, "lon": 72.8746023 },
+    { "lat": 19.0997850, "lon": 72.8741751 },
+    { "lat": 19.0997732, "lon": 72.8735197 },
+    { "lat": 19.0997598, "lon": 72.8734151 },
+    { "lat": 19.0997223, "lon": 72.8732760 },
+    { "lat": 19.0996413, "lon": 72.8731325 },
+    { "lat": 19.0995616, "lon": 72.8730548 },
+    { "lat": 19.0994867, "lon": 72.8730069 },
+    { "lat": 19.0993721, "lon": 72.8729401 },
+    { "lat": 19.0992188, "lon": 72.8728935 },
+    { "lat": 19.0990426, "lon": 72.8728751 },
+    { "lat": 19.0989535, "lon": 72.8727327 },
+    { "lat": 19.0983748, "lon": 72.8731144 },
+    { "lat": 19.0980967, "lon": 72.8726431 },
+    { "lat": 19.0980333, "lon": 72.8726907 },
+    { "lat": 19.0983141, "lon": 72.8731566 },
+    { "lat": 19.0976927, "lon": 72.8736010 },
+    { "lat": 19.0973474, "lon": 72.8737326 },
+    { "lat": 19.0971091, "lon": 72.8737655 },
+    { "lat": 19.0969670, "lon": 72.8737858 },
+    { "lat": 19.0971254, "lon": 72.8732422 },
+    { "lat": 19.0970582, "lon": 72.8732261 },
+    { "lat": 19.0968883, "lon": 72.8737795 },
+    { "lat": 19.0968017, "lon": 72.8737779 },
+    { "lat": 19.0966231, "lon": 72.8737686 },
+    { "lat": 19.0965478, "lon": 72.8737516 },
+    { "lat": 19.0962612, "lon": 72.8736456 },
+    { "lat": 19.0960850, "lon": 72.8735360 },
+    { "lat": 19.0959249, "lon": 72.8734405 },
+    { "lat": 19.0956697, "lon": 72.8731649 },
+    { "lat": 19.0961347, "lon": 72.8728492 },
+    { "lat": 19.0960832, "lon": 72.8727905 },
+    { "lat": 19.0956132, "lon": 72.8731053 },
+    { "lat": 19.0951802, "lon": 72.8726002 },
+    { "lat": 19.0956455, "lon": 72.8722616 },
+    { "lat": 19.0955913, "lon": 72.8721891 },
+    { "lat": 19.0951276, "lon": 72.8725336 },
+    { "lat": 19.0947932, "lon": 72.8721549 },
+    { "lat": 19.0952048, "lon": 72.8717244 },
+    { "lat": 19.0951604, "lon": 72.8716783 },
+    { "lat": 19.0947519, "lon": 72.8720901 },
+    { "lat": 19.0947190, "lon": 72.8720208 },
+    { "lat": 19.0947022, "lon": 72.8719161 },
+    { "lat": 19.0946409, "lon": 72.8718141 },
+    { "lat": 19.0943806, "lon": 72.8714994 },
+    { "lat": 19.0948168, "lon": 72.8710991 },
+    { "lat": 19.0947716, "lon": 72.8710596 },
+    { "lat": 19.0943431, "lon": 72.8714533 },
+    { "lat": 19.0941136, "lon": 72.8711993 },
+    { "lat": 19.0943993, "lon": 72.8706567 },
+    { "lat": 19.0943504, "lon": 72.8706260 },
+    { "lat": 19.0940746, "lon": 72.8711377 },
+    { "lat": 19.0940397, "lon": 72.8710952 },
+    { "lat": 19.0939423, "lon": 72.8703347 },
+    { "lat": 19.0938868, "lon": 72.8703376 },
+    { "lat": 19.0939821, "lon": 72.8710288 },
+    { "lat": 19.0939276, "lon": 72.8709690 },
+    { "lat": 19.0938560, "lon": 72.8709398 },
+    { "lat": 19.0937807, "lon": 72.8709674 },
+    { "lat": 19.0937201, "lon": 72.8703869 },
+    { "lat": 19.0936805, "lon": 72.8703910 },
+    { "lat": 19.0937284, "lon": 72.8710317 },
+    { "lat": 19.0937303, "lon": 72.8711918 },
+    { "lat": 19.0934157, "lon": 72.8707356 },
+    { "lat": 19.0933700, "lon": 72.8707686 },
+    { "lat": 19.0937269, "lon": 72.8712806 },
+    { "lat": 19.0937381, "lon": 72.8715320 },
+    { "lat": 19.0933066, "lon": 72.8711847 },
+    { "lat": 19.0932729, "lon": 72.8712364 },
+    { "lat": 19.0937409, "lon": 72.8716051 },
+    { "lat": 19.0937456, "lon": 72.8717740 },
+    { "lat": 19.0932149, "lon": 72.8717990 },
+    { "lat": 19.0932120, "lon": 72.8718485 },
+    { "lat": 19.0937438, "lon": 72.8718289 },
+    { "lat": 19.0937508, "lon": 72.8720127 },
+    { "lat": 19.0937780, "lon": 72.8720862 },
+    { "lat": 19.0933280, "lon": 72.8723621 },
+    { "lat": 19.0933718, "lon": 72.8724001 },
+    { "lat": 19.0938008, "lon": 72.8721481 },
+    { "lat": 19.0938788, "lon": 72.8721938 },
+    { "lat": 19.0939487, "lon": 72.8722232 },
+    { "lat": 19.0940340, "lon": 72.8722198 },
+    { "lat": 19.0939059, "lon": 72.8725395 },
+    { "lat": 19.0939793, "lon": 72.8725690 },
+    { "lat": 19.0941248, "lon": 72.8722208 },
+    { "lat": 19.0942527, "lon": 72.8722166 },
+    { "lat": 19.0943784, "lon": 72.8722409 },
+    { "lat": 19.0945059, "lon": 72.8723019 },
+    { "lat": 19.0946019, "lon": 72.8724402 },
+    { "lat": 19.0948287, "lon": 72.8726939 },
+    { "lat": 19.0946486, "lon": 72.8730473 },
+    { "lat": 19.0947147, "lon": 72.8730768 },
+    { "lat": 19.0948902, "lon": 72.8727721 },
+    { "lat": 19.0953813, "lon": 72.8733404 },
+    { "lat": 19.0951851, "lon": 72.8738561 },
+    { "lat": 19.0952498, "lon": 72.8739004 },
+    { "lat": 19.0954345, "lon": 72.8734070 },
+    { "lat": 19.0955377, "lon": 72.8735325 },
+    { "lat": 19.0957192, "lon": 72.8738092 },
+    { "lat": 19.0958098, "lon": 72.8740368 },
+    { "lat": 19.0958582, "lon": 72.8742421 },
+    { "lat": 19.0958852, "lon": 72.8744151 },
+    { "lat": 19.0958985, "lon": 72.8747770 }
+  ],
+  "tags": {
+    "addr:city": "Mumbai",
+    "aeroway": "terminal",
+    "alt_name": "Sahar",
+    "alt_name:mr": "मुंबई विमानतळ टर्मिनल २",
+    "building": "transportation",
+    "building:levels": "3",
+    "description": "international terminal",
+    "location": "surface",
+    "name": "Terminal 2",
+    "name:mr": "टर्मिनल २",
+    "name:zh": "2号航站楼",
+    "wikidata": "Q57418744"
+  }
+},
+{
+  "type": "way",
+  "id": 463472986,
+  "bounds": {
+    "minlat": 19.0943337,
+    "minlon": 72.8361476,
+    "maxlat": 19.0957015,
+    "maxlon": 72.8368020
+  },
+  "geometry": [
+    { "lat": 19.0957015, "lon": 72.8363993 },
+    { "lat": 19.0953682, "lon": 72.8367501 },
+    { "lat": 19.0948280, "lon": 72.8368020 },
+    { "lat": 19.0947697, "lon": 72.8365660 },
+    { "lat": 19.0943337, "lon": 72.8363487 },
+    { "lat": 19.0945548, "lon": 72.8361733 },
+    { "lat": 19.0945872, "lon": 72.8361476 },
+    { "lat": 19.0948571, "lon": 72.8363139 },
+    { "lat": 19.0949592, "lon": 72.8363058 },
+    { "lat": 19.0950303, "lon": 72.8363002 },
+    { "lat": 19.0951728, "lon": 72.8362891 },
+    { "lat": 19.0952426, "lon": 72.8362835 },
+    { "lat": 19.0953171, "lon": 72.8362777 },
+    { "lat": 19.0956251, "lon": 72.8362455 },
+    { "lat": 19.0957015, "lon": 72.8363993 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 463472987,
+  "bounds": {
+    "minlat": 19.0986262,
+    "minlon": 72.8349379,
+    "maxlat": 19.1008932,
+    "maxlon": 72.8371293
+  },
+  "geometry": [
+    { "lat": 19.1008932, "lon": 72.8349379 },
+    { "lat": 19.1007107, "lon": 72.8364131 },
+    { "lat": 19.1004345, "lon": 72.8363970 },
+    { "lat": 19.1003052, "lon": 72.8371293 },
+    { "lat": 19.1000974, "lon": 72.8370971 },
+    { "lat": 19.0999073, "lon": 72.8365767 },
+    { "lat": 19.0994746, "lon": 72.8362385 },
+    { "lat": 19.0990050, "lon": 72.8358713 },
+    { "lat": 19.0988093, "lon": 72.8361817 },
+    { "lat": 19.0986725, "lon": 72.8353689 },
+    { "lat": 19.0986262, "lon": 72.8350792 },
+    { "lat": 19.0987262, "lon": 72.8351605 },
+    { "lat": 19.0991342, "lon": 72.8354877 },
+    { "lat": 19.1000948, "lon": 72.8361717 },
+    { "lat": 19.1001568, "lon": 72.8361180 },
+    { "lat": 19.1002621, "lon": 72.8360269 },
+    { "lat": 19.1003787, "lon": 72.8351498 },
+    { "lat": 19.1008932, "lon": 72.8349379 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 463472988,
+  "bounds": {
+    "minlat": 19.0952281,
+    "minlon": 72.8320201,
+    "maxlat": 19.0976160,
+    "maxlon": 72.8343719
+  },
+  "geometry": [
+    { "lat": 19.0959381, "lon": 72.8322101 },
+    { "lat": 19.0970487, "lon": 72.8336050 },
+    { "lat": 19.0971315, "lon": 72.8337090 },
+    { "lat": 19.0973640, "lon": 72.8340010 },
+    { "lat": 19.0975755, "lon": 72.8338462 },
+    { "lat": 19.0976160, "lon": 72.8339240 },
+    { "lat": 19.0974181, "lon": 72.8340690 },
+    { "lat": 19.0974842, "lon": 72.8341520 },
+    { "lat": 19.0969824, "lon": 72.8343719 },
+    { "lat": 19.0953602, "lon": 72.8330898 },
+    { "lat": 19.0953390, "lon": 72.8331259 },
+    { "lat": 19.0952281, "lon": 72.8330313 },
+    { "lat": 19.0959218, "lon": 72.8320201 },
+    { "lat": 19.0959660, "lon": 72.8320867 },
+    { "lat": 19.0959200, "lon": 72.8321854 },
+    { "lat": 19.0959381, "lon": 72.8322101 }
+  ],
+  "tags": {
+    "aeroway": "apron",
+    "ref": "Airport area, juhu",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 463474030,
+  "bounds": {
+    "minlat": 19.0851881,
+    "minlon": 72.8598288,
+    "maxlat": 19.0876371,
+    "maxlon": 72.8691977
+  },
+  "geometry": [
+    { "lat": 19.0867424, "lon": 72.8598449 },
+    { "lat": 19.0868589, "lon": 72.8636965 },
+    { "lat": 19.0853304, "lon": 72.8637662 },
+    { "lat": 19.0853493, "lon": 72.8637747 },
+    { "lat": 19.0854329, "lon": 72.8651214 },
+    { "lat": 19.0852970, "lon": 72.8651309 },
+    { "lat": 19.0851881, "lon": 72.8651417 },
+    { "lat": 19.0854027, "lon": 72.8691977 },
+    { "lat": 19.0868980, "lon": 72.8676020 },
+    { "lat": 19.0875838, "lon": 72.8669232 },
+    { "lat": 19.0875408, "lon": 72.8659388 },
+    { "lat": 19.0876371, "lon": 72.8655418 },
+    { "lat": 19.0875205, "lon": 72.8598288 },
+    { "lat": 19.0867424, "lon": 72.8598449 }
+  ],
+  "tags": {
+    "aeroway": "apron",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 477875970,
+  "bounds": {
+    "minlat": 19.0885952,
+    "minlon": 72.8573624,
+    "maxlat": 19.0905782,
+    "maxlon": 72.8609937
+  },
+  "geometry": [
+    { "lat": 19.0905782, "lon": 72.8573830 },
+    { "lat": 19.0904454, "lon": 72.8573624 },
+    { "lat": 19.0903338, "lon": 72.8573785 },
+    { "lat": 19.0902523, "lon": 72.8573802 },
+    { "lat": 19.0900702, "lon": 72.8574697 },
+    { "lat": 19.0899257, "lon": 72.8576065 },
+    { "lat": 19.0897863, "lon": 72.8578157 },
+    { "lat": 19.0894234, "lon": 72.8585144 },
+    { "lat": 19.0892236, "lon": 72.8588376 },
+    { "lat": 19.0890107, "lon": 72.8592990 },
+    { "lat": 19.0888192, "lon": 72.8597312 },
+    { "lat": 19.0887319, "lon": 72.8600527 },
+    { "lat": 19.0886483, "lon": 72.8605087 },
+    { "lat": 19.0885952, "lon": 72.8609937 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875976,
+  "bounds": {
+    "minlat": 19.0923176,
+    "minlon": 72.8729844,
+    "maxlat": 19.0942161,
+    "maxlon": 72.8764465
+  },
+  "geometry": [
+    { "lat": 19.0923176, "lon": 72.8729844 },
+    { "lat": 19.0923405, "lon": 72.8733003 },
+    { "lat": 19.0924406, "lon": 72.8735014 },
+    { "lat": 19.0926092, "lon": 72.8736194 },
+    { "lat": 19.0927419, "lon": 72.8736435 },
+    { "lat": 19.0934266, "lon": 72.8736866 },
+    { "lat": 19.0936493, "lon": 72.8737575 },
+    { "lat": 19.0938410, "lon": 72.8739587 },
+    { "lat": 19.0940729, "lon": 72.8742162 },
+    { "lat": 19.0941958, "lon": 72.8744228 },
+    { "lat": 19.0942161, "lon": 72.8745609 },
+    { "lat": 19.0942161, "lon": 72.8746762 },
+    { "lat": 19.0941414, "lon": 72.8748010 },
+    { "lat": 19.0933594, "lon": 72.8757626 },
+    { "lat": 19.0928297, "lon": 72.8764465 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875979,
+  "bounds": {
+    "minlat": 19.0884405,
+    "minlon": 72.8492441,
+    "maxlat": 19.0888005,
+    "maxlon": 72.8760723
+  },
+  "geometry": [
+    { "lat": 19.0888005, "lon": 72.8760723 },
+    { "lat": 19.0887903, "lon": 72.8749190 },
+    { "lat": 19.0887800, "lon": 72.8741870 },
+    { "lat": 19.0887739, "lon": 72.8737511 },
+    { "lat": 19.0887687, "lon": 72.8733855 },
+    { "lat": 19.0887367, "lon": 72.8711073 },
+    { "lat": 19.0887250, "lon": 72.8702757 },
+    { "lat": 19.0887037, "lon": 72.8685140 },
+    { "lat": 19.0886977, "lon": 72.8678466 },
+    { "lat": 19.0886706, "lon": 72.8663921 },
+    { "lat": 19.0886620, "lon": 72.8657771 },
+    { "lat": 19.0886551, "lon": 72.8652888 },
+    { "lat": 19.0886507, "lon": 72.8649755 },
+    { "lat": 19.0886410, "lon": 72.8642814 },
+    { "lat": 19.0886306, "lon": 72.8635414 },
+    { "lat": 19.0886233, "lon": 72.8630249 },
+    { "lat": 19.0886174, "lon": 72.8626033 },
+    { "lat": 19.0886134, "lon": 72.8623144 },
+    { "lat": 19.0885952, "lon": 72.8609937 },
+    { "lat": 19.0885701, "lon": 72.8594290 },
+    { "lat": 19.0885680, "lon": 72.8592737 },
+    { "lat": 19.0885521, "lon": 72.8579673 },
+    { "lat": 19.0885482, "lon": 72.8576507 },
+    { "lat": 19.0885204, "lon": 72.8553605 },
+    { "lat": 19.0885199, "lon": 72.8544281 },
+    { "lat": 19.0884632, "lon": 72.8518700 },
+    { "lat": 19.0884497, "lon": 72.8506477 },
+    { "lat": 19.0884439, "lon": 72.8502330 },
+    { "lat": 19.0884413, "lon": 72.8500509 },
+    { "lat": 19.0884405, "lon": 72.8492441 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "length": "3445",
+    "ref": "09/27",
+    "surface": "asphalt",
+    "width": "197"
+  }
+},
+{
+  "type": "way",
+  "id": 477875981,
+  "bounds": {
+    "minlat": 19.0853194,
+    "minlon": 72.8559182,
+    "maxlat": 19.0885701,
+    "maxlon": 72.8594290
+  },
+  "geometry": [
+    { "lat": 19.0853194, "lon": 72.8559182 },
+    { "lat": 19.0858095, "lon": 72.8562105 },
+    { "lat": 19.0861736, "lon": 72.8564950 },
+    { "lat": 19.0866167, "lon": 72.8570429 },
+    { "lat": 19.0869685, "lon": 72.8574805 },
+    { "lat": 19.0871543, "lon": 72.8577153 },
+    { "lat": 19.0873326, "lon": 72.8579266 },
+    { "lat": 19.0880050, "lon": 72.8587346 },
+    { "lat": 19.0882651, "lon": 72.8590542 },
+    { "lat": 19.0885701, "lon": 72.8594290 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875985,
+  "bounds": {
+    "minlat": 19.0823647,
+    "minlon": 72.8740643,
+    "maxlat": 19.0829579,
+    "maxlon": 72.8762224
+  },
+  "geometry": [
+    { "lat": 19.0829410, "lon": 72.8762081 },
+    { "lat": 19.0827678, "lon": 72.8762224 },
+    { "lat": 19.0826360, "lon": 72.8761956 },
+    { "lat": 19.0825108, "lon": 72.8761177 },
+    { "lat": 19.0824049, "lon": 72.8759953 },
+    { "lat": 19.0823647, "lon": 72.8758040 },
+    { "lat": 19.0823764, "lon": 72.8756001 },
+    { "lat": 19.0824449, "lon": 72.8753506 },
+    { "lat": 19.0829579, "lon": 72.8740643 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875986,
+  "bounds": {
+    "minlat": 19.0844902,
+    "minlon": 72.8708270,
+    "maxlat": 19.0859464,
+    "maxlon": 72.8749079
+  },
+  "geometry": [
+    { "lat": 19.0859464, "lon": 72.8708270 },
+    { "lat": 19.0855474, "lon": 72.8714346 },
+    { "lat": 19.0854233, "lon": 72.8716471 },
+    { "lat": 19.0852838, "lon": 72.8719174 },
+    { "lat": 19.0851445, "lon": 72.8723117 },
+    { "lat": 19.0850101, "lon": 72.8727436 },
+    { "lat": 19.0848614, "lon": 72.8733125 },
+    { "lat": 19.0844902, "lon": 72.8749079 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875987,
+  "bounds": {
+    "minlat": 19.0885204,
+    "minlon": 72.8512310,
+    "maxlat": 19.0902604,
+    "maxlon": 72.8553605
+  },
+  "geometry": [
+    { "lat": 19.0902604, "lon": 72.8512310 },
+    { "lat": 19.0901612, "lon": 72.8512725 },
+    { "lat": 19.0901008, "lon": 72.8513114 },
+    { "lat": 19.0900443, "lon": 72.8513695 },
+    { "lat": 19.0894224, "lon": 72.8525043 },
+    { "lat": 19.0893447, "lon": 72.8526561 },
+    { "lat": 19.0890821, "lon": 72.8531694 },
+    { "lat": 19.0888918, "lon": 72.8535926 },
+    { "lat": 19.0887615, "lon": 72.8539955 },
+    { "lat": 19.0886589, "lon": 72.8543740 },
+    { "lat": 19.0885648, "lon": 72.8549284 },
+    { "lat": 19.0885204, "lon": 72.8553605 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875988,
+  "bounds": {
+    "minlat": 19.0887037,
+    "minlon": 72.8685140,
+    "maxlat": 19.0904664,
+    "maxlon": 72.8725900
+  },
+  "geometry": [
+    { "lat": 19.0887037, "lon": 72.8685140 },
+    { "lat": 19.0887815, "lon": 72.8690958 },
+    { "lat": 19.0888487, "lon": 72.8694150 },
+    { "lat": 19.0889402, "lon": 72.8697622 },
+    { "lat": 19.0890188, "lon": 72.8699898 },
+    { "lat": 19.0890581, "lon": 72.8700892 },
+    { "lat": 19.0891478, "lon": 72.8703162 },
+    { "lat": 19.0892196, "lon": 72.8704707 },
+    { "lat": 19.0893939, "lon": 72.8708459 },
+    { "lat": 19.0896065, "lon": 72.8712139 },
+    { "lat": 19.0896800, "lon": 72.8713410 },
+    { "lat": 19.0903152, "lon": 72.8724404 },
+    { "lat": 19.0903834, "lon": 72.8725304 },
+    { "lat": 19.0904664, "lon": 72.8725900 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875989,
+  "bounds": {
+    "minlat": 19.0884297,
+    "minlon": 72.8480245,
+    "maxlat": 19.0897382,
+    "maxlon": 72.8496295
+  },
+  "geometry": [
+    { "lat": 19.0897382, "lon": 72.8496295 },
+    { "lat": 19.0895331, "lon": 72.8489044 },
+    { "lat": 19.0893927, "lon": 72.8484080 },
+    { "lat": 19.0892761, "lon": 72.8481640 },
+    { "lat": 19.0891985, "lon": 72.8480887 },
+    { "lat": 19.0891138, "lon": 72.8480513 },
+    { "lat": 19.0889289, "lon": 72.8480245 },
+    { "lat": 19.0887565, "lon": 72.8480379 },
+    { "lat": 19.0886231, "lon": 72.8481021 },
+    { "lat": 19.0885208, "lon": 72.8481881 },
+    { "lat": 19.0884726, "lon": 72.8482793 },
+    { "lat": 19.0884297, "lon": 72.8484347 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 477875990,
+  "bounds": {
+    "minlat": 19.0955692,
+    "minlon": 72.8604027,
+    "maxlat": 19.0977453,
+    "maxlon": 72.8626451
+  },
+  "geometry": [
+    { "lat": 19.0955692, "lon": 72.8604027 },
+    { "lat": 19.0957688, "lon": 72.8605226 },
+    { "lat": 19.0958304, "lon": 72.8605589 },
+    { "lat": 19.0959881, "lon": 72.8606578 },
+    { "lat": 19.0963115, "lon": 72.8608629 },
+    { "lat": 19.0966267, "lon": 72.8610629 },
+    { "lat": 19.0969073, "lon": 72.8614878 },
+    { "lat": 19.0973021, "lon": 72.8620870 },
+    { "lat": 19.0975078, "lon": 72.8623992 },
+    { "lat": 19.0976262, "lon": 72.8625378 },
+    { "lat": 19.0977453, "lon": 72.8626451 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "E7"
+  }
+},
+{
+  "type": "way",
+  "id": 477875992,
+  "bounds": {
+    "minlat": 19.0905400,
+    "minlon": 72.8778977,
+    "maxlat": 19.0913179,
+    "maxlon": 72.8780730
+  },
+  "geometry": [
+    { "lat": 19.0913179, "lon": 72.8778977 },
+    { "lat": 19.0911809, "lon": 72.8780021 },
+    { "lat": 19.0909792, "lon": 72.8780672 },
+    { "lat": 19.0909044, "lon": 72.8780682 },
+    { "lat": 19.0905400, "lon": 72.8780730 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "M1"
+  }
+},
+{
+  "type": "way",
+  "id": 477875994,
+  "bounds": {
+    "minlat": 19.0884413,
+    "minlon": 72.8493607,
+    "maxlat": 19.0901607,
+    "maxlon": 72.8512351
+  },
+  "geometry": [
+    { "lat": 19.0884413, "lon": 72.8500509 },
+    { "lat": 19.0885155, "lon": 72.8497976 },
+    { "lat": 19.0885806, "lon": 72.8496432 },
+    { "lat": 19.0887201, "lon": 72.8494820 },
+    { "lat": 19.0890395, "lon": 72.8493607 },
+    { "lat": 19.0893007, "lon": 72.8493759 },
+    { "lat": 19.0894510, "lon": 72.8493887 },
+    { "lat": 19.0895280, "lon": 72.8494030 },
+    { "lat": 19.0896471, "lon": 72.8494969 },
+    { "lat": 19.0897382, "lon": 72.8496295 },
+    { "lat": 19.0900427, "lon": 72.8507563 },
+    { "lat": 19.0901097, "lon": 72.8510190 },
+    { "lat": 19.0901607, "lon": 72.8512351 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N"
+  }
+},
+{
+  "type": "way",
+  "id": 508027988,
+  "bounds": {
+    "minlat": 19.0919904,
+    "minlon": 72.8722471,
+    "maxlat": 19.0923145,
+    "maxlon": 72.8726256
+  },
+  "geometry": [
+    { "lat": 19.0923145, "lon": 72.8722471 },
+    { "lat": 19.0922743, "lon": 72.8724151 },
+    { "lat": 19.0922122, "lon": 72.8725156 },
+    { "lat": 19.0921184, "lon": 72.8725814 },
+    { "lat": 19.0919904, "lon": 72.8726256 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027989,
+  "bounds": {
+    "minlat": 19.0928192,
+    "minlon": 72.8764465,
+    "maxlat": 19.0928297,
+    "maxlon": 72.8769560
+  },
+  "geometry": [
+    { "lat": 19.0928192, "lon": 72.8769560 },
+    { "lat": 19.0928297, "lon": 72.8764465 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027990,
+  "bounds": {
+    "minlat": 19.0942096,
+    "minlon": 72.8677488,
+    "maxlat": 19.0942678,
+    "maxlon": 72.8682338
+  },
+  "geometry": [
+    { "lat": 19.0942417, "lon": 72.8677488 },
+    { "lat": 19.0942603, "lon": 72.8679264 },
+    { "lat": 19.0942678, "lon": 72.8680149 },
+    { "lat": 19.0942526, "lon": 72.8681061 },
+    { "lat": 19.0942096, "lon": 72.8682338 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027991,
+  "bounds": {
+    "minlat": 19.0942096,
+    "minlon": 72.8681946,
+    "maxlat": 19.0946683,
+    "maxlon": 72.8682783
+  },
+  "geometry": [
+    { "lat": 19.0946683, "lon": 72.8682783 },
+    { "lat": 19.0945162, "lon": 72.8682133 },
+    { "lat": 19.0944224, "lon": 72.8681946 },
+    { "lat": 19.0943362, "lon": 72.8682000 },
+    { "lat": 19.0942096, "lon": 72.8682338 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027992,
+  "bounds": {
+    "minlat": 19.0940777,
+    "minlon": 72.8683168,
+    "maxlat": 19.0941715,
+    "maxlon": 72.8687927
+  },
+  "geometry": [
+    { "lat": 19.0941715, "lon": 72.8687927 },
+    { "lat": 19.0940777, "lon": 72.8686184 },
+    { "lat": 19.0940827, "lon": 72.8684655 },
+    { "lat": 19.0941131, "lon": 72.8683168 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027993,
+  "bounds": {
+    "minlat": 19.0936755,
+    "minlon": 72.8686855,
+    "maxlat": 19.0974057,
+    "maxlon": 72.8718156
+  },
+  "geometry": [
+    { "lat": 19.0974057, "lon": 72.8716681 },
+    { "lat": 19.0972207, "lon": 72.8717941 },
+    { "lat": 19.0970762, "lon": 72.8718156 },
+    { "lat": 19.0969064, "lon": 72.8717754 },
+    { "lat": 19.0967289, "lon": 72.8716573 },
+    { "lat": 19.0956342, "lon": 72.8705037 },
+    { "lat": 19.0955225, "lon": 72.8703860 },
+    { "lat": 19.0941715, "lon": 72.8687927 },
+    { "lat": 19.0940118, "lon": 72.8687069 },
+    { "lat": 19.0938445, "lon": 72.8686855 },
+    { "lat": 19.0936755, "lon": 72.8687542 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027996,
+  "bounds": {
+    "minlat": 19.0913179,
+    "minlon": 72.8767469,
+    "maxlat": 19.0987883,
+    "maxlon": 72.8789771
+  },
+  "geometry": [
+    { "lat": 19.0923274, "lon": 72.8767469 },
+    { "lat": 19.0925012, "lon": 72.8767736 },
+    { "lat": 19.0925912, "lon": 72.8767978 },
+    { "lat": 19.0926748, "lon": 72.8768474 },
+    { "lat": 19.0928192, "lon": 72.8769560 },
+    { "lat": 19.0933287, "lon": 72.8772859 },
+    { "lat": 19.0935442, "lon": 72.8773811 },
+    { "lat": 19.0937575, "lon": 72.8774605 },
+    { "lat": 19.0939197, "lon": 72.8775480 },
+    { "lat": 19.0940777, "lon": 72.8776333 },
+    { "lat": 19.0941782, "lon": 72.8777010 },
+    { "lat": 19.0945559, "lon": 72.8779555 },
+    { "lat": 19.0948317, "lon": 72.8781255 },
+    { "lat": 19.0950029, "lon": 72.8782301 },
+    { "lat": 19.0955377, "lon": 72.8784902 },
+    { "lat": 19.0956821, "lon": 72.8785425 },
+    { "lat": 19.0957937, "lon": 72.8785412 },
+    { "lat": 19.0958963, "lon": 72.8785077 },
+    { "lat": 19.0959982, "lon": 72.8784161 },
+    { "lat": 19.0962411, "lon": 72.8781071 },
+    { "lat": 19.0967823, "lon": 72.8774237 },
+    { "lat": 19.0968893, "lon": 72.8772886 },
+    { "lat": 19.0970001, "lon": 72.8771465 },
+    { "lat": 19.0971155, "lon": 72.8770700 },
+    { "lat": 19.0972180, "lon": 72.8770426 },
+    { "lat": 19.0973563, "lon": 72.8770378 },
+    { "lat": 19.0974551, "lon": 72.8770646 },
+    { "lat": 19.0976220, "lon": 72.8771704 },
+    { "lat": 19.0978881, "lon": 72.8773390 },
+    { "lat": 19.0980020, "lon": 72.8774112 },
+    { "lat": 19.0980576, "lon": 72.8774464 },
+    { "lat": 19.0982127, "lon": 72.8775447 },
+    { "lat": 19.0985515, "lon": 72.8777594 },
+    { "lat": 19.0986851, "lon": 72.8778437 },
+    { "lat": 19.0987566, "lon": 72.8779109 },
+    { "lat": 19.0987883, "lon": 72.8780034 },
+    { "lat": 19.0987807, "lon": 72.8781053 },
+    { "lat": 19.0987275, "lon": 72.8781912 },
+    { "lat": 19.0986502, "lon": 72.8782301 },
+    { "lat": 19.0985716, "lon": 72.8782448 },
+    { "lat": 19.0984879, "lon": 72.8782180 },
+    { "lat": 19.0984153, "lon": 72.8781713 },
+    { "lat": 19.0980715, "lon": 72.8779504 },
+    { "lat": 19.0978410, "lon": 72.8778023 },
+    { "lat": 19.0977580, "lon": 72.8777499 },
+    { "lat": 19.0977092, "lon": 72.8777191 },
+    { "lat": 19.0975831, "lon": 72.8777064 },
+    { "lat": 19.0974728, "lon": 72.8777325 },
+    { "lat": 19.0974059, "lon": 72.8777710 },
+    { "lat": 19.0973809, "lon": 72.8777854 },
+    { "lat": 19.0971620, "lon": 72.8780657 },
+    { "lat": 19.0970991, "lon": 72.8781461 },
+    { "lat": 19.0968724, "lon": 72.8784316 },
+    { "lat": 19.0968053, "lon": 72.8785133 },
+    { "lat": 19.0967464, "lon": 72.8785734 },
+    { "lat": 19.0966568, "lon": 72.8786618 },
+    { "lat": 19.0964884, "lon": 72.8787990 },
+    { "lat": 19.0963405, "lon": 72.8788741 },
+    { "lat": 19.0962780, "lon": 72.8789017 },
+    { "lat": 19.0962438, "lon": 72.8789183 },
+    { "lat": 19.0960611, "lon": 72.8789650 },
+    { "lat": 19.0958989, "lon": 72.8789771 },
+    { "lat": 19.0958093, "lon": 72.8789691 },
+    { "lat": 19.0956137, "lon": 72.8789516 },
+    { "lat": 19.0954480, "lon": 72.8788991 },
+    { "lat": 19.0953894, "lon": 72.8788805 },
+    { "lat": 19.0951036, "lon": 72.8787432 },
+    { "lat": 19.0948926, "lon": 72.8786418 },
+    { "lat": 19.0945937, "lon": 72.8784538 },
+    { "lat": 19.0943735, "lon": 72.8783153 },
+    { "lat": 19.0939656, "lon": 72.8780489 },
+    { "lat": 19.0938281, "lon": 72.8779592 },
+    { "lat": 19.0934263, "lon": 72.8777593 },
+    { "lat": 19.0932350, "lon": 72.8776883 },
+    { "lat": 19.0930326, "lon": 72.8776456 },
+    { "lat": 19.0926841, "lon": 72.8775852 },
+    { "lat": 19.0918514, "lon": 72.8776080 },
+    { "lat": 19.0917005, "lon": 72.8776253 },
+    { "lat": 19.0915507, "lon": 72.8776950 },
+    { "lat": 19.0914737, "lon": 72.8777635 },
+    { "lat": 19.0913179, "lon": 72.8778977 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027997,
+  "bounds": {
+    "minlat": 19.0914133,
+    "minlon": 72.8767590,
+    "maxlat": 19.0917145,
+    "maxlon": 72.8770646
+  },
+  "geometry": [
+    { "lat": 19.0917145, "lon": 72.8767590 },
+    { "lat": 19.0915786, "lon": 72.8768152 },
+    { "lat": 19.0914860, "lon": 72.8769171 },
+    { "lat": 19.0914133, "lon": 72.8770646 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 508027998,
+  "bounds": {
+    "minlat": 19.0914136,
+    "minlon": 72.8772176,
+    "maxlat": 19.0918514,
+    "maxlon": 72.8776080
+  },
+  "geometry": [
+    { "lat": 19.0918514, "lon": 72.8776080 },
+    { "lat": 19.0917155, "lon": 72.8775796 },
+    { "lat": 19.0916318, "lon": 72.8775448 },
+    { "lat": 19.0915633, "lon": 72.8774804 },
+    { "lat": 19.0914645, "lon": 72.8773624 },
+    { "lat": 19.0914136, "lon": 72.8772176 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067748,
+  "bounds": {
+    "minlat": 19.0863426,
+    "minlon": 72.8703377,
+    "maxlat": 19.0870120,
+    "maxlon": 72.8707261
+  },
+  "geometry": [
+    { "lat": 19.0870120, "lon": 72.8707261 },
+    { "lat": 19.0869350, "lon": 72.8705335 },
+    { "lat": 19.0868133, "lon": 72.8704020 },
+    { "lat": 19.0866941, "lon": 72.8703484 },
+    { "lat": 19.0865522, "lon": 72.8703377 },
+    { "lat": 19.0863426, "lon": 72.8703978 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067750,
+  "bounds": {
+    "minlat": 19.0869533,
+    "minlon": 72.8695024,
+    "maxlat": 19.0871691,
+    "maxlon": 72.8721970
+  },
+  "geometry": [
+    { "lat": 19.0871691, "lon": 72.8695024 },
+    { "lat": 19.0870503, "lon": 72.8696832 },
+    { "lat": 19.0869987, "lon": 72.8699031 },
+    { "lat": 19.0870120, "lon": 72.8707261 },
+    { "lat": 19.0870099, "lon": 72.8709661 },
+    { "lat": 19.0870161, "lon": 72.8710887 },
+    { "lat": 19.0870204, "lon": 72.8712888 },
+    { "lat": 19.0870262, "lon": 72.8719953 },
+    { "lat": 19.0870059, "lon": 72.8720999 },
+    { "lat": 19.0869533, "lon": 72.8721970 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "S1"
+  }
+},
+{
+  "type": "way",
+  "id": 509067751,
+  "bounds": {
+    "minlat": 19.0881587,
+    "minlon": 72.8708366,
+    "maxlat": 19.0887367,
+    "maxlon": 72.8711073
+  },
+  "geometry": [
+    { "lat": 19.0887367, "lon": 72.8711073 },
+    { "lat": 19.0886738, "lon": 72.8709573 },
+    { "lat": 19.0885800, "lon": 72.8708714 },
+    { "lat": 19.0884761, "lon": 72.8708366 },
+    { "lat": 19.0883519, "lon": 72.8708473 },
+    { "lat": 19.0881587, "lon": 72.8709113 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067753,
+  "bounds": {
+    "minlat": 19.0886410,
+    "minlon": 72.8642814,
+    "maxlat": 19.0893632,
+    "maxlon": 72.8646326
+  },
+  "geometry": [
+    { "lat": 19.0893632, "lon": 72.8645253 },
+    { "lat": 19.0891934, "lon": 72.8646192 },
+    { "lat": 19.0890235, "lon": 72.8646326 },
+    { "lat": 19.0888690, "lon": 72.8645870 },
+    { "lat": 19.0887296, "lon": 72.8644502 },
+    { "lat": 19.0886410, "lon": 72.8642814 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067755,
+  "bounds": {
+    "minlat": 19.0879732,
+    "minlon": 72.8659549,
+    "maxlat": 19.0886706,
+    "maxlon": 72.8663921
+  },
+  "geometry": [
+    { "lat": 19.0886706, "lon": 72.8663921 },
+    { "lat": 19.0886410, "lon": 72.8661873 },
+    { "lat": 19.0885352, "lon": 72.8660322 },
+    { "lat": 19.0883595, "lon": 72.8659549 },
+    { "lat": 19.0881973, "lon": 72.8659549 },
+    { "lat": 19.0879732, "lon": 72.8660183 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067756,
+  "bounds": {
+    "minlat": 19.0894224,
+    "minlon": 72.8523681,
+    "maxlat": 19.0901832,
+    "maxlon": 72.8527443
+  },
+  "geometry": [
+    { "lat": 19.0894224, "lon": 72.8525043 },
+    { "lat": 19.0895558, "lon": 72.8524089 },
+    { "lat": 19.0897121, "lon": 72.8523681 },
+    { "lat": 19.0898721, "lon": 72.8523869 },
+    { "lat": 19.0900161, "lon": 72.8524631 },
+    { "lat": 19.0901264, "lon": 72.8525873 },
+    { "lat": 19.0901832, "lon": 72.8527443 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067758,
+  "bounds": {
+    "minlat": 19.0884497,
+    "minlon": 72.8506477,
+    "maxlat": 19.0890772,
+    "maxlon": 72.8512402
+  },
+  "geometry": [
+    { "lat": 19.0890772, "lon": 72.8512402 },
+    { "lat": 19.0888892, "lon": 72.8511759 },
+    { "lat": 19.0887042, "lon": 72.8510579 },
+    { "lat": 19.0885699, "lon": 72.8508970 },
+    { "lat": 19.0884497, "lon": 72.8506477 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067759,
+  "bounds": {
+    "minlat": 19.0884348,
+    "minlon": 72.8488183,
+    "maxlat": 19.0890395,
+    "maxlon": 72.8493607
+  },
+  "geometry": [
+    { "lat": 19.0890395, "lon": 72.8493607 },
+    { "lat": 19.0887929, "lon": 72.8492770 },
+    { "lat": 19.0886003, "lon": 72.8491428 },
+    { "lat": 19.0885217, "lon": 72.8490409 },
+    { "lat": 19.0884348, "lon": 72.8488183 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067761,
+  "bounds": {
+    "minlat": 19.0958368,
+    "minlon": 72.8600705,
+    "maxlat": 19.0959881,
+    "maxlon": 72.8606578
+  },
+  "geometry": [
+    { "lat": 19.0959881, "lon": 72.8606578 },
+    { "lat": 19.0958927, "lon": 72.8605314 },
+    { "lat": 19.0958691, "lon": 72.8604790 },
+    { "lat": 19.0958368, "lon": 72.8603456 },
+    { "lat": 19.0958409, "lon": 72.8602075 },
+    { "lat": 19.0958758, "lon": 72.8600705 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 509067762,
+  "bounds": {
+    "minlat": 19.0946208,
+    "minlon": 72.8607427,
+    "maxlat": 19.0955095,
+    "maxlon": 72.8614301
+  },
+  "geometry": [
+    { "lat": 19.0955095, "lon": 72.8607427 },
+    { "lat": 19.0949243, "lon": 72.8611685 },
+    { "lat": 19.0946208, "lon": 72.8614301 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 510399287,
+  "bounds": {
+    "minlat": 19.0959931,
+    "minlon": 72.8572082,
+    "maxlat": 19.0985184,
+    "maxlon": 72.8599434
+  },
+  "geometry": [
+    { "lat": 19.0985184, "lon": 72.8572082 },
+    { "lat": 19.0980080, "lon": 72.8577453 },
+    { "lat": 19.0973998, "lon": 72.8584140 },
+    { "lat": 19.0961880, "lon": 72.8597413 },
+    { "lat": 19.0959931, "lon": 72.8599434 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "ref": "14/32",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "46"
+  }
+},
+{
+  "type": "way",
+  "id": 510399288,
+  "bounds": {
+    "minlat": 19.0804560,
+    "minlon": 72.8754246,
+    "maxlat": 19.0817021,
+    "maxlon": 72.8767857
+  },
+  "geometry": [
+    { "lat": 19.0804560, "lon": 72.8767857 },
+    { "lat": 19.0807876, "lon": 72.8764250 },
+    { "lat": 19.0809334, "lon": 72.8762663 },
+    { "lat": 19.0810863, "lon": 72.8760989 },
+    { "lat": 19.0817021, "lon": 72.8754246 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "ref": "14/32",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "46"
+  }
+},
+{
+  "type": "way",
+  "id": 510399290,
+  "bounds": {
+    "minlat": 19.0888005,
+    "minlon": 72.8760723,
+    "maxlat": 19.0888715,
+    "maxlon": 72.8806642
+  },
+  "geometry": [
+    { "lat": 19.0888715, "lon": 72.8806642 },
+    { "lat": 19.0888620, "lon": 72.8799682 },
+    { "lat": 19.0888512, "lon": 72.8791783 },
+    { "lat": 19.0888445, "lon": 72.8787115 },
+    { "lat": 19.0888372, "lon": 72.8782073 },
+    { "lat": 19.0888259, "lon": 72.8774491 },
+    { "lat": 19.0888005, "lon": 72.8760723 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "ref": "09/27",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "197"
+  }
+},
+{
+  "type": "way",
+  "id": 510399291,
+  "bounds": {
+    "minlat": 19.0884228,
+    "minlon": 72.8479198,
+    "maxlat": 19.0884405,
+    "maxlon": 72.8492441
+  },
+  "geometry": [
+    { "lat": 19.0884228, "lon": 72.8479198 },
+    { "lat": 19.0884297, "lon": 72.8484347 },
+    { "lat": 19.0884348, "lon": 72.8488183 },
+    { "lat": 19.0884378, "lon": 72.8490383 },
+    { "lat": 19.0884405, "lon": 72.8492441 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "ref": "09/27",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "197"
+  }
+},
+{
+  "type": "way",
+  "id": 554723257,
+  "bounds": {
+    "minlat": 19.0885521,
+    "minlon": 72.8532560,
+    "maxlat": 19.0901908,
+    "maxlon": 72.8579673
+  },
+  "geometry": [
+    { "lat": 19.0901908, "lon": 72.8532560 },
+    { "lat": 19.0901617, "lon": 72.8534210 },
+    { "lat": 19.0901059, "lon": 72.8535658 },
+    { "lat": 19.0894501, "lon": 72.8549827 },
+    { "lat": 19.0893781, "lon": 72.8551460 },
+    { "lat": 19.0890084, "lon": 72.8559852 },
+    { "lat": 19.0888074, "lon": 72.8565715 },
+    { "lat": 19.0887193, "lon": 72.8569387 },
+    { "lat": 19.0886383, "lon": 72.8572726 },
+    { "lat": 19.0885876, "lon": 72.8575958 },
+    { "lat": 19.0885521, "lon": 72.8579673 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 554735619,
+  "bounds": {
+    "minlat": 19.0887800,
+    "minlon": 72.8741870,
+    "maxlat": 19.0891452,
+    "maxlon": 72.8745380
+  },
+  "geometry": [
+    { "lat": 19.0891452, "lon": 72.8745380 },
+    { "lat": 19.0890236, "lon": 72.8745058 },
+    { "lat": 19.0889247, "lon": 72.8744468 },
+    { "lat": 19.0888309, "lon": 72.8743395 },
+    { "lat": 19.0887800, "lon": 72.8741870 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 557697700,
+  "bounds": {
+    "minlat": 19.0894501,
+    "minlon": 72.8548378,
+    "maxlat": 19.0902197,
+    "maxlon": 72.8551891
+  },
+  "geometry": [
+    { "lat": 19.0894501, "lon": 72.8549827 },
+    { "lat": 19.0895789, "lon": 72.8548838 },
+    { "lat": 19.0897320, "lon": 72.8548378 },
+    { "lat": 19.0898907, "lon": 72.8548502 },
+    { "lat": 19.0900358, "lon": 72.8549194 },
+    { "lat": 19.0901495, "lon": 72.8550372 },
+    { "lat": 19.0902197, "lon": 72.8551891 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 564890874,
+  "bounds": {
+    "minlat": 19.0952459,
+    "minlon": 72.8316704,
+    "maxlat": 19.0959218,
+    "maxlon": 72.8323569
+  },
+  "geometry": [
+    { "lat": 19.0959218, "lon": 72.8320201 },
+    { "lat": 19.0957244, "lon": 72.8322975 },
+    { "lat": 19.0956790, "lon": 72.8323569 },
+    { "lat": 19.0952459, "lon": 72.8320072 },
+    { "lat": 19.0954887, "lon": 72.8316704 },
+    { "lat": 19.0959218, "lon": 72.8320201 }
+  ],
+  "tags": {
+    "aeroway": "terminal",
+    "building": "yes",
+    "height": "12",
+    "name": "ONGC Terminal"
+  }
+},
+{
+  "type": "way",
+  "id": 564890877,
+  "bounds": {
+    "minlat": 19.0921352,
+    "minlon": 72.8341979,
+    "maxlat": 19.0933110,
+    "maxlon": 72.8356800
+  },
+  "geometry": [
+    { "lat": 19.0932133, "lon": 72.8341979 },
+    { "lat": 19.0932326, "lon": 72.8349737 },
+    { "lat": 19.0927787, "lon": 72.8349864 },
+    { "lat": 19.0926787, "lon": 72.8350342 },
+    { "lat": 19.0926168, "lon": 72.8351180 },
+    { "lat": 19.0925684, "lon": 72.8352415 },
+    { "lat": 19.0926333, "lon": 72.8353281 },
+    { "lat": 19.0927392, "lon": 72.8353611 },
+    { "lat": 19.0933085, "lon": 72.8353364 },
+    { "lat": 19.0933110, "lon": 72.8356512 },
+    { "lat": 19.0922764, "lon": 72.8356800 },
+    { "lat": 19.0922649, "lon": 72.8352161 },
+    { "lat": 19.0923650, "lon": 72.8352133 },
+    { "lat": 19.0923529, "lon": 72.8347286 },
+    { "lat": 19.0921478, "lon": 72.8347343 },
+    { "lat": 19.0921352, "lon": 72.8342279 },
+    { "lat": 19.0932133, "lon": 72.8341979 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 564897989,
+  "bounds": {
+    "minlat": 19.0959647,
+    "minlon": 72.8332010,
+    "maxlat": 19.0962486,
+    "maxlon": 72.8334425
+  },
+  "geometry": [
+    { "lat": 19.0959647, "lon": 72.8334425 },
+    { "lat": 19.0960548, "lon": 72.8333099 },
+    { "lat": 19.0961272, "lon": 72.8332275 },
+    { "lat": 19.0961867, "lon": 72.8332010 },
+    { "lat": 19.0962486, "lon": 72.8332198 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897990,
+  "bounds": {
+    "minlat": 19.0923978,
+    "minlon": 72.8345313,
+    "maxlat": 19.0932681,
+    "maxlon": 72.8355197
+  },
+  "geometry": [
+    { "lat": 19.0931132, "lon": 72.8345313 },
+    { "lat": 19.0923978, "lon": 72.8345377 },
+    { "lat": 19.0924012, "lon": 72.8349586 },
+    { "lat": 19.0924057, "lon": 72.8355197 },
+    { "lat": 19.0932681, "lon": 72.8355119 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897991,
+  "bounds": {
+    "minlat": 19.0959422,
+    "minlon": 72.8325203,
+    "maxlat": 19.0960848,
+    "maxlon": 72.8329758
+  },
+  "geometry": [
+    { "lat": 19.0960848, "lon": 72.8325203 },
+    { "lat": 19.0960065, "lon": 72.8326411 },
+    { "lat": 19.0959595, "lon": 72.8327404 },
+    { "lat": 19.0959422, "lon": 72.8328427 },
+    { "lat": 19.0960008, "lon": 72.8329758 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897992,
+  "bounds": {
+    "minlat": 19.0961052,
+    "minlon": 72.8333581,
+    "maxlat": 19.0963992,
+    "maxlon": 72.8335752
+  },
+  "geometry": [
+    { "lat": 19.0961052, "lon": 72.8335752 },
+    { "lat": 19.0961994, "lon": 72.8334458 },
+    { "lat": 19.0962563, "lon": 72.8333824 },
+    { "lat": 19.0963346, "lon": 72.8333581 },
+    { "lat": 19.0963992, "lon": 72.8333706 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897993,
+  "bounds": {
+    "minlat": 19.0955069,
+    "minlon": 72.8328411,
+    "maxlat": 19.0958918,
+    "maxlon": 72.8330976
+  },
+  "geometry": [
+    { "lat": 19.0955069, "lon": 72.8330976 },
+    { "lat": 19.0956099, "lon": 72.8329526 },
+    { "lat": 19.0957012, "lon": 72.8328719 },
+    { "lat": 19.0957970, "lon": 72.8328411 },
+    { "lat": 19.0958918, "lon": 72.8328650 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897994,
+  "bounds": {
+    "minlat": 19.0963511,
+    "minlon": 72.8329992,
+    "maxlat": 19.0964607,
+    "maxlon": 72.8333706
+  },
+  "geometry": [
+    { "lat": 19.0964607, "lon": 72.8329992 },
+    { "lat": 19.0963804, "lon": 72.8331015 },
+    { "lat": 19.0963511, "lon": 72.8332005 },
+    { "lat": 19.0963519, "lon": 72.8332784 },
+    { "lat": 19.0963992, "lon": 72.8333706 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897995,
+  "bounds": {
+    "minlat": 19.0956534,
+    "minlon": 72.8329623,
+    "maxlat": 19.0960008,
+    "maxlon": 72.8332153
+  },
+  "geometry": [
+    { "lat": 19.0956534, "lon": 72.8332153 },
+    { "lat": 19.0957615, "lon": 72.8330663 },
+    { "lat": 19.0958320, "lon": 72.8329919 },
+    { "lat": 19.0959085, "lon": 72.8329623 },
+    { "lat": 19.0960008, "lon": 72.8329758 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897996,
+  "bounds": {
+    "minlat": 19.0962165,
+    "minlon": 72.8328335,
+    "maxlat": 19.0963381,
+    "maxlon": 72.8332198
+  },
+  "geometry": [
+    { "lat": 19.0963381, "lon": 72.8328335 },
+    { "lat": 19.0962777, "lon": 72.8329408 },
+    { "lat": 19.0962324, "lon": 72.8330257 },
+    { "lat": 19.0962165, "lon": 72.8331217 },
+    { "lat": 19.0962486, "lon": 72.8332198 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897997,
+  "bounds": {
+    "minlat": 19.0958023,
+    "minlon": 72.8330863,
+    "maxlat": 19.0961153,
+    "maxlon": 72.8333193
+  },
+  "geometry": [
+    { "lat": 19.0958023, "lon": 72.8333193 },
+    { "lat": 19.0958925, "lon": 72.8331845 },
+    { "lat": 19.0959646, "lon": 72.8331294 },
+    { "lat": 19.0960373, "lon": 72.8330910 },
+    { "lat": 19.0961153, "lon": 72.8330863 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 564897998,
+  "bounds": {
+    "minlat": 19.0960981,
+    "minlon": 72.8326784,
+    "maxlat": 19.0962172,
+    "maxlon": 72.8330863
+  },
+  "geometry": [
+    { "lat": 19.0962172, "lon": 72.8326784 },
+    { "lat": 19.0961479, "lon": 72.8327754 },
+    { "lat": 19.0961037, "lon": 72.8328835 },
+    { "lat": 19.0960981, "lon": 72.8329810 },
+    { "lat": 19.0961153, "lon": 72.8330863 }
+  ],
+  "tags": {
+    "aeroway": "taxilane"
+  }
+},
+{
+  "type": "way",
+  "id": 706495627,
+  "bounds": {
+    "minlat": 19.0918871,
+    "minlon": 72.8641744,
+    "maxlat": 19.0920875,
+    "maxlon": 72.8650541
+  },
+  "geometry": [
+    { "lat": 19.0920875, "lon": 72.8641744 },
+    { "lat": 19.0919748, "lon": 72.8643221 },
+    { "lat": 19.0919084, "lon": 72.8644996 },
+    { "lat": 19.0918871, "lon": 72.8646891 },
+    { "lat": 19.0919122, "lon": 72.8648781 },
+    { "lat": 19.0919821, "lon": 72.8650541 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 706495628,
+  "bounds": {
+    "minlat": 19.0901607,
+    "minlon": 72.8512242,
+    "maxlat": 19.0909272,
+    "maxlon": 72.8563954
+  },
+  "geometry": [
+    { "lat": 19.0906874, "lon": 72.8563954 },
+    { "lat": 19.0907636, "lon": 72.8563379 },
+    { "lat": 19.0908334, "lon": 72.8562695 },
+    { "lat": 19.0908942, "lon": 72.8561810 },
+    { "lat": 19.0909272, "lon": 72.8560817 },
+    { "lat": 19.0909069, "lon": 72.8542505 },
+    { "lat": 19.0909016, "lon": 72.8537667 },
+    { "lat": 19.0908765, "lon": 72.8515005 },
+    { "lat": 19.0908080, "lon": 72.8513798 },
+    { "lat": 19.0907193, "lon": 72.8512859 },
+    { "lat": 19.0905596, "lon": 72.8512350 },
+    { "lat": 19.0904151, "lon": 72.8512242 },
+    { "lat": 19.0902604, "lon": 72.8512310 },
+    { "lat": 19.0901607, "lon": 72.8512351 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 706495629,
+  "bounds": {
+    "minlat": 19.0845052,
+    "minlon": 72.8554633,
+    "maxlat": 19.0865776,
+    "maxlon": 72.8574631
+  },
+  "geometry": [
+    { "lat": 19.0851409, "lon": 72.8554633 },
+    { "lat": 19.0851784, "lon": 72.8562883 },
+    { "lat": 19.0850694, "lon": 72.8562990 },
+    { "lat": 19.0851327, "lon": 72.8570044 },
+    { "lat": 19.0845052, "lon": 72.8570619 },
+    { "lat": 19.0845383, "lon": 72.8574631 },
+    { "lat": 19.0845682, "lon": 72.8574625 },
+    { "lat": 19.0856473, "lon": 72.8574403 },
+    { "lat": 19.0862049, "lon": 72.8574523 },
+    { "lat": 19.0861720, "lon": 72.8570446 },
+    { "lat": 19.0865776, "lon": 72.8565940 },
+    { "lat": 19.0859413, "lon": 72.8561702 },
+    { "lat": 19.0860250, "lon": 72.8560200 },
+    { "lat": 19.0856080, "lon": 72.8557815 },
+    { "lat": 19.0851409, "lon": 72.8554633 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 706495632,
+  "bounds": {
+    "minlat": 19.0868487,
+    "minlon": 72.8577153,
+    "maxlat": 19.0880050,
+    "maxlon": 72.8598500
+  },
+  "geometry": [
+    { "lat": 19.0873381, "lon": 72.8598500 },
+    { "lat": 19.0873151, "lon": 72.8593781 },
+    { "lat": 19.0872670, "lon": 72.8591180 },
+    { "lat": 19.0871960, "lon": 72.8589222 },
+    { "lat": 19.0868589, "lon": 72.8582865 },
+    { "lat": 19.0868487, "lon": 72.8580960 },
+    { "lat": 19.0869046, "lon": 72.8578976 },
+    { "lat": 19.0869933, "lon": 72.8577822 },
+    { "lat": 19.0871543, "lon": 72.8577153 },
+    { "lat": 19.0873000, "lon": 72.8577206 },
+    { "lat": 19.0874216, "lon": 72.8577715 },
+    { "lat": 19.0875053, "lon": 72.8578493 },
+    { "lat": 19.0875712, "lon": 72.8579620 },
+    { "lat": 19.0878317, "lon": 72.8584260 },
+    { "lat": 19.0880050, "lon": 72.8587346 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 706495633,
+  "bounds": {
+    "minlat": 19.0861501,
+    "minlon": 72.8593329,
+    "maxlat": 19.0876351,
+    "maxlon": 72.8593781
+  },
+  "geometry": [
+    { "lat": 19.0861501, "lon": 72.8593757 },
+    { "lat": 19.0864268, "lon": 72.8593764 },
+    { "lat": 19.0870264, "lon": 72.8593779 },
+    { "lat": 19.0873151, "lon": 72.8593781 },
+    { "lat": 19.0874774, "lon": 72.8593755 },
+    { "lat": 19.0876351, "lon": 72.8593329 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 706495637,
+  "bounds": {
+    "minlat": 19.0852222,
+    "minlon": 72.8598127,
+    "maxlat": 19.0856625,
+    "maxlon": 72.8599817
+  },
+  "geometry": [
+    { "lat": 19.0856625, "lon": 72.8598180 },
+    { "lat": 19.0856607, "lon": 72.8599817 },
+    { "lat": 19.0852222, "lon": 72.8599763 },
+    { "lat": 19.0852240, "lon": 72.8598127 },
+    { "lat": 19.0856625, "lon": 72.8598180 }
+  ],
+  "tags": {
+    "aeroway": "terminal",
+    "building": "transportation",
+    "name": "General Aviation Terminal",
+    "website": "https://www.csia.in/corporate-aviation/corporate-aviation.aspx"
+  }
+},
+{
+  "type": "way",
+  "id": 706495638,
+  "bounds": {
+    "minlat": 19.0906357,
+    "minlon": 72.8508179,
+    "maxlat": 19.0951778,
+    "maxlon": 72.8623098
+  },
+  "geometry": [
+    { "lat": 19.0918168, "lon": 72.8514522 },
+    { "lat": 19.0917965, "lon": 72.8509533 },
+    { "lat": 19.0917775, "lon": 72.8508782 },
+    { "lat": 19.0917180, "lon": 72.8508179 },
+    { "lat": 19.0906838, "lon": 72.8508487 },
+    { "lat": 19.0907776, "lon": 72.8557652 },
+    { "lat": 19.0908029, "lon": 72.8594828 },
+    { "lat": 19.0906762, "lon": 72.8596169 },
+    { "lat": 19.0906357, "lon": 72.8614032 },
+    { "lat": 19.0910108, "lon": 72.8619155 },
+    { "lat": 19.0914011, "lon": 72.8623098 },
+    { "lat": 19.0914822, "lon": 72.8623098 },
+    { "lat": 19.0916647, "lon": 72.8623098 },
+    { "lat": 19.0928459, "lon": 72.8610063 },
+    { "lat": 19.0930182, "lon": 72.8611069 },
+    { "lat": 19.0933566, "lon": 72.8604913 },
+    { "lat": 19.0934251, "lon": 72.8604483 },
+    { "lat": 19.0935252, "lon": 72.8604537 },
+    { "lat": 19.0936975, "lon": 72.8601372 },
+    { "lat": 19.0942602, "lon": 72.8599387 },
+    { "lat": 19.0946860, "lon": 72.8601909 },
+    { "lat": 19.0949961, "lon": 72.8596733 },
+    { "lat": 19.0951778, "lon": 72.8593701 },
+    { "lat": 19.0950752, "lon": 72.8593080 },
+    { "lat": 19.0913935, "lon": 72.8570795 },
+    { "lat": 19.0913023, "lon": 72.8570071 },
+    { "lat": 19.0912389, "lon": 72.8569105 },
+    { "lat": 19.0910881, "lon": 72.8564961 },
+    { "lat": 19.0910703, "lon": 72.8563929 },
+    { "lat": 19.0912098, "lon": 72.8561836 },
+    { "lat": 19.0917408, "lon": 72.8561689 },
+    { "lat": 19.0918498, "lon": 72.8559650 },
+    { "lat": 19.0918713, "lon": 72.8557840 },
+    { "lat": 19.0918168, "lon": 72.8514522 }
+  ],
+  "tags": {
+    "aeroway": "apron",
+    "ref": "Airport area",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 706495652,
+  "bounds": {
+    "minlat": 19.0947576,
+    "minlon": 72.8293285,
+    "maxlat": 19.0952487,
+    "maxlon": 72.8304130
+  },
+  "geometry": [
+    { "lat": 19.0951397, "lon": 72.8304130 },
+    { "lat": 19.0951562, "lon": 72.8303352 },
+    { "lat": 19.0951801, "lon": 72.8302264 },
+    { "lat": 19.0952487, "lon": 72.8299141 },
+    { "lat": 19.0951215, "lon": 72.8295465 },
+    { "lat": 19.0950461, "lon": 72.8293285 },
+    { "lat": 19.0947576, "lon": 72.8293954 },
+    { "lat": 19.0948457, "lon": 72.8299302 },
+    { "lat": 19.0948407, "lon": 72.8300697 },
+    { "lat": 19.0948254, "lon": 72.8302467 },
+    { "lat": 19.0949547, "lon": 72.8302574 },
+    { "lat": 19.0951397, "lon": 72.8304130 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 715563411,
+  "bounds": {
+    "minlat": 19.0912373,
+    "minlon": 72.8641527,
+    "maxlat": 19.0920875,
+    "maxlon": 72.8643042
+  },
+  "geometry": [
+    { "lat": 19.0920875, "lon": 72.8641744 },
+    { "lat": 19.0919223, "lon": 72.8642587 },
+    { "lat": 19.0917470, "lon": 72.8643042 },
+    { "lat": 19.0915665, "lon": 72.8643011 },
+    { "lat": 19.0913927, "lon": 72.8642496 },
+    { "lat": 19.0912373, "lon": 72.8641527 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 715563412,
+  "bounds": {
+    "minlat": 19.0912373,
+    "minlon": 72.8641527,
+    "maxlat": 19.0913963,
+    "maxlon": 72.8650057
+  },
+  "geometry": [
+    { "lat": 19.0913201, "lon": 72.8650057 },
+    { "lat": 19.0913712, "lon": 72.8648273 },
+    { "lat": 19.0913963, "lon": 72.8646507 },
+    { "lat": 19.0913814, "lon": 72.8644728 },
+    { "lat": 19.0913274, "lon": 72.8643037 },
+    { "lat": 19.0912373, "lon": 72.8641527 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 715563413,
+  "bounds": {
+    "minlat": 19.0903638,
+    "minlon": 72.8648481,
+    "maxlat": 19.0911063,
+    "maxlon": 72.8653531
+  },
+  "geometry": [
+    { "lat": 19.0911063, "lon": 72.8652374 },
+    { "lat": 19.0909797, "lon": 72.8653210 },
+    { "lat": 19.0908328, "lon": 72.8653531 },
+    { "lat": 19.0906840, "lon": 72.8653327 },
+    { "lat": 19.0905496, "lon": 72.8652621 },
+    { "lat": 19.0904442, "lon": 72.8651491 },
+    { "lat": 19.0903795, "lon": 72.8650059 },
+    { "lat": 19.0903638, "lon": 72.8648481 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 715563414,
+  "bounds": {
+    "minlat": 19.0898658,
+    "minlon": 72.8664493,
+    "maxlat": 19.0903885,
+    "maxlon": 72.8667146
+  },
+  "geometry": [
+    { "lat": 19.0903885, "lon": 72.8667146 },
+    { "lat": 19.0903482, "lon": 72.8665899 },
+    { "lat": 19.0903142, "lon": 72.8665470 },
+    { "lat": 19.0902383, "lon": 72.8664916 },
+    { "lat": 19.0901476, "lon": 72.8664493 },
+    { "lat": 19.0900568, "lon": 72.8664570 },
+    { "lat": 19.0899570, "lon": 72.8664974 },
+    { "lat": 19.0898658, "lon": 72.8665812 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 715563415,
+  "bounds": {
+    "minlat": 19.0903869,
+    "minlon": 72.8657477,
+    "maxlat": 19.0906352,
+    "maxlon": 72.8665926
+  },
+  "geometry": [
+    { "lat": 19.0903869, "lon": 72.8665926 },
+    { "lat": 19.0904286, "lon": 72.8661228 },
+    { "lat": 19.0905211, "lon": 72.8659228 },
+    { "lat": 19.0906352, "lon": 72.8657477 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 715563416,
+  "bounds": {
+    "minlat": 19.0886620,
+    "minlon": 72.8649704,
+    "maxlat": 19.0889525,
+    "maxlon": 72.8657771
+  },
+  "geometry": [
+    { "lat": 19.0889525, "lon": 72.8649704 },
+    { "lat": 19.0887572, "lon": 72.8652310 },
+    { "lat": 19.0886796, "lon": 72.8654741 },
+    { "lat": 19.0886620, "lon": 72.8657771 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 715563417,
+  "bounds": {
+    "minlat": 19.0884956,
+    "minlon": 72.8649755,
+    "maxlat": 19.0886507,
+    "maxlon": 72.8654594
+  },
+  "geometry": [
+    { "lat": 19.0884956, "lon": 72.8654594 },
+    { "lat": 19.0885966, "lon": 72.8653201 },
+    { "lat": 19.0886338, "lon": 72.8651896 },
+    { "lat": 19.0886507, "lon": 72.8649755 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 715563418,
+  "bounds": {
+    "minlat": 19.0880050,
+    "minlon": 72.8587346,
+    "maxlat": 19.0885952,
+    "maxlon": 72.8609937
+  },
+  "geometry": [
+    { "lat": 19.0885952, "lon": 72.8609937 },
+    { "lat": 19.0885175, "lon": 72.8603044 },
+    { "lat": 19.0884270, "lon": 72.8598887 },
+    { "lat": 19.0883089, "lon": 72.8594823 },
+    { "lat": 19.0881767, "lon": 72.8591057 },
+    { "lat": 19.0881270, "lon": 72.8589982 },
+    { "lat": 19.0880050, "lon": 72.8587346 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381172,
+  "bounds": {
+    "minlat": 19.0799340,
+    "minlon": 72.8708041,
+    "maxlat": 19.0833101,
+    "maxlon": 72.8752605
+  },
+  "geometry": [
+    { "lat": 19.0800920, "lon": 72.8748700 },
+    { "lat": 19.0799340, "lon": 72.8746164 },
+    { "lat": 19.0816797, "lon": 72.8708041 },
+    { "lat": 19.0831427, "lon": 72.8714455 },
+    { "lat": 19.0833101, "lon": 72.8715099 },
+    { "lat": 19.0812438, "lon": 72.8738194 },
+    { "lat": 19.0811052, "lon": 72.8739949 },
+    { "lat": 19.0807934, "lon": 72.8745699 },
+    { "lat": 19.0805569, "lon": 72.8752605 },
+    { "lat": 19.0800920, "lon": 72.8748700 }
+  ],
+  "tags": {
+    "aeroway": "apron",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 764381173,
+  "bounds": {
+    "minlat": 19.0848614,
+    "minlon": 72.8733125,
+    "maxlat": 19.0855977,
+    "maxlon": 72.8737816
+  },
+  "geometry": [
+    { "lat": 19.0855977, "lon": 72.8736890 },
+    { "lat": 19.0854521, "lon": 72.8737628 },
+    { "lat": 19.0853076, "lon": 72.8737816 },
+    { "lat": 19.0851682, "lon": 72.8737602 },
+    { "lat": 19.0850313, "lon": 72.8736797 },
+    { "lat": 19.0849274, "lon": 72.8735429 },
+    { "lat": 19.0848614, "lon": 72.8733125 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381174,
+  "bounds": {
+    "minlat": 19.0900443,
+    "minlon": 72.8510190,
+    "maxlat": 19.0901110,
+    "maxlon": 72.8513695
+  },
+  "geometry": [
+    { "lat": 19.0900443, "lon": 72.8513695 },
+    { "lat": 19.0900780, "lon": 72.8512940 },
+    { "lat": 19.0900920, "lon": 72.8512365 },
+    { "lat": 19.0901110, "lon": 72.8511451 },
+    { "lat": 19.0901097, "lon": 72.8510190 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381175,
+  "bounds": {
+    "minlat": 19.0898115,
+    "minlon": 72.8512417,
+    "maxlat": 19.0901658,
+    "maxlon": 72.8515783
+  },
+  "geometry": [
+    { "lat": 19.0898115, "lon": 72.8512417 },
+    { "lat": 19.0899449, "lon": 72.8512953 },
+    { "lat": 19.0900443, "lon": 72.8513695 },
+    { "lat": 19.0901211, "lon": 72.8514643 },
+    { "lat": 19.0901658, "lon": 72.8515783 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381176,
+  "bounds": {
+    "minlat": 19.0896573,
+    "minlon": 72.8507563,
+    "maxlat": 19.0900427,
+    "maxlon": 72.8512401
+  },
+  "geometry": [
+    { "lat": 19.0900427, "lon": 72.8507563 },
+    { "lat": 19.0900375, "lon": 72.8508890 },
+    { "lat": 19.0899893, "lon": 72.8510097 },
+    { "lat": 19.0899082, "lon": 72.8511062 },
+    { "lat": 19.0897967, "lon": 72.8511867 },
+    { "lat": 19.0896573, "lon": 72.8512401 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381178,
+  "bounds": {
+    "minlat": 19.0877878,
+    "minlon": 72.8589839,
+    "maxlat": 19.0882651,
+    "maxlon": 72.8590858
+  },
+  "geometry": [
+    { "lat": 19.0882651, "lon": 72.8590542 },
+    { "lat": 19.0881270, "lon": 72.8589982 },
+    { "lat": 19.0880173, "lon": 72.8589839 },
+    { "lat": 19.0879260, "lon": 72.8590107 },
+    { "lat": 19.0877878, "lon": 72.8590858 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381179,
+  "bounds": {
+    "minlat": 19.0869685,
+    "minlon": 72.8574805,
+    "maxlat": 19.0873000,
+    "maxlon": 72.8577206
+  },
+  "geometry": [
+    { "lat": 19.0869685, "lon": 72.8574805 },
+    { "lat": 19.0871200, "lon": 72.8576133 },
+    { "lat": 19.0872012, "lon": 72.8576617 },
+    { "lat": 19.0873000, "lon": 72.8577206 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381180,
+  "bounds": {
+    "minlat": 19.0885680,
+    "minlon": 72.8592737,
+    "maxlat": 19.0886726,
+    "maxlon": 72.8595533
+  },
+  "geometry": [
+    { "lat": 19.0886726, "lon": 72.8595533 },
+    { "lat": 19.0886104, "lon": 72.8594238 },
+    { "lat": 19.0885680, "lon": 72.8592737 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381181,
+  "bounds": {
+    "minlat": 19.0897389,
+    "minlon": 72.8606589,
+    "maxlat": 19.0903013,
+    "maxlon": 72.8608886
+  },
+  "geometry": [
+    { "lat": 19.0903013, "lon": 72.8606589 },
+    { "lat": 19.0902230, "lon": 72.8607695 },
+    { "lat": 19.0901164, "lon": 72.8608487 },
+    { "lat": 19.0899917, "lon": 72.8608886 },
+    { "lat": 19.0898615, "lon": 72.8608850 },
+    { "lat": 19.0897389, "lon": 72.8608384 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381182,
+  "bounds": {
+    "minlat": 19.0903195,
+    "minlon": 72.8618812,
+    "maxlat": 19.0906956,
+    "maxlon": 72.8620805
+  },
+  "geometry": [
+    { "lat": 19.0903195, "lon": 72.8618812 },
+    { "lat": 19.0903541, "lon": 72.8619747 },
+    { "lat": 19.0904235, "lon": 72.8620450 },
+    { "lat": 19.0905135, "lon": 72.8620805 },
+    { "lat": 19.0906094, "lon": 72.8620754 },
+    { "lat": 19.0906956, "lon": 72.8620306 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381183,
+  "bounds": {
+    "minlat": 19.0902276,
+    "minlon": 72.8634162,
+    "maxlat": 19.0903424,
+    "maxlon": 72.8635893
+  },
+  "geometry": [
+    { "lat": 19.0902276, "lon": 72.8635893 },
+    { "lat": 19.0902960, "lon": 72.8635047 },
+    { "lat": 19.0903424, "lon": 72.8634162 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381184,
+  "bounds": {
+    "minlat": 19.0896632,
+    "minlon": 72.8641109,
+    "maxlat": 19.0903589,
+    "maxlon": 72.8645227
+  },
+  "geometry": [
+    { "lat": 19.0896632, "lon": 72.8641836 },
+    { "lat": 19.0897444, "lon": 72.8641473 },
+    { "lat": 19.0898019, "lon": 72.8641215 },
+    { "lat": 19.0899521, "lon": 72.8641109 },
+    { "lat": 19.0900973, "lon": 72.8641529 },
+    { "lat": 19.0902216, "lon": 72.8642428 },
+    { "lat": 19.0903113, "lon": 72.8643707 },
+    { "lat": 19.0903589, "lon": 72.8645227 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381185,
+  "bounds": {
+    "minlat": 19.0919461,
+    "minlon": 72.8708151,
+    "maxlat": 19.0923087,
+    "maxlon": 72.8711772
+  },
+  "geometry": [
+    { "lat": 19.0919461, "lon": 72.8708151 },
+    { "lat": 19.0920703, "lon": 72.8708634 },
+    { "lat": 19.0921717, "lon": 72.8709331 },
+    { "lat": 19.0922502, "lon": 72.8710324 },
+    { "lat": 19.0923087, "lon": 72.8711772 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381186,
+  "bounds": {
+    "minlat": 19.0913300,
+    "minlon": 72.8708151,
+    "maxlat": 19.0916343,
+    "maxlon": 72.8711505
+  },
+  "geometry": [
+    { "lat": 19.0916343, "lon": 72.8708151 },
+    { "lat": 19.0915266, "lon": 72.8708553 },
+    { "lat": 19.0914391, "lon": 72.8709224 },
+    { "lat": 19.0913758, "lon": 72.8710176 },
+    { "lat": 19.0913300, "lon": 72.8711505 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381187,
+  "bounds": {
+    "minlat": 19.0913207,
+    "minlon": 72.8704503,
+    "maxlat": 19.0916343,
+    "maxlon": 72.8708151
+  },
+  "geometry": [
+    { "lat": 19.0916343, "lon": 72.8708151 },
+    { "lat": 19.0915279, "lon": 72.8707588 },
+    { "lat": 19.0914189, "lon": 72.8706649 },
+    { "lat": 19.0913631, "lon": 72.8705657 },
+    { "lat": 19.0913207, "lon": 72.8704503 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381188,
+  "bounds": {
+    "minlat": 19.0916343,
+    "minlon": 72.8708151,
+    "maxlat": 19.0919461,
+    "maxlon": 72.8708151
+  },
+  "geometry": [
+    { "lat": 19.0919461, "lon": 72.8708151 },
+    { "lat": 19.0918892, "lon": 72.8708151 },
+    { "lat": 19.0916343, "lon": 72.8708151 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381189,
+  "bounds": {
+    "minlat": 19.0919461,
+    "minlon": 72.8704901,
+    "maxlat": 19.0923049,
+    "maxlon": 72.8708151
+  },
+  "geometry": [
+    { "lat": 19.0923049, "lon": 72.8704901 },
+    { "lat": 19.0922553, "lon": 72.8706032 },
+    { "lat": 19.0921793, "lon": 72.8707051 },
+    { "lat": 19.0920906, "lon": 72.8707722 },
+    { "lat": 19.0919461, "lon": 72.8708151 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381190,
+  "bounds": {
+    "minlat": 19.0913454,
+    "minlon": 72.8723118,
+    "maxlat": 19.0916674,
+    "maxlon": 72.8726339
+  },
+  "geometry": [
+    { "lat": 19.0913454, "lon": 72.8723118 },
+    { "lat": 19.0913910, "lon": 72.8724137 },
+    { "lat": 19.0914670, "lon": 72.8725009 },
+    { "lat": 19.0915633, "lon": 72.8725800 },
+    { "lat": 19.0916674, "lon": 72.8726339 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381191,
+  "bounds": {
+    "minlat": 19.0910298,
+    "minlon": 72.8723118,
+    "maxlat": 19.0913454,
+    "maxlon": 72.8726504
+  },
+  "geometry": [
+    { "lat": 19.0913454, "lon": 72.8723118 },
+    { "lat": 19.0913263, "lon": 72.8724056 },
+    { "lat": 19.0912566, "lon": 72.8725156 },
+    { "lat": 19.0911717, "lon": 72.8725827 },
+    { "lat": 19.0910298, "lon": 72.8726504 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381192,
+  "bounds": {
+    "minlat": 19.0925089,
+    "minlon": 72.8662130,
+    "maxlat": 19.0930270,
+    "maxlon": 72.8663078
+  },
+  "geometry": [
+    { "lat": 19.0925089, "lon": 72.8662985 },
+    { "lat": 19.0926061, "lon": 72.8662415 },
+    { "lat": 19.0927138, "lon": 72.8662130 },
+    { "lat": 19.0928249, "lon": 72.8662150 },
+    { "lat": 19.0929317, "lon": 72.8662473 },
+    { "lat": 19.0930270, "lon": 72.8663078 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381193,
+  "bounds": {
+    "minlat": 19.0925089,
+    "minlon": 72.8657582,
+    "maxlat": 19.0926185,
+    "maxlon": 72.8662985
+  },
+  "geometry": [
+    { "lat": 19.0925617, "lon": 72.8657582 },
+    { "lat": 19.0926111, "lon": 72.8658930 },
+    { "lat": 19.0926185, "lon": 72.8660374 },
+    { "lat": 19.0925832, "lon": 72.8661770 },
+    { "lat": 19.0925089, "lon": 72.8662985 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381194,
+  "bounds": {
+    "minlat": 19.0911811,
+    "minlon": 72.8676839,
+    "maxlat": 19.0912255,
+    "maxlon": 72.8685012
+  },
+  "geometry": [
+    { "lat": 19.0912183, "lon": 72.8685012 },
+    { "lat": 19.0911895, "lon": 72.8682977 },
+    { "lat": 19.0911811, "lon": 72.8680922 },
+    { "lat": 19.0911931, "lon": 72.8678868 },
+    { "lat": 19.0912255, "lon": 72.8676839 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381195,
+  "bounds": {
+    "minlat": 19.0906346,
+    "minlon": 72.8682880,
+    "maxlat": 19.0910901,
+    "maxlon": 72.8683509
+  },
+  "geometry": [
+    { "lat": 19.0906346, "lon": 72.8683396 },
+    { "lat": 19.0907462, "lon": 72.8682996 },
+    { "lat": 19.0908636, "lon": 72.8682880 },
+    { "lat": 19.0909803, "lon": 72.8683054 },
+    { "lat": 19.0910901, "lon": 72.8683509 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381196,
+  "bounds": {
+    "minlat": 19.0904156,
+    "minlon": 72.8684273,
+    "maxlat": 19.0905565,
+    "maxlon": 72.8687621
+  },
+  "geometry": [
+    { "lat": 19.0905565, "lon": 72.8684273 },
+    { "lat": 19.0904888, "lon": 72.8685276 },
+    { "lat": 19.0904431, "lon": 72.8686409 },
+    { "lat": 19.0904156, "lon": 72.8687621 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381197,
+  "bounds": {
+    "minlat": 19.0906058,
+    "minlon": 72.8678323,
+    "maxlat": 19.0913454,
+    "maxlon": 72.8723118
+  },
+  "geometry": [
+    { "lat": 19.0906058, "lon": 72.8678323 },
+    { "lat": 19.0908483, "lon": 72.8681003 },
+    { "lat": 19.0910901, "lon": 72.8683509 },
+    { "lat": 19.0911578, "lon": 72.8684199 },
+    { "lat": 19.0912183, "lon": 72.8685012 },
+    { "lat": 19.0912719, "lon": 72.8686278 },
+    { "lat": 19.0912985, "lon": 72.8687780 },
+    { "lat": 19.0913207, "lon": 72.8704503 },
+    { "lat": 19.0913300, "lon": 72.8711505 },
+    { "lat": 19.0913454, "lon": 72.8723118 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381198,
+  "bounds": {
+    "minlat": 19.0904000,
+    "minlon": 72.8675825,
+    "maxlat": 19.0911079,
+    "maxlon": 72.8678957
+  },
+  "geometry": [
+    { "lat": 19.0911079, "lon": 72.8678187 },
+    { "lat": 19.0909462, "lon": 72.8678909 },
+    { "lat": 19.0907708, "lon": 72.8678957 },
+    { "lat": 19.0906058, "lon": 72.8678323 },
+    { "lat": 19.0904860, "lon": 72.8677252 },
+    { "lat": 19.0904000, "lon": 72.8675825 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381199,
+  "bounds": {
+    "minlat": 19.0902858,
+    "minlon": 72.8682780,
+    "maxlat": 19.0904092,
+    "maxlon": 72.8686089
+  },
+  "geometry": [
+    { "lat": 19.0904092, "lon": 72.8682780 },
+    { "lat": 19.0903962, "lon": 72.8683977 },
+    { "lat": 19.0903524, "lon": 72.8685100 },
+    { "lat": 19.0902858, "lon": 72.8686089 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381200,
+  "bounds": {
+    "minlat": 19.0898382,
+    "minlon": 72.8690020,
+    "maxlat": 19.0904223,
+    "maxlon": 72.8692647
+  },
+  "geometry": [
+    { "lat": 19.0898382, "lon": 72.8690833 },
+    { "lat": 19.0899641, "lon": 72.8690158 },
+    { "lat": 19.0901048, "lon": 72.8690020 },
+    { "lat": 19.0902403, "lon": 72.8690441 },
+    { "lat": 19.0903517, "lon": 72.8691359 },
+    { "lat": 19.0904223, "lon": 72.8692647 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381201,
+  "bounds": {
+    "minlat": 19.0889193,
+    "minlon": 72.8700721,
+    "maxlat": 19.0892196,
+    "maxlon": 72.8704707
+  },
+  "geometry": [
+    { "lat": 19.0889193, "lon": 72.8700866 },
+    { "lat": 19.0889856, "lon": 72.8700721 },
+    { "lat": 19.0890581, "lon": 72.8700892 },
+    { "lat": 19.0891186, "lon": 72.8701311 },
+    { "lat": 19.0891795, "lon": 72.8702277 },
+    { "lat": 19.0892061, "lon": 72.8703189 },
+    { "lat": 19.0892196, "lon": 72.8704707 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381202,
+  "bounds": {
+    "minlat": 19.0870161,
+    "minlon": 72.8710887,
+    "maxlat": 19.0876677,
+    "maxlon": 72.8714696
+  },
+  "geometry": [
+    { "lat": 19.0870161, "lon": 72.8710887 },
+    { "lat": 19.0870873, "lon": 72.8712761 },
+    { "lat": 19.0871681, "lon": 72.8713703 },
+    { "lat": 19.0873076, "lon": 72.8714481 },
+    { "lat": 19.0874596, "lon": 72.8714696 },
+    { "lat": 19.0876677, "lon": 72.8714350 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381203,
+  "bounds": {
+    "minlat": 19.0869866,
+    "minlon": 72.8691670,
+    "maxlat": 19.0874788,
+    "maxlon": 72.8693211
+  },
+  "geometry": [
+    { "lat": 19.0874788, "lon": 72.8691670 },
+    { "lat": 19.0873000, "lon": 72.8692916 },
+    { "lat": 19.0871758, "lon": 72.8693211 },
+    { "lat": 19.0870693, "lon": 72.8692862 },
+    { "lat": 19.0869866, "lon": 72.8691952 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381204,
+  "bounds": {
+    "minlat": 19.0929496,
+    "minlon": 72.8603115,
+    "maxlat": 19.0938065,
+    "maxlon": 72.8632405
+  },
+  "geometry": [
+    { "lat": 19.0929496, "lon": 72.8632405 },
+    { "lat": 19.0933528, "lon": 72.8623849 },
+    { "lat": 19.0936316, "lon": 72.8614783 },
+    { "lat": 19.0937913, "lon": 72.8608292 },
+    { "lat": 19.0938065, "lon": 72.8606442 },
+    { "lat": 19.0937761, "lon": 72.8604725 },
+    { "lat": 19.0936958, "lon": 72.8603115 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381205,
+  "bounds": {
+    "minlat": 19.0967823,
+    "minlon": 72.8759944,
+    "maxlat": 19.0967999,
+    "maxlon": 72.8774237
+  },
+  "geometry": [
+    { "lat": 19.0967999, "lon": 72.8759944 },
+    { "lat": 19.0967823, "lon": 72.8774237 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381206,
+  "bounds": {
+    "minlat": 19.0968893,
+    "minlon": 72.8758576,
+    "maxlat": 19.0970230,
+    "maxlon": 72.8772886
+  },
+  "geometry": [
+    { "lat": 19.0970230, "lon": 72.8758576 },
+    { "lat": 19.0968893, "lon": 72.8772886 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381207,
+  "bounds": {
+    "minlat": 19.0971522,
+    "minlon": 72.8758228,
+    "maxlat": 19.0972180,
+    "maxlon": 72.8770426
+  },
+  "geometry": [
+    { "lat": 19.0971522, "lon": 72.8758228 },
+    { "lat": 19.0972180, "lon": 72.8770426 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381208,
+  "bounds": {
+    "minlat": 19.0973575,
+    "minlon": 72.8761259,
+    "maxlat": 19.0979722,
+    "maxlon": 72.8772363
+  },
+  "geometry": [
+    { "lat": 19.0979722, "lon": 72.8761259 },
+    { "lat": 19.0974551, "lon": 72.8770646 },
+    { "lat": 19.0973575, "lon": 72.8772363 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381209,
+  "bounds": {
+    "minlat": 19.0974766,
+    "minlon": 72.8760923,
+    "maxlat": 19.0980862,
+    "maxlon": 72.8777191
+  },
+  "geometry": [
+    { "lat": 19.0980862, "lon": 72.8760923 },
+    { "lat": 19.0976220, "lon": 72.8771704 },
+    { "lat": 19.0976084, "lon": 72.8772028 },
+    { "lat": 19.0975730, "lon": 72.8772296 },
+    { "lat": 19.0975223, "lon": 72.8772873 },
+    { "lat": 19.0974766, "lon": 72.8773905 },
+    { "lat": 19.0974779, "lon": 72.8775220 },
+    { "lat": 19.0975303, "lon": 72.8776034 },
+    { "lat": 19.0976059, "lon": 72.8776614 },
+    { "lat": 19.0977092, "lon": 72.8777191 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381210,
+  "bounds": {
+    "minlat": 19.0977187,
+    "minlon": 72.8765322,
+    "maxlat": 19.0983777,
+    "maxlon": 72.8777499
+  },
+  "geometry": [
+    { "lat": 19.0983777, "lon": 72.8765322 },
+    { "lat": 19.0978881, "lon": 72.8773390 },
+    { "lat": 19.0978011, "lon": 72.8773892 },
+    { "lat": 19.0977440, "lon": 72.8774710 },
+    { "lat": 19.0977187, "lon": 72.8775823 },
+    { "lat": 19.0977314, "lon": 72.8776869 },
+    { "lat": 19.0977580, "lon": 72.8777499 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381211,
+  "bounds": {
+    "minlat": 19.0979506,
+    "minlon": 72.8765872,
+    "maxlat": 19.0986197,
+    "maxlon": 72.8776064
+  },
+  "geometry": [
+    { "lat": 19.0986197, "lon": 72.8765872 },
+    { "lat": 19.0980576, "lon": 72.8774464 },
+    { "lat": 19.0979506, "lon": 72.8776064 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381212,
+  "bounds": {
+    "minlat": 19.0980419,
+    "minlon": 72.8766167,
+    "maxlat": 19.0987642,
+    "maxlon": 72.8779504
+  },
+  "geometry": [
+    { "lat": 19.0987642, "lon": 72.8766167 },
+    { "lat": 19.0982127, "lon": 72.8775447 },
+    { "lat": 19.0981230, "lon": 72.8776024 },
+    { "lat": 19.0980583, "lon": 72.8777111 },
+    { "lat": 19.0980419, "lon": 72.8778425 },
+    { "lat": 19.0980715, "lon": 72.8779504 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381213,
+  "bounds": {
+    "minlat": 19.0983739,
+    "minlon": 72.8769480,
+    "maxlat": 19.0989720,
+    "maxlon": 72.8781713
+  },
+  "geometry": [
+    { "lat": 19.0989720, "lon": 72.8769480 },
+    { "lat": 19.0985515, "lon": 72.8777594 },
+    { "lat": 19.0984879, "lon": 72.8777969 },
+    { "lat": 19.0984220, "lon": 72.8778666 },
+    { "lat": 19.0983815, "lon": 72.8779685 },
+    { "lat": 19.0983739, "lon": 72.8780597 },
+    { "lat": 19.0984153, "lon": 72.8781713 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381214,
+  "bounds": {
+    "minlat": 19.0985782,
+    "minlon": 72.8769612,
+    "maxlat": 19.0992575,
+    "maxlon": 72.8780086
+  },
+  "geometry": [
+    { "lat": 19.0992575, "lon": 72.8769612 },
+    { "lat": 19.0986851, "lon": 72.8778437 },
+    { "lat": 19.0985782, "lon": 72.8780086 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381215,
+  "bounds": {
+    "minlat": 19.0988263,
+    "minlon": 72.8771304,
+    "maxlat": 19.0992876,
+    "maxlon": 72.8780490
+  },
+  "geometry": [
+    { "lat": 19.0992876, "lon": 72.8771304 },
+    { "lat": 19.0988263, "lon": 72.8780490 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381216,
+  "bounds": {
+    "minlat": 19.0991348,
+    "minlon": 72.8773436,
+    "maxlat": 19.0996057,
+    "maxlon": 72.8781930
+  },
+  "geometry": [
+    { "lat": 19.0996057, "lon": 72.8773436 },
+    { "lat": 19.0991348, "lon": 72.8781930 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381217,
+  "bounds": {
+    "minlat": 19.0994275,
+    "minlon": 72.8773034,
+    "maxlat": 19.0998934,
+    "maxlon": 72.8782470
+  },
+  "geometry": [
+    { "lat": 19.0998934, "lon": 72.8773034 },
+    { "lat": 19.0994275, "lon": 72.8782470 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381218,
+  "bounds": {
+    "minlat": 19.0995431,
+    "minlon": 72.8773932,
+    "maxlat": 19.0999618,
+    "maxlon": 72.8782683
+  },
+  "geometry": [
+    { "lat": 19.0999618, "lon": 72.8773932 },
+    { "lat": 19.0995431, "lon": 72.8782683 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381219,
+  "bounds": {
+    "minlat": 19.0949534,
+    "minlon": 72.8787432,
+    "maxlat": 19.0951036,
+    "maxlon": 72.8795323
+  },
+  "geometry": [
+    { "lat": 19.0951036, "lon": 72.8787432 },
+    { "lat": 19.0949534, "lon": 72.8795323 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381220,
+  "bounds": {
+    "minlat": 19.0952893,
+    "minlon": 72.8788991,
+    "maxlat": 19.0954480,
+    "maxlon": 72.8796530
+  },
+  "geometry": [
+    { "lat": 19.0954480, "lon": 72.8788991 },
+    { "lat": 19.0952893, "lon": 72.8796530 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381221,
+  "bounds": {
+    "minlat": 19.0956593,
+    "minlon": 72.8789691,
+    "maxlat": 19.0960066,
+    "maxlon": 72.8801599
+  },
+  "geometry": [
+    { "lat": 19.0956593, "lon": 72.8797978 },
+    { "lat": 19.0958093, "lon": 72.8789691 },
+    { "lat": 19.0960066, "lon": 72.8801599 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381222,
+  "bounds": {
+    "minlat": 19.0960611,
+    "minlon": 72.8789650,
+    "maxlat": 19.0960826,
+    "maxlon": 72.8800419
+  },
+  "geometry": [
+    { "lat": 19.0960611, "lon": 72.8789650 },
+    { "lat": 19.0960826, "lon": 72.8800419 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381223,
+  "bounds": {
+    "minlat": 19.0962780,
+    "minlon": 72.8789017,
+    "maxlat": 19.0965477,
+    "maxlon": 72.8800070
+  },
+  "geometry": [
+    { "lat": 19.0962780, "lon": 72.8789017 },
+    { "lat": 19.0965477, "lon": 72.8800070 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381224,
+  "bounds": {
+    "minlat": 19.0963405,
+    "minlon": 72.8788741,
+    "maxlat": 19.0967666,
+    "maxlon": 72.8799066
+  },
+  "geometry": [
+    { "lat": 19.0963405, "lon": 72.8788741 },
+    { "lat": 19.0967666, "lon": 72.8799066 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381225,
+  "bounds": {
+    "minlat": 19.0964884,
+    "minlon": 72.8787990,
+    "maxlat": 19.0969925,
+    "maxlon": 72.8798380
+  },
+  "geometry": [
+    { "lat": 19.0964884, "lon": 72.8787990 },
+    { "lat": 19.0969925, "lon": 72.8798380 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381226,
+  "bounds": {
+    "minlat": 19.0966568,
+    "minlon": 72.8786618,
+    "maxlat": 19.0974260,
+    "maxlon": 72.8795913
+  },
+  "geometry": [
+    { "lat": 19.0966568, "lon": 72.8786618 },
+    { "lat": 19.0974260, "lon": 72.8795913 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381227,
+  "bounds": {
+    "minlat": 19.0967464,
+    "minlon": 72.8785734,
+    "maxlat": 19.0975907,
+    "maxlon": 72.8794277
+  },
+  "geometry": [
+    { "lat": 19.0967464, "lon": 72.8785734 },
+    { "lat": 19.0975907, "lon": 72.8794277 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381228,
+  "bounds": {
+    "minlat": 19.0968724,
+    "minlon": 72.8784316,
+    "maxlat": 19.0977276,
+    "maxlon": 72.8792721
+  },
+  "geometry": [
+    { "lat": 19.0968724, "lon": 72.8784316 },
+    { "lat": 19.0977276, "lon": 72.8792721 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381229,
+  "bounds": {
+    "minlat": 19.0970991,
+    "minlon": 72.8781461,
+    "maxlat": 19.0979430,
+    "maxlon": 72.8789824
+  },
+  "geometry": [
+    { "lat": 19.0970991, "lon": 72.8781461 },
+    { "lat": 19.0979430, "lon": 72.8789824 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381230,
+  "bounds": {
+    "minlat": 19.0971620,
+    "minlon": 72.8780657,
+    "maxlat": 19.0981002,
+    "maxlon": 72.8788349
+  },
+  "geometry": [
+    { "lat": 19.0971620, "lon": 72.8780657 },
+    { "lat": 19.0981002, "lon": 72.8788349 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381231,
+  "bounds": {
+    "minlat": 19.0974059,
+    "minlon": 72.8777710,
+    "maxlat": 19.0981711,
+    "maxlon": 72.8787142
+  },
+  "geometry": [
+    { "lat": 19.0974059, "lon": 72.8777710 },
+    { "lat": 19.0981711, "lon": 72.8787142 }
+  ],
+  "tags": {
+    "aeroway": "parking_position"
+  }
+},
+{
+  "type": "way",
+  "id": 764381232,
+  "bounds": {
+    "minlat": 19.0989796,
+    "minlon": 72.8781643,
+    "maxlat": 19.0995829,
+    "maxlon": 72.8782757
+  },
+  "geometry": [
+    { "lat": 19.0995829, "lon": 72.8782757 },
+    { "lat": 19.0995431, "lon": 72.8782683 },
+    { "lat": 19.0994275, "lon": 72.8782470 },
+    { "lat": 19.0991348, "lon": 72.8781930 },
+    { "lat": 19.0989796, "lon": 72.8781643 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381233,
+  "bounds": {
+    "minlat": 19.0987883,
+    "minlon": 72.8780034,
+    "maxlat": 19.0989796,
+    "maxlon": 72.8781643
+  },
+  "geometry": [
+    { "lat": 19.0989796, "lon": 72.8781643 },
+    { "lat": 19.0988884, "lon": 72.8781134 },
+    { "lat": 19.0988263, "lon": 72.8780490 },
+    { "lat": 19.0987883, "lon": 72.8780034 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381234,
+  "bounds": {
+    "minlat": 19.0987275,
+    "minlon": 72.8781550,
+    "maxlat": 19.0989796,
+    "maxlon": 72.8781912
+  },
+  "geometry": [
+    { "lat": 19.0989796, "lon": 72.8781643 },
+    { "lat": 19.0988947, "lon": 72.8781550 },
+    { "lat": 19.0988136, "lon": 72.8781576 },
+    { "lat": 19.0987275, "lon": 72.8781912 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381235,
+  "bounds": {
+    "minlat": 19.0926841,
+    "minlon": 72.8775166,
+    "maxlat": 19.0939197,
+    "maxlon": 72.8775852
+  },
+  "geometry": [
+    { "lat": 19.0926841, "lon": 72.8775852 },
+    { "lat": 19.0931767, "lon": 72.8775810 },
+    { "lat": 19.0933794, "lon": 72.8775716 },
+    { "lat": 19.0935797, "lon": 72.8775340 },
+    { "lat": 19.0936611, "lon": 72.8775217 },
+    { "lat": 19.0936950, "lon": 72.8775166 },
+    { "lat": 19.0938141, "lon": 72.8775233 },
+    { "lat": 19.0939197, "lon": 72.8775480 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381236,
+  "bounds": {
+    "minlat": 19.0968893,
+    "minlon": 72.8772374,
+    "maxlat": 19.0974190,
+    "maxlon": 72.8777854
+  },
+  "geometry": [
+    { "lat": 19.0968893, "lon": 72.8772886 },
+    { "lat": 19.0969955, "lon": 72.8772438 },
+    { "lat": 19.0971097, "lon": 72.8772374 },
+    { "lat": 19.0972199, "lon": 72.8772701 },
+    { "lat": 19.0973143, "lon": 72.8773384 },
+    { "lat": 19.0973831, "lon": 72.8774350 },
+    { "lat": 19.0974190, "lon": 72.8775500 },
+    { "lat": 19.0974183, "lon": 72.8776710 },
+    { "lat": 19.0973809, "lon": 72.8777854 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381237,
+  "bounds": {
+    "minlat": 19.0973809,
+    "minlon": 72.8773838,
+    "maxlat": 19.0980020,
+    "maxlon": 72.8777854
+  },
+  "geometry": [
+    { "lat": 19.0973809, "lon": 72.8777854 },
+    { "lat": 19.0975303, "lon": 72.8776034 },
+    { "lat": 19.0976313, "lon": 72.8774804 },
+    { "lat": 19.0977073, "lon": 72.8774214 },
+    { "lat": 19.0978011, "lon": 72.8773892 },
+    { "lat": 19.0978923, "lon": 72.8773838 },
+    { "lat": 19.0980020, "lon": 72.8774112 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381238,
+  "bounds": {
+    "minlat": 19.0962204,
+    "minlon": 72.8781071,
+    "maxlat": 19.0968053,
+    "maxlon": 72.8786048
+  },
+  "geometry": [
+    { "lat": 19.0962411, "lon": 72.8781071 },
+    { "lat": 19.0962204, "lon": 72.8782324 },
+    { "lat": 19.0962408, "lon": 72.8783577 },
+    { "lat": 19.0962997, "lon": 72.8784686 },
+    { "lat": 19.0963841, "lon": 72.8785478 },
+    { "lat": 19.0964877, "lon": 72.8785948 },
+    { "lat": 19.0966001, "lon": 72.8786048 },
+    { "lat": 19.0967097, "lon": 72.8785766 },
+    { "lat": 19.0968053, "lon": 72.8785133 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381239,
+  "bounds": {
+    "minlat": 19.0959982,
+    "minlon": 72.8783921,
+    "maxlat": 19.0963767,
+    "maxlon": 72.8789183
+  },
+  "geometry": [
+    { "lat": 19.0959982, "lon": 72.8784161 },
+    { "lat": 19.0960755, "lon": 72.8783921 },
+    { "lat": 19.0961561, "lon": 72.8783934 },
+    { "lat": 19.0962327, "lon": 72.8784202 },
+    { "lat": 19.0962997, "lon": 72.8784686 },
+    { "lat": 19.0963475, "lon": 72.8785394 },
+    { "lat": 19.0963745, "lon": 72.8786215 },
+    { "lat": 19.0963767, "lon": 72.8787084 },
+    { "lat": 19.0963538, "lon": 72.8787919 },
+    { "lat": 19.0963081, "lon": 72.8788642 },
+    { "lat": 19.0962438, "lon": 72.8789183 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381240,
+  "bounds": {
+    "minlat": 19.0943735,
+    "minlon": 72.8782557,
+    "maxlat": 19.0945667,
+    "maxlon": 72.8783205
+  },
+  "geometry": [
+    { "lat": 19.0945667, "lon": 72.8782557 },
+    { "lat": 19.0945105, "lon": 72.8782998 },
+    { "lat": 19.0944433, "lon": 72.8783205 },
+    { "lat": 19.0943735, "lon": 72.8783153 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381241,
+  "bounds": {
+    "minlat": 19.0945667,
+    "minlon": 72.8781844,
+    "maxlat": 19.0946102,
+    "maxlon": 72.8782557
+  },
+  "geometry": [
+    { "lat": 19.0946102, "lon": 72.8781844 },
+    { "lat": 19.0945667, "lon": 72.8782557 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381242,
+  "bounds": {
+    "minlat": 19.0945568,
+    "minlon": 72.8782557,
+    "maxlat": 19.0945937,
+    "maxlon": 72.8784538
+  },
+  "geometry": [
+    { "lat": 19.0945667, "lon": 72.8782557 },
+    { "lat": 19.0945568, "lon": 72.8783213 },
+    { "lat": 19.0945669, "lon": 72.8783856 },
+    { "lat": 19.0945937, "lon": 72.8784538 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381243,
+  "bounds": {
+    "minlat": 19.0946102,
+    "minlon": 72.8781161,
+    "maxlat": 19.0948317,
+    "maxlon": 72.8781844
+  },
+  "geometry": [
+    { "lat": 19.0946102, "lon": 72.8781844 },
+    { "lat": 19.0946518, "lon": 72.8781523 },
+    { "lat": 19.0947088, "lon": 72.8781255 },
+    { "lat": 19.0947621, "lon": 72.8781161 },
+    { "lat": 19.0948317, "lon": 72.8781255 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381244,
+  "bounds": {
+    "minlat": 19.0945559,
+    "minlon": 72.8779555,
+    "maxlat": 19.0946201,
+    "maxlon": 72.8781844
+  },
+  "geometry": [
+    { "lat": 19.0945559, "lon": 72.8779555 },
+    { "lat": 19.0945944, "lon": 72.8780059 },
+    { "lat": 19.0946165, "lon": 72.8780663 },
+    { "lat": 19.0946201, "lon": 72.8781310 },
+    { "lat": 19.0946102, "lon": 72.8781844 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381245,
+  "bounds": {
+    "minlat": 19.0913989,
+    "minlon": 72.8764465,
+    "maxlat": 19.0928297,
+    "maxlon": 72.8767590
+  },
+  "geometry": [
+    { "lat": 19.0928297, "lon": 72.8764465 },
+    { "lat": 19.0925823, "lon": 72.8766650 },
+    { "lat": 19.0923274, "lon": 72.8767469 },
+    { "lat": 19.0922468, "lon": 72.8767456 },
+    { "lat": 19.0917145, "lon": 72.8767590 },
+    { "lat": 19.0915887, "lon": 72.8767079 },
+    { "lat": 19.0914924, "lon": 72.8766261 },
+    { "lat": 19.0913989, "lon": 72.8764613 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381246,
+  "bounds": {
+    "minlat": 19.0891452,
+    "minlon": 72.8745380,
+    "maxlat": 19.0904922,
+    "maxlon": 72.8745392
+  },
+  "geometry": [
+    { "lat": 19.0904922, "lon": 72.8745392 },
+    { "lat": 19.0901285, "lon": 72.8745384 },
+    { "lat": 19.0897815, "lon": 72.8745383 },
+    { "lat": 19.0896518, "lon": 72.8745382 },
+    { "lat": 19.0891452, "lon": 72.8745380 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 764381247,
+  "bounds": {
+    "minlat": 19.0887903,
+    "minlon": 72.8745380,
+    "maxlat": 19.0891452,
+    "maxlon": 72.8749190
+  },
+  "geometry": [
+    { "lat": 19.0891452, "lon": 72.8745380 },
+    { "lat": 19.0890210, "lon": 72.8745809 },
+    { "lat": 19.0889273, "lon": 72.8746453 },
+    { "lat": 19.0888537, "lon": 72.8747499 },
+    { "lat": 19.0887903, "lon": 72.8749190 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381248,
+  "bounds": {
+    "minlat": 19.0901693,
+    "minlon": 72.8776870,
+    "maxlat": 19.0905354,
+    "maxlon": 72.8780721
+  },
+  "geometry": [
+    { "lat": 19.0901693, "lon": 72.8780721 },
+    { "lat": 19.0902985, "lon": 72.8780195 },
+    { "lat": 19.0903999, "lon": 72.8779337 },
+    { "lat": 19.0904734, "lon": 72.8778130 },
+    { "lat": 19.0905354, "lon": 72.8776870 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381249,
+  "bounds": {
+    "minlat": 19.0901693,
+    "minlon": 72.8780721,
+    "maxlat": 19.0905461,
+    "maxlon": 72.8784595
+  },
+  "geometry": [
+    { "lat": 19.0905461, "lon": 72.8784595 },
+    { "lat": 19.0904937, "lon": 72.8782931 },
+    { "lat": 19.0904075, "lon": 72.8781912 },
+    { "lat": 19.0903011, "lon": 72.8781322 },
+    { "lat": 19.0901693, "lon": 72.8780721 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381250,
+  "bounds": {
+    "minlat": 19.0905461,
+    "minlon": 72.8780682,
+    "maxlat": 19.0909044,
+    "maxlon": 72.8784595
+  },
+  "geometry": [
+    { "lat": 19.0909044, "lon": 72.8780682 },
+    { "lat": 19.0907700, "lon": 72.8781268 },
+    { "lat": 19.0906559, "lon": 72.8782234 },
+    { "lat": 19.0905900, "lon": 72.8783360 },
+    { "lat": 19.0905461, "lon": 72.8784595 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381251,
+  "bounds": {
+    "minlat": 19.0905354,
+    "minlon": 72.8776870,
+    "maxlat": 19.0909044,
+    "maxlon": 72.8780682
+  },
+  "geometry": [
+    { "lat": 19.0905354, "lon": 72.8776870 },
+    { "lat": 19.0905850, "lon": 72.8778130 },
+    { "lat": 19.0906635, "lon": 72.8779337 },
+    { "lat": 19.0907624, "lon": 72.8780168 },
+    { "lat": 19.0909044, "lon": 72.8780682 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381252,
+  "bounds": {
+    "minlat": 19.0888445,
+    "minlon": 72.8780705,
+    "maxlat": 19.0894900,
+    "maxlon": 72.8787115
+  },
+  "geometry": [
+    { "lat": 19.0894900, "lon": 72.8780705 },
+    { "lat": 19.0893227, "lon": 72.8781053 },
+    { "lat": 19.0891604, "lon": 72.8781912 },
+    { "lat": 19.0890134, "lon": 72.8783172 },
+    { "lat": 19.0888994, "lon": 72.8784996 },
+    { "lat": 19.0888445, "lon": 72.8787115 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381253,
+  "bounds": {
+    "minlat": 19.0901285,
+    "minlon": 72.8741708,
+    "maxlat": 19.0904873,
+    "maxlon": 72.8745384
+  },
+  "geometry": [
+    { "lat": 19.0901285, "lon": 72.8745384 },
+    { "lat": 19.0902580, "lon": 72.8744924 },
+    { "lat": 19.0903467, "lon": 72.8744280 },
+    { "lat": 19.0904227, "lon": 72.8743368 },
+    { "lat": 19.0904873, "lon": 72.8741708 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381254,
+  "bounds": {
+    "minlat": 19.0901285,
+    "minlon": 72.8745384,
+    "maxlat": 19.0905017,
+    "maxlon": 72.8748841
+  },
+  "geometry": [
+    { "lat": 19.0905017, "lon": 72.8748841 },
+    { "lat": 19.0904430, "lon": 72.8747499 },
+    { "lat": 19.0903518, "lon": 72.8746346 },
+    { "lat": 19.0902554, "lon": 72.8745782 },
+    { "lat": 19.0901285, "lon": 72.8745384 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381255,
+  "bounds": {
+    "minlat": 19.0905017,
+    "minlon": 72.8745448,
+    "maxlat": 19.0908714,
+    "maxlon": 72.8748841
+  },
+  "geometry": [
+    { "lat": 19.0908714, "lon": 72.8745448 },
+    { "lat": 19.0907320, "lon": 72.8745916 },
+    { "lat": 19.0906458, "lon": 72.8746587 },
+    { "lat": 19.0905723, "lon": 72.8747633 },
+    { "lat": 19.0905017, "lon": 72.8748841 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381256,
+  "bounds": {
+    "minlat": 19.0904873,
+    "minlon": 72.8741708,
+    "maxlat": 19.0908714,
+    "maxlon": 72.8745448
+  },
+  "geometry": [
+    { "lat": 19.0904873, "lon": 72.8741708 },
+    { "lat": 19.0905444, "lon": 72.8743100 },
+    { "lat": 19.0906356, "lon": 72.8744200 },
+    { "lat": 19.0907548, "lon": 72.8745031 },
+    { "lat": 19.0908714, "lon": 72.8745448 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381257,
+  "bounds": {
+    "minlat": 19.0903152,
+    "minlon": 72.8724404,
+    "maxlat": 19.0904702,
+    "maxlon": 72.8728762
+  },
+  "geometry": [
+    { "lat": 19.0903152, "lon": 72.8724404 },
+    { "lat": 19.0903657, "lon": 72.8725626 },
+    { "lat": 19.0904139, "lon": 72.8726993 },
+    { "lat": 19.0904702, "lon": 72.8728762 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381258,
+  "bounds": {
+    "minlat": 19.0896800,
+    "minlon": 72.8711289,
+    "maxlat": 19.0904470,
+    "maxlon": 72.8714803
+  },
+  "geometry": [
+    { "lat": 19.0904470, "lon": 72.8711289 },
+    { "lat": 19.0903898, "lon": 72.8712550 },
+    { "lat": 19.0903011, "lon": 72.8713676 },
+    { "lat": 19.0901997, "lon": 72.8714427 },
+    { "lat": 19.0900552, "lon": 72.8714803 },
+    { "lat": 19.0899133, "lon": 72.8714776 },
+    { "lat": 19.0898068, "lon": 72.8714401 },
+    { "lat": 19.0896800, "lon": 72.8713410 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381259,
+  "bounds": {
+    "minlat": 19.0904612,
+    "minlon": 72.8722018,
+    "maxlat": 19.0908460,
+    "maxlon": 72.8726551
+  },
+  "geometry": [
+    { "lat": 19.0904612, "lon": 72.8722018 },
+    { "lat": 19.0904962, "lon": 72.8723574 },
+    { "lat": 19.0905621, "lon": 72.8724781 },
+    { "lat": 19.0906661, "lon": 72.8725827 },
+    { "lat": 19.0908460, "lon": 72.8726551 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 764381260,
+  "bounds": {
+    "minlat": 19.0904722,
+    "minlon": 72.8726551,
+    "maxlat": 19.0908460,
+    "maxlon": 72.8730281
+  },
+  "geometry": [
+    { "lat": 19.0908460, "lon": 72.8726551 },
+    { "lat": 19.0907092, "lon": 72.8727087 },
+    { "lat": 19.0906103, "lon": 72.8727838 },
+    { "lat": 19.0905343, "lon": 72.8728804 },
+    { "lat": 19.0904722, "lon": 72.8730281 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949064556,
+  "bounds": {
+    "minlat": 19.0961762,
+    "minlon": 72.8371404,
+    "maxlat": 19.0969275,
+    "maxlon": 72.8381597
+  },
+  "geometry": [
+    { "lat": 19.0969275, "lon": 72.8371404 },
+    { "lat": 19.0962227, "lon": 72.8376908 },
+    { "lat": 19.0961929, "lon": 72.8377207 },
+    { "lat": 19.0961762, "lon": 72.8377584 },
+    { "lat": 19.0961815, "lon": 72.8377971 },
+    { "lat": 19.0962011, "lon": 72.8378385 },
+    { "lat": 19.0964267, "lon": 72.8381597 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "source": "Yahoo"
+  }
+},
+{
+  "type": "way",
+  "id": 949064557,
+  "bounds": {
+    "minlat": 19.0957888,
+    "minlon": 72.8351301,
+    "maxlat": 19.0960072,
+    "maxlon": 72.8352416
+  },
+  "geometry": [
+    { "lat": 19.0960072, "lon": 72.8352416 },
+    { "lat": 19.0959495, "lon": 72.8351927 },
+    { "lat": 19.0958989, "lon": 72.8351645 },
+    { "lat": 19.0958456, "lon": 72.8351444 },
+    { "lat": 19.0957888, "lon": 72.8351301 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "source": "Yahoo"
+  }
+},
+{
+  "type": "way",
+  "id": 949155097,
+  "bounds": {
+    "minlat": 19.0971808,
+    "minlon": 72.8607650,
+    "maxlat": 19.0975756,
+    "maxlon": 72.8611920
+  },
+  "geometry": [
+    { "lat": 19.0971808, "lon": 72.8611920 },
+    { "lat": 19.0975756, "lon": 72.8607650 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949155098,
+  "bounds": {
+    "minlat": 19.0966267,
+    "minlon": 72.8610629,
+    "maxlat": 19.0971808,
+    "maxlon": 72.8612210
+  },
+  "geometry": [
+    { "lat": 19.0966267, "lon": 72.8610629 },
+    { "lat": 19.0969089, "lon": 72.8611966 },
+    { "lat": 19.0969753, "lon": 72.8612159 },
+    { "lat": 19.0970440, "lon": 72.8612210 },
+    { "lat": 19.0971123, "lon": 72.8612118 },
+    { "lat": 19.0971808, "lon": 72.8611920 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949155099,
+  "bounds": {
+    "minlat": 19.0975756,
+    "minlon": 72.8595541,
+    "maxlat": 19.0986952,
+    "maxlon": 72.8607650
+  },
+  "geometry": [
+    { "lat": 19.0975756, "lon": 72.8607650 },
+    { "lat": 19.0986952, "lon": 72.8595541 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949155100,
+  "bounds": {
+    "minlat": 19.0964149,
+    "minlon": 72.8611920,
+    "maxlat": 19.0971808,
+    "maxlon": 72.8620204
+  },
+  "geometry": [
+    { "lat": 19.0971808, "lon": 72.8611920 },
+    { "lat": 19.0969073, "lon": 72.8614878 },
+    { "lat": 19.0964149, "lon": 72.8620204 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949155101,
+  "bounds": {
+    "minlat": 19.0972223,
+    "minlon": 72.8600636,
+    "maxlat": 19.0976313,
+    "maxlon": 72.8607650
+  },
+  "geometry": [
+    { "lat": 19.0975756, "lon": 72.8607650 },
+    { "lat": 19.0976186, "lon": 72.8606334 },
+    { "lat": 19.0976313, "lon": 72.8605047 },
+    { "lat": 19.0976186, "lon": 72.8603974 },
+    { "lat": 19.0975780, "lon": 72.8602874 },
+    { "lat": 19.0975147, "lon": 72.8602016 },
+    { "lat": 19.0974336, "lon": 72.8601399 },
+    { "lat": 19.0973423, "lon": 72.8600943 },
+    { "lat": 19.0972223, "lon": 72.8600636 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949155102,
+  "bounds": {
+    "minlat": 19.0954145,
+    "minlon": 72.8605047,
+    "maxlat": 19.0957688,
+    "maxlon": 72.8605702
+  },
+  "geometry": [
+    { "lat": 19.0954145, "lon": 72.8605702 },
+    { "lat": 19.0955022, "lon": 72.8605275 },
+    { "lat": 19.0955782, "lon": 72.8605074 },
+    { "lat": 19.0956783, "lon": 72.8605047 },
+    { "lat": 19.0957688, "lon": 72.8605226 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949155103,
+  "bounds": {
+    "minlat": 19.0955692,
+    "minlon": 72.8604027,
+    "maxlat": 19.0961206,
+    "maxlon": 72.8604790
+  },
+  "geometry": [
+    { "lat": 19.0955692, "lon": 72.8604027 },
+    { "lat": 19.0956679, "lon": 72.8604491 },
+    { "lat": 19.0957673, "lon": 72.8604731 },
+    { "lat": 19.0958691, "lon": 72.8604790 },
+    { "lat": 19.0961206, "lon": 72.8604114 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "E7"
+  }
+},
+{
+  "type": "way",
+  "id": 949155104,
+  "bounds": {
+    "minlat": 19.0938070,
+    "minlon": 72.8593764,
+    "maxlat": 19.0951610,
+    "maxlon": 72.8601589
+  },
+  "geometry": [
+    { "lat": 19.0951610, "lon": 72.8601589 },
+    { "lat": 19.0938070, "lon": 72.8593764 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "K1"
+  }
+},
+{
+  "type": "way",
+  "id": 949155105,
+  "bounds": {
+    "minlat": 19.0934285,
+    "minlon": 72.8601528,
+    "maxlat": 19.0945129,
+    "maxlon": 72.8608011
+  },
+  "geometry": [
+    { "lat": 19.0945129, "lon": 72.8608011 },
+    { "lat": 19.0942550, "lon": 72.8606451 },
+    { "lat": 19.0936958, "lon": 72.8603115 },
+    { "lat": 19.0934285, "lon": 72.8601528 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "K3"
+  }
+},
+{
+  "type": "way",
+  "id": 949155106,
+  "bounds": {
+    "minlat": 19.0902624,
+    "minlon": 72.8580557,
+    "maxlat": 19.0903846,
+    "maxlon": 72.8582998
+  },
+  "geometry": [
+    { "lat": 19.0903846, "lon": 72.8582998 },
+    { "lat": 19.0902957, "lon": 72.8581620 },
+    { "lat": 19.0902624, "lon": 72.8580557 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949155107,
+  "bounds": {
+    "minlat": 19.0886551,
+    "minlon": 72.8635893,
+    "maxlat": 19.0902276,
+    "maxlon": 72.8652888
+  },
+  "geometry": [
+    { "lat": 19.0902276, "lon": 72.8635893 },
+    { "lat": 19.0897253, "lon": 72.8641182 },
+    { "lat": 19.0896632, "lon": 72.8641836 },
+    { "lat": 19.0895019, "lon": 72.8643641 },
+    { "lat": 19.0893632, "lon": 72.8645253 },
+    { "lat": 19.0889525, "lon": 72.8649704 },
+    { "lat": 19.0886551, "lon": 72.8652888 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N"
+  }
+},
+{
+  "type": "way",
+  "id": 949155109,
+  "bounds": {
+    "minlat": 19.0888620,
+    "minlon": 72.8799682,
+    "maxlat": 19.0896427,
+    "maxlon": 72.8805301
+  },
+  "geometry": [
+    { "lat": 19.0896427, "lon": 72.8805284 },
+    { "lat": 19.0895026, "lon": 72.8805301 },
+    { "lat": 19.0893911, "lon": 72.8805113 },
+    { "lat": 19.0892669, "lon": 72.8804657 },
+    { "lat": 19.0891199, "lon": 72.8803799 },
+    { "lat": 19.0889932, "lon": 72.8802618 },
+    { "lat": 19.0889197, "lon": 72.8801465 },
+    { "lat": 19.0888620, "lon": 72.8799682 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N1"
+  }
+},
+{
+  "type": "way",
+  "id": 949173904,
+  "bounds": {
+    "minlat": 19.0902063,
+    "minlon": 72.8540271,
+    "maxlat": 19.0909069,
+    "maxlon": 72.8542946
+  },
+  "geometry": [
+    { "lat": 19.0902063, "lon": 72.8542946 },
+    { "lat": 19.0902560, "lon": 72.8542104 },
+    { "lat": 19.0903122, "lon": 72.8541363 },
+    { "lat": 19.0903838, "lon": 72.8540790 },
+    { "lat": 19.0904665, "lon": 72.8540421 },
+    { "lat": 19.0905573, "lon": 72.8540271 },
+    { "lat": 19.0906446, "lon": 72.8540368 },
+    { "lat": 19.0907291, "lon": 72.8540687 },
+    { "lat": 19.0908037, "lon": 72.8541216 },
+    { "lat": 19.0908637, "lon": 72.8541922 },
+    { "lat": 19.0909069, "lon": 72.8542505 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949173905,
+  "bounds": {
+    "minlat": 19.0901988,
+    "minlon": 72.8537667,
+    "maxlat": 19.0909016,
+    "maxlon": 72.8540271
+  },
+  "geometry": [
+    { "lat": 19.0901988, "lon": 72.8537923 },
+    { "lat": 19.0902488, "lon": 72.8538627 },
+    { "lat": 19.0903088, "lon": 72.8539333 },
+    { "lat": 19.0903834, "lon": 72.8539861 },
+    { "lat": 19.0904679, "lon": 72.8540181 },
+    { "lat": 19.0905573, "lon": 72.8540271 },
+    { "lat": 19.0906460, "lon": 72.8540128 },
+    { "lat": 19.0907287, "lon": 72.8539758 },
+    { "lat": 19.0908003, "lon": 72.8539186 },
+    { "lat": 19.0908565, "lon": 72.8538445 },
+    { "lat": 19.0909016, "lon": 72.8537667 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 949173906,
+  "bounds": {
+    "minlat": 19.0901607,
+    "minlon": 72.8512351,
+    "maxlat": 19.0907063,
+    "maxlon": 72.8584956
+  },
+  "geometry": [
+    { "lat": 19.0901607, "lon": 72.8512351 },
+    { "lat": 19.0901612, "lon": 72.8512725 },
+    { "lat": 19.0901658, "lon": 72.8515783 },
+    { "lat": 19.0901832, "lon": 72.8527443 },
+    { "lat": 19.0901908, "lon": 72.8532560 },
+    { "lat": 19.0901988, "lon": 72.8537923 },
+    { "lat": 19.0902063, "lon": 72.8542946 },
+    { "lat": 19.0902197, "lon": 72.8551891 },
+    { "lat": 19.0902262, "lon": 72.8556282 },
+    { "lat": 19.0902783, "lon": 72.8558269 },
+    { "lat": 19.0903543, "lon": 72.8559771 },
+    { "lat": 19.0906874, "lon": 72.8563954 },
+    { "lat": 19.0906970, "lon": 72.8574563 },
+    { "lat": 19.0907063, "lon": 72.8584956 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "name": "N"
+  }
+},
+{
+  "type": "way",
+  "id": 979800819,
+  "bounds": {
+    "minlat": 19.0878317,
+    "minlon": 72.8583454,
+    "maxlat": 19.0882215,
+    "maxlon": 72.8584853
+  },
+  "geometry": [
+    { "lat": 19.0882215, "lon": 72.8583454 },
+    { "lat": 19.0880918, "lon": 72.8584592 },
+    { "lat": 19.0880079, "lon": 72.8584853 },
+    { "lat": 19.0879290, "lon": 72.8584696 },
+    { "lat": 19.0878317, "lon": 72.8584260 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 979800820,
+  "bounds": {
+    "minlat": 19.0969998,
+    "minlon": 72.8619709,
+    "maxlat": 19.0988444,
+    "maxlon": 72.8634812
+  },
+  "geometry": [
+    { "lat": 19.0988444, "lon": 72.8629743 },
+    { "lat": 19.0983857, "lon": 72.8634812 },
+    { "lat": 19.0969998, "lon": 72.8625525 },
+    { "lat": 19.0974555, "lon": 72.8620158 },
+    { "lat": 19.0975584, "lon": 72.8620780 },
+    { "lat": 19.0977275, "lon": 72.8620780 },
+    { "lat": 19.0978083, "lon": 72.8620313 },
+    { "lat": 19.0978738, "lon": 72.8619709 },
+    { "lat": 19.0988444, "lon": 72.8629743 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 979800821,
+  "bounds": {
+    "minlat": 19.0975766,
+    "minlon": 72.8568007,
+    "maxlat": 19.0984404,
+    "maxlon": 72.8577071
+  },
+  "geometry": [
+    { "lat": 19.0977452, "lon": 72.8577071 },
+    { "lat": 19.0976464, "lon": 72.8576162 },
+    { "lat": 19.0975934, "lon": 72.8574805 },
+    { "lat": 19.0975766, "lon": 72.8573348 },
+    { "lat": 19.0975973, "lon": 72.8571897 },
+    { "lat": 19.0976540, "lon": 72.8570557 },
+    { "lat": 19.0977425, "lon": 72.8569426 },
+    { "lat": 19.0978564, "lon": 72.8568588 },
+    { "lat": 19.0979873, "lon": 72.8568103 },
+    { "lat": 19.0981258, "lon": 72.8568007 },
+    { "lat": 19.0982616, "lon": 72.8568306 },
+    { "lat": 19.0983849, "lon": 72.8568979 },
+    { "lat": 19.0984404, "lon": 72.8569609 },
+    { "lat": 19.0977452, "lon": 72.8577071 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 979800822,
+  "bounds": {
+    "minlat": 19.0985524,
+    "minlon": 72.8580720,
+    "maxlat": 19.1004467,
+    "maxlon": 72.8618828
+  },
+  "geometry": [
+    { "lat": 19.1000328, "lon": 72.8618828 },
+    { "lat": 19.1004467, "lon": 72.8612464 },
+    { "lat": 19.0998034, "lon": 72.8605905 },
+    { "lat": 19.1003784, "lon": 72.8599675 },
+    { "lat": 19.0999856, "lon": 72.8595576 },
+    { "lat": 19.0995447, "lon": 72.8582898 },
+    { "lat": 19.0993830, "lon": 72.8580720 },
+    { "lat": 19.0986333, "lon": 72.8590442 },
+    { "lat": 19.0985524, "lon": 72.8599076 },
+    { "lat": 19.0989420, "lon": 72.8603432 },
+    { "lat": 19.0988754, "lon": 72.8606863 },
+    { "lat": 19.1000328, "lon": 72.8618828 }
+  ],
+  "tags": {
+    "aeroway": "apron",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 979800823,
+  "bounds": {
+    "minlat": 19.0835814,
+    "minlon": 72.8702800,
+    "maxlat": 19.0860538,
+    "maxlon": 72.8727496
+  },
+  "geometry": [
+    { "lat": 19.0838611, "lon": 72.8727496 },
+    { "lat": 19.0835814, "lon": 72.8724432 },
+    { "lat": 19.0837361, "lon": 72.8722259 },
+    { "lat": 19.0845130, "lon": 72.8713743 },
+    { "lat": 19.0845548, "lon": 72.8713448 },
+    { "lat": 19.0846169, "lon": 72.8713301 },
+    { "lat": 19.0846853, "lon": 72.8712952 },
+    { "lat": 19.0853482, "lon": 72.8708526 },
+    { "lat": 19.0854420, "lon": 72.8707816 },
+    { "lat": 19.0855142, "lon": 72.8707105 },
+    { "lat": 19.0859134, "lon": 72.8702800 },
+    { "lat": 19.0859401, "lon": 72.8703082 },
+    { "lat": 19.0860538, "lon": 72.8704381 },
+    { "lat": 19.0838611, "lon": 72.8727496 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 979822839,
+  "bounds": {
+    "minlat": 19.0938281,
+    "minlon": 72.8360952,
+    "maxlat": 19.0942427,
+    "maxlon": 72.8370273
+  },
+  "geometry": [
+    { "lat": 19.0942349, "lon": 72.8369817 },
+    { "lat": 19.0941606, "lon": 72.8363847 },
+    { "lat": 19.0942427, "lon": 72.8362697 },
+    { "lat": 19.0941159, "lon": 72.8361739 },
+    { "lat": 19.0940118, "lon": 72.8360952 },
+    { "lat": 19.0940156, "lon": 72.8362092 },
+    { "lat": 19.0939713, "lon": 72.8362106 },
+    { "lat": 19.0939776, "lon": 72.8363796 },
+    { "lat": 19.0940106, "lon": 72.8363769 },
+    { "lat": 19.0940068, "lon": 72.8364399 },
+    { "lat": 19.0939941, "lon": 72.8364801 },
+    { "lat": 19.0939776, "lon": 72.8365163 },
+    { "lat": 19.0939142, "lon": 72.8365190 },
+    { "lat": 19.0939193, "lon": 72.8366196 },
+    { "lat": 19.0938978, "lon": 72.8366196 },
+    { "lat": 19.0938965, "lon": 72.8366867 },
+    { "lat": 19.0938281, "lon": 72.8366922 },
+    { "lat": 19.0938547, "lon": 72.8370273 },
+    { "lat": 19.0942349, "lon": 72.8369817 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 979822840,
+  "bounds": {
+    "minlat": 19.0941159,
+    "minlon": 72.8358254,
+    "maxlat": 19.0942006,
+    "maxlon": 72.8361739
+  },
+  "geometry": [
+    { "lat": 19.0941941, "lon": 72.8358254 },
+    { "lat": 19.0942006, "lon": 72.8359574 },
+    { "lat": 19.0941872, "lon": 72.8360302 },
+    { "lat": 19.0941384, "lon": 72.8361382 },
+    { "lat": 19.0941159, "lon": 72.8361739 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 979822843,
+  "bounds": {
+    "minlat": 19.0960521,
+    "minlon": 72.8360774,
+    "maxlat": 19.0963868,
+    "maxlon": 72.8362843
+  },
+  "geometry": [
+    { "lat": 19.0963868, "lon": 72.8362843 },
+    { "lat": 19.0960521, "lon": 72.8361715 },
+    { "lat": 19.0960742, "lon": 72.8361396 },
+    { "lat": 19.0961352, "lon": 72.8361406 },
+    { "lat": 19.0961926, "lon": 72.8361190 },
+    { "lat": 19.0962393, "lon": 72.8360774 },
+    { "lat": 19.0963817, "lon": 72.8361529 },
+    { "lat": 19.0963868, "lon": 72.8362843 }
+  ],
+  "tags": {
+    "aeroway": "apron"
+  }
+},
+{
+  "type": "way",
+  "id": 979822849,
+  "bounds": {
+    "minlat": 19.0971821,
+    "minlon": 72.8371543,
+    "maxlat": 19.0972711,
+    "maxlon": 72.8372439
+  },
+  "geometry": [
+    { "lat": 19.0972711, "lon": 72.8371543 },
+    { "lat": 19.0971821, "lon": 72.8372439 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "width": "10"
+  }
+},
+{
+  "type": "way",
+  "id": 979822850,
+  "bounds": {
+    "minlat": 19.0969766,
+    "minlon": 72.8373391,
+    "maxlat": 19.0970782,
+    "maxlon": 72.8374320
+  },
+  "geometry": [
+    { "lat": 19.0970782, "lon": 72.8373391 },
+    { "lat": 19.0969766, "lon": 72.8374320 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "width": "10"
+  }
+},
+{
+  "type": "way",
+  "id": 979822851,
+  "bounds": {
+    "minlat": 19.0970171,
+    "minlon": 72.8373847,
+    "maxlat": 19.0972801,
+    "maxlon": 72.8375793
+  },
+  "geometry": [
+    { "lat": 19.0972801, "lon": 72.8373847 },
+    { "lat": 19.0970171, "lon": 72.8375793 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "width": "10"
+  }
+},
+{
+  "type": "way",
+  "id": 979822852,
+  "bounds": {
+    "minlat": 19.0972235,
+    "minlon": 72.8377447,
+    "maxlat": 19.0975037,
+    "maxlon": 72.8379473
+  },
+  "geometry": [
+    { "lat": 19.0975037, "lon": 72.8377447 },
+    { "lat": 19.0972235, "lon": 72.8379473 }
+  ],
+  "tags": {
+    "aeroway": "taxiway",
+    "width": "10"
+  }
+},
+{
+  "type": "way",
+  "id": 1376379693,
+  "bounds": {
+    "minlat": 19.0942171,
+    "minlon": 72.8669848,
+    "maxlat": 19.0947839,
+    "maxlon": 72.8677488
+  },
+  "geometry": [
+    { "lat": 19.0942417, "lon": 72.8677488 },
+    { "lat": 19.0942171, "lon": 72.8676495 },
+    { "lat": 19.0942208, "lon": 72.8675430 },
+    { "lat": 19.0942487, "lon": 72.8674761 },
+    { "lat": 19.0942986, "lon": 72.8674034 },
+    { "lat": 19.0944375, "lon": 72.8672837 },
+    { "lat": 19.0946069, "lon": 72.8671375 },
+    { "lat": 19.0947839, "lon": 72.8669848 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 1376379694,
+  "bounds": {
+    "minlat": 19.0939760,
+    "minlon": 72.8674034,
+    "maxlat": 19.0942986,
+    "maxlon": 72.8674697
+  },
+  "geometry": [
+    { "lat": 19.0939760, "lon": 72.8674330 },
+    { "lat": 19.0940615, "lon": 72.8674654 },
+    { "lat": 19.0941394, "lon": 72.8674697 },
+    { "lat": 19.0942249, "lon": 72.8674464 },
+    { "lat": 19.0942986, "lon": 72.8674034 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 1376379695,
+  "bounds": {
+    "minlat": 19.0942881,
+    "minlon": 72.8672918,
+    "maxlat": 19.0952913,
+    "maxlon": 72.8678680
+  },
+  "geometry": [
+    { "lat": 19.0942881, "lon": 72.8678064 },
+    { "lat": 19.0944088, "lon": 72.8678586 },
+    { "lat": 19.0945168, "lon": 72.8678680 },
+    { "lat": 19.0945901, "lon": 72.8678621 },
+    { "lat": 19.0947005, "lon": 72.8678236 },
+    { "lat": 19.0948051, "lon": 72.8677294 },
+    { "lat": 19.0949887, "lon": 72.8675642 },
+    { "lat": 19.0952913, "lon": 72.8672918 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 1376379696,
+  "bounds": {
+    "minlat": 19.0946282,
+    "minlon": 72.8678236,
+    "maxlat": 19.0947005,
+    "maxlon": 72.8682783
+  },
+  "geometry": [
+    { "lat": 19.0946683, "lon": 72.8682783 },
+    { "lat": 19.0946334, "lon": 72.8681371 },
+    { "lat": 19.0946282, "lon": 72.8680137 },
+    { "lat": 19.0946489, "lon": 72.8679193 },
+    { "lat": 19.0947005, "lon": 72.8678236 }
+  ],
+  "tags": {
+    "aeroway": "taxiway"
+  }
+},
+{
+  "type": "way",
+  "id": 1421474520,
+  "bounds": {
+    "minlat": 19.0983034,
+    "minlon": 72.8339855,
+    "maxlat": 19.0990768,
+    "maxlon": 72.8385259
+  },
+  "geometry": [
+    { "lat": 19.0990768, "lon": 72.8385259 },
+    { "lat": 19.0984821, "lon": 72.8350418 },
+    { "lat": 19.0983111, "lon": 72.8340305 },
+    { "lat": 19.0983034, "lon": 72.8339855 }
+  ],
+  "tags": {
+    "aeroway": "runway",
+    "runway": "displaced_threshold",
+    "source": "Yahoo",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

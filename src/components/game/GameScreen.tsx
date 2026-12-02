@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BRAND } from "../../brand";
 import { FLIGHTS } from "../../data/mock";
+import { placeMock } from "../../data/airfield";
 import { ModalHost, type Tab } from "../Modals";
 import type { ModalKey, Session } from "../../types";
 import AirfieldView from "./AirfieldView";
@@ -25,16 +26,17 @@ const Btn = ({ children, onClick, active }: { children: ReactNode; onClick: () =
 );
 
 export default function GameScreen({ session, onExit, onRestart }: { session: Session; onExit: () => void; onRestart: () => void }) {
+  const flights = useMemo(() => placeMock(FLIGHTS), []);
   const [selected, setSelected] = useState("");
   const [paused, setPaused] = useState(false);
   const [taxiways, setTaxiways] = useState(true);
   const [modal, setModal] = useState<ModalKey | null>(null);
   const [howTab, setHowTab] = useState<Tab>("basics");
   const [log, setLog] = useState<LogLine[]>([
-    { t: utc(), who: "SYS", text: `${session.airport.icao} tower online. Runway 27 in use.` },
+    { t: utc(), who: "SYS", text: `${session.airport.icao} tower online. Runway 27 in use.${session.sandbox ? " Sandbox mode." : ""}` },
   ]);
+  const [score] = useState<number | null>(null); // wire to the sim
   const inputRef = useRef<HTMLInputElement>(null);
-  const score: number | null = null; // wire to the sim
 
   const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 
@@ -52,14 +54,14 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
       else if (e.key === "/") { e.preventDefault(); inputRef.current?.focus(); }
       else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        const i = FLIGHTS.findIndex((f) => f.callsign === selected);
+        const i = flights.findIndex((f) => f.callsign === selected);
         const d = e.key === "ArrowDown" ? 1 : -1;
-        setSelected(FLIGHTS[(i + d + FLIGHTS.length) % FLIGHTS.length].callsign);
+        setSelected(flights[(i + d + flights.length) % flights.length].callsign);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [modal, selected]);
+  }, [modal, selected, flights]);
 
   const open = (m: ModalKey, tab: Tab = "basics") => { setHowTab(tab); setModal(m); };
 
@@ -71,7 +73,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
           <span className="text-xs tracking-[0.2em] text-mint">{session.airport.icao}</span>
           <Clock />
           <span className="text-[0.625rem] tracking-[0.25em] text-[#6d9582]">
-            SCORE <b className="ml-1 text-sm text-[#e5efeb]">{score === null ? "—.—" : (score as number).toFixed(1)}</b>
+            SCORE <b className="ml-1 text-sm text-[#e5efeb]">{score === null ? "—.—" : score.toFixed(1)}</b>
           </span>
         </div>
         <div className="flex items-center">
@@ -86,21 +88,21 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
 
       <div className="relative flex min-h-0 flex-1">
         <aside className="z-10 flex w-72 flex-col gap-3 p-3 max-lg:hidden">
-          <Strips flights={FLIGHTS} selected={selected} onSelect={setSelected} />
+          <Strips flights={flights} selected={selected} onSelect={setSelected} />
           <Weather weather={session.weather} />
         </aside>
 
-        <div className="relative flex-1">
-          <AirfieldView flights={FLIGHTS} selected={selected} onSelect={setSelected} taxiways={taxiways} />
+        <div className="relative flex-1 overflow-hidden">
+          <AirfieldView flights={flights} selected={selected} onSelect={setSelected} taxiways={taxiways} />
         </div>
 
         <aside className="z-10 flex w-80 flex-col gap-3 p-3 max-lg:hidden">
-          <Schedule flights={FLIGHTS} />
+          <Schedule flights={flights} />
           <Radio log={log} />
         </aside>
       </div>
 
-      <CommandBar flights={FLIGHTS} selected={selected} onSelect={setSelected} onSend={send} inputRef={inputRef} />
+      <CommandBar flights={flights} selected={selected} onSelect={setSelected} onSend={send} inputRef={inputRef} />
 
       {paused && !modal && (
         <div className="fixed inset-0 z-40 grid place-items-center bg-black/70 backdrop-blur-sm">

@@ -3,18 +3,16 @@ import { ComposableMap, Geographies, Geography, Graticule, Line, Marker, Sphere 
 import { ChevronDown, Volume2, VolumeX } from "lucide-react";
 import worldData from "world-atlas/countries-110m.json";
 import { AIRPORTS, PAIRS, ap } from "../data/airports";
+import { AF, AF_STATS } from "../data/airfield";
 import { BRAND } from "../brand";
 import { useSettings } from "../settings";
 import type { Session } from "../types";
+import { Layers } from "./game/AirfieldView";
 
 const world = worldData as unknown as Parameters<typeof Geographies>[0]["geography"];
 
-// TODO: verify taxiway/gate/stand counts against real data
-const BOM_INFO = {
-  name: "CHHATRAPATI SHIVAJI MAHARAJ INTL AIRPORT",
-  stats: [["TAXIWAYS", "—"], ["GATES", "—"], ["STANDS", "—"], ["ELEV", "39 FT"]],
-  runways: [["09-27", "3445 × 60 M"], ["14-32", "2925 × 45 M"]],
-};
+const BOM_NAME = "CHHATRAPATI SHIVAJI MAHARAJ INTL AIRPORT";
+const RUNWAYS: [string, string][] = [["09-27", "3445 × 60 M"], ["14-32", "2925 × 45 M"]];
 
 const TRAFFIC = ["LIGHT", "NORMAL", "BUSY"];
 const DURATION = ["15 MIN", "30 MIN", "60 MIN", "120 MIN", "FREE"];
@@ -52,8 +50,7 @@ const Globe = memo(function Globe({ picked }: { picked: boolean }) {
           }
         </Geographies>
 
-        {picked &&
-          dests.map((d) => <Line key={d.code} from={bom.c} to={d.c} stroke="#4dcea5" strokeWidth={1} strokeOpacity={0.7} />)}
+        {picked && dests.map((d) => <Line key={d.code} from={bom.c} to={d.c} stroke="#4dcea5" strokeWidth={1} strokeOpacity={0.7} />)}
         {picked &&
           dests.map((d) => (
             <Marker key={d.code} coordinates={d.c}>
@@ -113,12 +110,15 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
   const start = (sandbox: boolean) =>
     airport && onStart({ airport, duration: DURATION_MIN[duration], weather: WEATHER[weather], traffic: TRAFFIC[traffic], sandbox });
 
+  const stats: [string, string | number][] = [
+    ["TAXIWAYS", AF_STATS.taxiways], ["GATES", AF_STATS.gates], ["STANDS", AF_STATS.stands], ["ELEV", "39 FT"],
+  ];
+
   return (
     <div className="relative h-screen overflow-hidden bg-[#030706]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_50%,rgba(21,75,53,0.28),transparent_60%)]" />
       <Globe picked={!!pick} />
 
-      {/* top bar */}
       <header className="absolute inset-x-0 top-0 z-20 flex h-8 items-center justify-between border-b border-[#10251c] bg-[#050a08] px-3 text-[10px] tracking-[0.2em]">
         <div className="flex items-center gap-4">
           <span className="border border-[#f1f4f2] px-1.5 text-[11px] font-bold text-[#f1f4f2]">{BRAND.a} {BRAND.b}</span>
@@ -132,7 +132,6 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
         </div>
       </header>
 
-      {/* airport list */}
       <section className={`absolute left-2.5 top-10 z-10 w-[400px] p-2 ${panel}`}>
         {AIRPORTS.filter((a) => a.live).map((a) => (
           <button
@@ -149,7 +148,6 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
         ))}
       </section>
 
-      {/* settings + start */}
       <section className={`absolute bottom-2.5 left-2.5 z-10 w-[400px] space-y-3 p-3 ${panel}`}>
         <Step label="TRAFFIC" opts={TRAFFIC} i={traffic} set={setTraffic} />
         <Step label="DURATION" opts={DURATION} i={duration} set={setDuration} />
@@ -168,33 +166,27 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
         </div>
       </section>
 
-      {/* airport info */}
       {airport && (
         <aside className="absolute right-2.5 top-10 z-10 w-[min(560px,32vw)] min-w-[320px] space-y-2.5">
           <div className={`p-3 ${panel}`}>
             <div className="mb-3 flex items-start justify-between">
               <h3 className="text-xs font-bold tracking-[0.1em] text-[#e5efeb]">
-                <span className="mr-1 text-mint">{airport.code}/{airport.icao}</span> {BOM_INFO.name}
+                <span className="mr-1 text-mint">{airport.code}/{airport.icao}</span> {BOM_NAME}
               </h3>
               <div className="ml-3 flex h-[26px] w-10 shrink-0 flex-col overflow-hidden border border-[#1c3b2d]">
                 <i className="flex-1 bg-[#ff9933]" /><i className="flex-1 bg-white" /><i className="flex-1 bg-[#138808]" />
               </div>
             </div>
             <div className="flex gap-4">
-              <svg viewBox="0 0 300 240" className="h-56 flex-1 border border-[#1c3b2d] bg-[#0a1511]">
-                <g stroke="#e5efeb" strokeWidth="4">
-                  <line x1="30" y1="120" x2="270" y2="120" />
-                  <line x1="105" y1="40" x2="215" y2="200" />
-                </g>
-                <g fill="#a7c7b9" fontSize="10" textAnchor="middle">
-                  <text x="18" y="124">09</text><text x="282" y="124">27</text>
-                  <text x="100" y="34">14</text><text x="222" y="214">32</text>
-                </g>
-                <text x="12" y="232" fill="#557467" fontSize="8" letterSpacing="2">SCHEMATIC</text>
+              <svg
+                viewBox={`${AF.bounds.x} ${AF.bounds.y} ${AF.bounds.w} ${AF.bounds.h}`}
+                className="h-56 flex-1 border border-[#1c3b2d] bg-[#0a1511]"
+              >
+                <Layers labels={false} />
               </svg>
-              <div className="flex w-40 flex-col justify-between text-right">
-                <div className="grid grid-cols-2 gap-y-3 text-left">
-                  {BOM_INFO.stats.map(([k, v]) => (
+              <div className="flex w-40 flex-col justify-between">
+                <div className="grid grid-cols-2 gap-y-3">
+                  {stats.map(([k, v]) => (
                     <div key={k}>
                       <div className="text-sm font-bold text-[#e5efeb]">{v}</div>
                       <div className="text-[9px] tracking-[0.2em] text-[#6d9582]">{k}</div>
@@ -202,7 +194,7 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
                   ))}
                 </div>
                 <div className="space-y-1 text-[10px] text-mint">
-                  {BOM_INFO.runways.map(([r, d]) => (
+                  {RUNWAYS.map(([r, d]) => (
                     <div key={r} className="flex justify-between"><span>{r}</span><span className="text-[#9bafa6]">{d}</span></div>
                   ))}
                 </div>
