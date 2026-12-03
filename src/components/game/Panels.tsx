@@ -8,7 +8,7 @@ export type LogLine = { t: string; who: "TWR" | "PLT" | "SYS"; text: string };
 export function Panel({ title, children, className = "", head }: { title: ReactNode; children: ReactNode; className?: string; head?: ReactNode }) {
   const [open, setOpen] = useState(true);
   return (
-    <section className={`pointer-events-auto flex min-h-0 flex-col border border-[#15291f] bg-[#050b09]/90 backdrop-blur-sm ${className}`}>
+    <section className={`pointer-events-auto flex min-h-0 flex-col border bg-[#050b09]/85 border-[#142a20] backdrop-blur-sm ${className}`}>
       <header className="flex items-center justify-between px-3 py-2">
         <h3 className="text-[10px] font-bold tracking-[0.25em] text-[#9bafa6]">{title}</h3>
         <div className="flex items-center gap-2 text-[#6d9582]">
@@ -41,10 +41,10 @@ const detail = (f: Flight) => {
 
 export function Strips({ flights, selected, onSelect }: { flights: Flight[]; selected: string; onSelect: (c: string) => void }) {
   return (
-    <Panel title="STRIPS" className="w-full max-w-[1160px] flex-1">
-      <div className="grid grid-cols-4 border-t border-[#15291f]">
+    <Panel title="STRIPS" className="h-[163px] w-[60.5%]">
+      <div className="grid min-h-0 flex-1 grid-cols-4 border-t border-[#15291f]">
         {COLUMNS.map((c) => (
-          <div key={c.name} className="max-h-[200px] min-h-[110px] overflow-y-auto border-l border-[#15291f] first:border-l-0">
+          <div key={c.name} className="min-h-0 overflow-y-auto border-l border-[#15291f] first:border-l-0">
             <div className="px-3 py-2 text-[10px] font-bold tracking-[0.2em] text-[#9bafa6]">{c.name}</div>
             {flights.filter((f) => c.states.includes(f.status)).map((f) => (
               <button key={f.callsign} onClick={() => onSelect(f.callsign)}
@@ -70,10 +70,10 @@ const Delta = ({ v }: { v: string }) => (v ? <span className={v.startsWith("-") 
 
 function SchedCol({ title, rows, arr }: { title: string; rows: Sched[]; arr?: boolean }) {
   return (
-    <div className="max-h-[250px] overflow-y-auto border-l border-[#15291f] first:border-l-0">
+    <div className="min-h-0 overflow-y-auto border-l border-[#15291f] first:border-l-0">
       <div className="sticky top-0 bg-[#050b09] px-3 py-2 text-[10px] font-bold tracking-[0.2em] text-[#9bafa6]">{title}</div>
       {rows.map((r) => (
-        <div key={r.callsign} className="px-3 py-1.5 text-[11px]">
+        <div key={r.callsign} className="px-3 py-1.5 text-[11px] even:bg-[#0a120f]">
           <div className="flex items-center gap-2">
             <b className="text-[13px] tracking-wide text-[#e5efeb]">{r.callsign}</b>
             <Chip>{r.type}</Chip>
@@ -92,8 +92,8 @@ function SchedCol({ title, rows, arr }: { title: string; rows: Sched[]; arr?: bo
 
 export function Schedule({ dep, arr }: { dep: Sched[]; arr: Sched[] }) {
   return (
-    <Panel title="SCHEDULE" className="w-[600px] shrink-0">
-      <div className="grid grid-cols-2 border-t border-[#15291f]">
+      <Panel title="SCHEDULE" className="h-[278px] w-[31.2%] min-w-[430px] shrink-0">
+        <div className="grid min-h-0 flex-1 grid-cols-2 border-t border-[#15291f]">
         <SchedCol title="DEPARTURES" rows={dep} />
         <SchedCol title="ARRIVALS" rows={arr} arr />
       </div>
@@ -106,14 +106,14 @@ export function Radio({ log, flights, value, onChange, onSubmit, inputRef }: {
   log: LogLine[]; flights: Flight[]; value: string; onChange: (v: string) => void; onSubmit: () => void; inputRef: Ref<HTMLInputElement>;
 }) {
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [log]);
+  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [log]);
   const trailing = /\s$/.test(value);
   const toks = value.trim() ? value.trim().split(/\s+/) : [];
   const hint = !value ? "[CALLSIGN]" : trailing ? (toks.length === 1 ? "[TARGET]" : "[PATH]") : "";
   const sugg = toks.length === 1 && !trailing ? flights.filter((f) => f.callsign.startsWith(toks[0]) && f.callsign !== toks[0]).slice(0, 5) : [];
 
   return (
-    <Panel title="RADIO" className="h-[240px] w-[480px] shrink-0">
+    <Panel title="RADIO" className="h-[198px] w-[392px] shrink-0">
       <div className="min-h-0 flex-1 space-y-1 overflow-y-auto border-t border-[#15291f] px-3 py-2 text-xs">
         {log.map((l, i) => (
           <p key={i} className={l.who === "TWR" ? "text-mint" : l.who === "PLT" ? "text-[#f5c842]" : "text-[#e5614f]"}>
@@ -150,8 +150,8 @@ export function Radio({ log, flights, value, onChange, onSubmit, inputRef }: {
 export function RadarMini({ flights }: { flights: Flight[] }) {
   const fin = flights.filter((f) => f.status === "FINAL");
   return (
-    <Panel title="RADAR" className="h-[235px] w-[245px] shrink-0">
-      <svg viewBox="0 0 245 190" className="flex-1 border-t border-[#15291f]">
+    <Panel title="RADAR" className="h-[198px] w-[205px] shrink-0">
+      <svg viewBox="0 0 245 190" className="min-h-0 bg-black">
         <g stroke="#3c5a4d" strokeWidth="1.5"><line x1="62" y1="55" x2="142" y2="55" /><line x1="102" y1="49" x2="102" y2="61" /></g>
         <g fill="#9bafa6" fontSize="9" fontWeight="700"><text x="44" y="58">09</text><text x="148" y="58">27</text></g>
         {fin.map((f, i) => (
@@ -174,11 +174,11 @@ export function AtisPanel({ now, wx }: { now: Date; wx: Wx }) {
   const rwy = activeRwy(wx);
   return (
     <Panel
-      className="w-[288px] shrink-0"
+      className="h-[198px] w-[235px] shrink-0"
       title={<span className="text-sm tracking-wide text-[#e5efeb]">{hh} {mm}Z <span className="text-mint">&gt;</span></span>}
       head={<span className="mr-2 text-[11px] tracking-wide text-[#9bafa6]">{date}</span>}
     >
-      <div className="border-t border-[#15291f] p-3">
+      <div className="min-h-0 flex-1 overflow-y-auto border-t border-[#15291f] p-3">
         <div className="flex items-center gap-4">
           <svg viewBox="0 0 60 60" className="h-14 w-14 shrink-0">
             <circle cx="30" cy="30" r="26" fill="none" stroke="#26352f" />

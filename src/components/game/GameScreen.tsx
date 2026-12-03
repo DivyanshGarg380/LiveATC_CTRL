@@ -88,7 +88,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
   return (
     <div className="relative h-screen w-full overflow-hidden bg-[#030706] text-[#e5efeb]">
       {/* top bar */}
-      <header className="absolute inset-x-0 top-0 z-30 flex h-7 items-center border-b border-[#10251c] bg-[#050a08] px-2 text-[10px] tracking-[0.18em]">
+      <header className="absolute inset-x-0 top-0 z-30 flex h-6 items-center border-b border-[#10251c] bg-[#050a08] px-2 text-[10px] tracking-[0.18em]">
         <span className="border border-[#f1f4f2] px-1.5 text-[11px] font-bold text-[#f1f4f2]">{BRAND.a} {BRAND.b}</span>
         <span className="ml-3 text-mint">Version 0.1.0 (IN DEVELOPMENT)</span>
         <nav className="ml-4 flex">
@@ -110,7 +110,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
 
       {/* map */}
       {view === 0 && (
-        <div className="absolute inset-0 top-7">
+        <div className="absolute inset-0 top-6">
           <AirfieldView flights={flights} selected={selected} onSelect={(c) => select(c, true)} taxiways={taxiways} active={active} />
         </div>
       )}
@@ -118,13 +118,13 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
       {view === 2 && <WeatherView wx={wx} now={now} />}
 
       {/* floating panels */}
-      <div className={`pointer-events-none absolute inset-x-2.5 top-9 z-10 flex items-start justify-between gap-3 max-lg:hidden ${view === 0 ? "" : "hidden"}`}>
+      <div className={`pointer-events-none absolute inset-x-2 top-[34px] z-10 flex items-start justify-between max-lg:hidden ${view === 0 ? "" : "hidden"}`}>
         <Strips flights={flights} selected={selected} onSelect={(c) => select(c, true)} />
         <Schedule dep={DEPARTURES} arr={ARRIVALS} />
       </div>
-      <div className={`pointer-events-none absolute inset-x-2.5 bottom-2.5 z-10 flex items-end justify-between gap-3 max-lg:hidden ${view === 2 ? "hidden" : ""}`}>
+      <div className={`pointer-events-none absolute inset-x-2 bottom-2 z-10 flex items-end justify-between max-lg:hidden ${view === 2 ? "hidden" : ""}`}>
         <Radio log={log} flights={flights} value={cmd} onChange={setCmd} onSubmit={submit} inputRef={inputRef} />
-        <div className="flex items-end gap-3">
+        <div className="flex items-end gap-1.5">
           <RadarMini flights={flights} />
           <AtisPanel now={now} wx={wx} />
         </div>

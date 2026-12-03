@@ -13,8 +13,8 @@ const Txt = ({ x, y, size, fill, bold = true, children }: { x: number; y: number
 );
 
 /** u = metres per screen pixel, so text and symbols keep a constant on-screen size */
-export function Layers({ labels = true, standLabels = false, u = 1, active = {} }: {
-  labels?: boolean; standLabels?: boolean; u?: number; active?: Record<string, string>;
+export function Layers({ labels = true, standLabels = false, u = 1, active = {}, focus }: {
+  labels?: boolean; standLabels?: boolean; u?: number; active?: Record<string, string>; focus?: Set<string>;
 }) {
   return (
     <>
@@ -36,7 +36,9 @@ export function Layers({ labels = true, standLabels = false, u = 1, active = {} 
 
       {AF.stands.map((s, i) => <circle key={"s" + i} cx={s.p[0]} cy={s.p[1]} r={Math.max(2.5, u * 1.6)} fill="#4a5c54" />)}
       {AF.gates.map((g, i) => <circle key={"g" + i} cx={g.p[0]} cy={g.p[1]} r={Math.max(2.5, u * 1.6)} fill="#6d9582" />)}
-      {standLabels && AF.stands.filter((s) => s.ref).map((s, i) => <Txt key={"sl" + i} x={s.p[0]} y={s.p[1] - 8 * u} size={9 * u} fill="#6d7f77" bold={false}>STAND {s.ref}</Txt>)}
+      {AF.stands.filter((s) => s.ref && (standLabels || focus?.has(s.ref))).map((s, i) => (
+        <Txt key={"sl" + i} x={s.p[0]} y={s.p[1] - 8 * u} size={9 * u} fill="#8a9c94" bold={false}>STAND {s.ref}</Txt>
+      ))}
       {standLabels && AF.gates.filter((g) => g.ref).map((g, i) => <Txt key={"gl" + i} x={g.p[0]} y={g.p[1] - 8 * u} size={9 * u} fill="#8fb3a3" bold={false}>GATE {g.ref}</Txt>)}
 
       {labels && AF.runwayEnds.map((r, i) => {
@@ -58,11 +60,13 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
   flights: Flight[]; selected: string; onSelect: (c: string) => void; taxiways: boolean; active?: Record<string, string>;
 }) {
   const b = AF.bounds;
-  const [vb, setVb] = useState(b);
+  const home = { x: b.x - b.w * 0.1, y: b.y - b.h * 0.1, w: b.w * 1.2, h: b.h * 1.2 };
+  const [vb, setVb] = useState(home);          
   const [px, setPx] = useState({ w: 1200, h: 700 });
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const u = Math.max(vb.w / px.w, vb.h / px.h);
+  
 
   useEffect(() => {
     const el = svg.current!;
@@ -102,7 +106,7 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
         onPointerLeave={() => (drag.current = null)}
       >
         <rect x={-1e5} y={-1e5} width={2e5} height={2e5} fill="#030706" onPointerDown={(e) => (drag.current = { x: e.clientX, y: e.clientY })} />
-        <g style={{ pointerEvents: "none" }}><Layers labels={taxiways} standLabels={u < 2} u={u} active={active} /></g>
+        <g style={{ pointerEvents: "none" }}><Layers labels={taxiways} standLabels={u < 2} u={u} active={active} focus={new Set(flights.map((f) => f.parking))} /></g>
 
         {flights.map((f) => {
           const on = f.callsign === selected;
@@ -124,7 +128,7 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
           );
         })}
       </svg>
-      <button onClick={() => setVb(b)} className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 border border-[#1c3b2d] bg-[#050b09]/80 px-3 py-1 text-[0.625rem] font-bold tracking-[0.2em] text-[#6d9582] hover:text-mint">
+      <button onClick={() => setVb(home)} className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 border border-[#1c3b2d] bg-[#050b09]/80 px-3 py-1 text-[0.625rem] font-bold tracking-[0.2em] text-[#6d9582] hover:text-mint">
         RECENTER
       </button>
     </>
