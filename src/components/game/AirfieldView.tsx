@@ -106,7 +106,7 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
         onPointerLeave={() => (drag.current = null)}
       >
         <rect x={-1e5} y={-1e5} width={2e5} height={2e5} fill="#030706" onPointerDown={(e) => (drag.current = { x: e.clientX, y: e.clientY })} />
-        <g style={{ pointerEvents: "none" }}><Layers labels={taxiways} standLabels={u < 2} u={u} active={active} focus={new Set(flights.map((f) => f.parking))} /></g>
+        <g style={{ pointerEvents: "none" }}><Layers labels={taxiways} standLabels={u < 1.2} u={u} active={active} focus={new Set(flights.filter((f) => f.callsign === selected).map((f) => f.parking))} /></g>
 
         {flights.map((f) => {
           const on = f.callsign === selected;
@@ -122,7 +122,7 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
                 <tspan fill="#9bafa6" dx={6 * u}>{f.type}</tspan>
               </text>
               <text x={f.x + 16 * u} y={f.y + 7 * u} fontSize={10 * u} fill="#4dcea5" stroke="#050b09" strokeWidth={u * 2.5} paintOrder="stroke" style={{ pointerEvents: "none" }}>
-                {f.gs} KTS · {f.alt} FT
+                {on ? `${f.gs} KTS · ${f.alt} FT` : ""}
               </text>
             </g>
           );

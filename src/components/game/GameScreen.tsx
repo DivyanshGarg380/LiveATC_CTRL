@@ -94,7 +94,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
         <nav className="ml-4 flex">
           {VIEWS.map((v, i) => <Hb key={v} onClick={() => setView(i)} active={view === i}>{v}</Hb>)}
         </nav>
-        <div className="absolute left-1/2 -translate-x-1/2 text-[#9bafa6]">TWRSCORE <span className="ml-1 text-[#e5efeb]">{score === null ? "–.–" : score.toFixed(1)}</span></div>
+        <div className="absolute left-1/2 -translate-x-1/2 text-[#9bafa6] max-2xl:hidden">TWRSCORE <span className="ml-1 text-[#e5efeb]">{score === null ? "–.–" : score.toFixed(1)}</span></div>
         <div className="ml-auto flex items-center">
           <Hb onClick={() => open("bug")} solid>REPORT BUG</Hb>
           <Hb onClick={() => setTaxiways((v) => !v)}>{taxiways ? "HIDE" : "SHOW"} TAXIWAYS</Hb>
@@ -118,13 +118,13 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
       {view === 2 && <WeatherView wx={wx} now={now} />}
 
       {/* floating panels */}
-      <div className={`pointer-events-none absolute inset-x-2 top-[34px] z-10 flex items-start justify-between max-lg:hidden ${view === 0 ? "" : "hidden"}`}>
+      <div className={`pointer-events-none absolute inset-x-3 top-[38px] z-10 flex items-start justify-between gap-3 max-lg:hidden ${view === 0 ? "" : "hidden"}`}>
         <Strips flights={flights} selected={selected} onSelect={(c) => select(c, true)} />
         <Schedule dep={DEPARTURES} arr={ARRIVALS} />
       </div>
-      <div className={`pointer-events-none absolute inset-x-2 bottom-2 z-10 flex items-end justify-between max-lg:hidden ${view === 2 ? "hidden" : ""}`}>
+      <div className={`pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3 max-lg:hidden ${view === 2 ? "hidden" : ""}`}>
         <Radio log={log} flights={flights} value={cmd} onChange={setCmd} onSubmit={submit} inputRef={inputRef} />
-        <div className="flex items-end gap-1.5">
+        <div className="flex items-end gap-3">
           <RadarMini flights={flights} />
           <AtisPanel now={now} wx={wx} />
         </div>
