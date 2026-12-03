@@ -24,7 +24,6 @@ for (const e of elements) {
   if (p.length < 2 || !inVabb(p)) continue;
 
   if (a === "runway") {
-    if (t.runway === "displaced_threshold") continue; // Skip displaced thresholds so only main runways render
     out.runways.push({ ref, pts: p });
   } else if (a === "taxiway" || a === "taxilane") {
     out.taxiways.push({ ref, pts: p, lane: a === "taxilane" });

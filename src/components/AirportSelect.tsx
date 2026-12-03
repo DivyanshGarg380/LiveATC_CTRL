@@ -8,6 +8,7 @@ import { BRAND } from "../brand";
 import { useSettings } from "../settings";
 import type { Session } from "../types";
 import { Layers } from "./game/AirfieldView";
+import { TrafficPanel, WeatherPanel } from "./AirportStats";
 
 const world = worldData as unknown as Parameters<typeof Geographies>[0]["geography"];
 
@@ -76,19 +77,6 @@ function Step({ label, opts, i, set }: { label: string; opts: string[]; i: numbe
         <span className="text-[#e5efeb]">{opts[i]}</span>
       </div>
       <input type="range" min={0} max={opts.length - 1} step={1} value={i} onChange={(e) => set(+e.target.value)} className="mt-3 h-1 w-full cursor-pointer accent-[#4dcea5]" />
-    </div>
-  );
-}
-
-function Accordion({ title, children }: { title: string; children: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className={panel}>
-      <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-3 py-2.5 text-[10px] font-bold tracking-[0.2em] text-[#9bafa6]">
-        {title}
-        <ChevronDown size={14} className={open ? "rotate-180" : ""} />
-      </button>
-      {open && <p className="px-3 pb-3 text-xs text-[#6d9582]">{children}</p>}
     </div>
   );
 }
@@ -167,7 +155,7 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
       </section>
 
       {airport && (
-        <aside className="absolute right-2.5 top-10 z-10 w-[min(560px,32vw)] min-w-[320px] space-y-2.5">
+        <aside className="absolute right-2.5 top-10 z-10 max-h-[calc(100vh-3.25rem)] w-[min(560px,32vw)] min-w-[320px] space-y-2.5 overflow-y-auto">
           <div className={`p-3 ${panel}`}>
             <div className="mb-3 flex items-start justify-between">
               <h3 className="text-xs font-bold tracking-[0.1em] text-[#e5efeb]">
@@ -201,8 +189,8 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
               </div>
             </div>
           </div>
-          <Accordion title="TRAFFIC">{`${TRAFFIC[traffic]} traffic. Mixed domestic and international movements.`}</Accordion>
-          <Accordion title="WEATHER">{`${WEATHER[weather]}. Random picks conditions at session start.`}</Accordion>
+          <TrafficPanel />
+          <WeatherPanel />
         </aside>
       )}
     </div>

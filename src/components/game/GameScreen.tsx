@@ -1,48 +1,68 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import { BRAND } from "../../brand";
-import { FLIGHTS } from "../../data/mock";
+import { ARRIVALS, DEPARTURES, FLIGHTS } from "../../data/mock";
 import { placeMock } from "../../data/airfield";
+import { useSettings } from "../../settings";
 import { ModalHost, type Tab } from "../Modals";
 import type { ModalKey, Session } from "../../types";
 import AirfieldView from "./AirfieldView";
-import CommandBar from "./CommandBar";
-import { Radio, Schedule, Strips, Weather, type LogLine } from "./Panels";
+import { AtisPanel, Radio, RadarMini, Schedule, Strips, type LogLine } from "./Panels";
+import { activeRwy, wxFor } from "../../data/weather";
+import { EXTRA_TARGETS } from "../../data/radar";
+import RadarView from "./RadarView";
+import WeatherView from "./WeatherView";
+
 
 const utc = () => new Date().toISOString().slice(11, 19);
+const VIEWS = ["AIRPORT VIEW", "RADAR VIEW", "WEATHER VIEW"];
 
-function Clock() {
-  const [t, setT] = useState(utc);
-  useEffect(() => {
-    const id = setInterval(() => setT(utc()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span className="text-xs tracking-[0.15em] text-[#9bafa6]">{t}Z</span>;
-}
-
-const Btn = ({ children, onClick, active }: { children: ReactNode; onClick: () => void; active?: boolean }) => (
-  <button onClick={onClick} className={`px-3 py-1.5 text-[0.625rem] font-bold tracking-[0.2em] transition ${active ? "bg-mint text-[#03110c]" : "text-[#9bafa6] hover:text-[#50d3a8]"}`}>
+const Hb = ({ children, onClick, active, solid }: { children: ReactNode; onClick: () => void; active?: boolean; solid?: boolean }) => (
+  <button onClick={onClick}
+    className={`px-2.5 py-1 text-[10px] font-bold tracking-[0.18em] transition ${solid ? "bg-mint text-[#03110c] hover:bg-[#72e5bf]" : active ? "bg-[#10251c] text-mint" : "text-[#9bafa6] hover:text-mint"}`}>
     {children}
   </button>
 );
 
 export default function GameScreen({ session, onExit, onRestart }: { session: Session; onExit: () => void; onRestart: () => void }) {
+  const { s, set } = useSettings();
   const flights = useMemo(() => placeMock(FLIGHTS), []);
+  const wx = useMemo(() => wxFor(session.weather), [session.weather]);
+  const active = useMemo(() => ({ [activeRwy(wx)]: "ACTV MIX" }), [wx]);
   const [selected, setSelected] = useState("");
   const [paused, setPaused] = useState(false);
   const [taxiways, setTaxiways] = useState(true);
+  const [view, setView] = useState(0);
   const [modal, setModal] = useState<ModalKey | null>(null);
   const [howTab, setHowTab] = useState<Tab>("basics");
-  const [log, setLog] = useState<LogLine[]>([
-    { t: utc(), who: "SYS", text: `${session.airport.icao} tower online. Runway 27 in use.${session.sandbox ? " Sandbox mode." : ""}` },
-  ]);
+  const [cmd, setCmd] = useState("");
+  const [log, setLog] = useState<LogLine[]>([]);
+  const [now, setNow] = useState(() => new Date());
   const [score] = useState<number | null>(null); // wire to the sim
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
-  const send = (callsign: string, text: string) => {
-    setLog((l) => [...l, { t: utc(), who: "TWR", text: `${callsign} ${text}` }]);
-    setTimeout(() => setLog((l) => [...l, { t: utc(), who: "PLT", text: `${text}, ${callsign}` }]), 700);
+  const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  const push = (who: LogLine["who"], text: string) => setLog((l) => [...l, { t: utc(), who, text }]);
+  const select = (cs: string, focus = false) => {
+    setSelected(cs); setCmd(cs + " ");
+    if (focus) inputRef.current?.focus();
+  };
+
+  const submit = () => {
+    const raw = cmd.trim().toUpperCase();
+    if (!raw) return;
+    const [cs, ...rest] = raw.split(/\s+/);
+    const known = flights.some((x) => x.callsign === cs) || EXTRA_TARGETS.some((x) => x.callsign === cs);
+    push("TWR", raw); setCmd("");
+    if (!known) return void setTimeout(() => push("SYS", `UNKNOWN CALLSIGN ${cs}`), 200);
+    setSelected(cs);
+    if (!rest.length) return void setTimeout(() => push("SYS", `${cs}: NO INSTRUCTION`), 200);
+    setTimeout(() => push("PLT", `${rest.join(" ")}, ${cs}`), 700);
   };
 
   useEffect(() => {
@@ -56,7 +76,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
         e.preventDefault();
         const i = flights.findIndex((f) => f.callsign === selected);
         const d = e.key === "ArrowDown" ? 1 : -1;
-        setSelected(flights[(i + d + flights.length) % flights.length].callsign);
+        select(flights[(i + d + flights.length) % flights.length].callsign);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -66,43 +86,49 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
   const open = (m: ModalKey, tab: Tab = "basics") => { setHowTab(tab); setModal(m); };
 
   return (
-    <div className="relative flex h-screen w-full flex-col bg-[#030706] text-[#e5efeb]">
-      <header className="z-10 flex items-center justify-between border-b border-[#1c3b2d] bg-[#060d0a] px-4 py-2">
-        <div className="flex items-center gap-5">
-          <span className="text-sm font-bold tracking-[0.1em]">{BRAND.a} <span className="font-normal text-[#9bafa6]">{BRAND.b}</span></span>
-          <span className="text-xs tracking-[0.2em] text-mint">{session.airport.icao}</span>
-          <Clock />
-          <span className="text-[0.625rem] tracking-[0.25em] text-[#6d9582]">
-            SCORE <b className="ml-1 text-sm text-[#e5efeb]">{score === null ? "—.—" : score.toFixed(1)}</b>
-          </span>
-        </div>
-        <div className="flex items-center">
-          <Btn onClick={() => open("bug")}>REPORT BUG</Btn>
-          <Btn onClick={() => setTaxiways((v) => !v)} active={taxiways}>TAXIWAYS</Btn>
-          <Btn onClick={fullscreen}>FULL</Btn>
-          <Btn onClick={() => open("how", "controls")}>CONTROLS</Btn>
-          <Btn onClick={() => open("settings")}>SET</Btn>
-          <Btn onClick={() => setPaused(true)} active={paused}>PAUSE</Btn>
+    <div className="relative h-screen w-full overflow-hidden bg-[#030706] text-[#e5efeb]">
+      {/* top bar */}
+      <header className="absolute inset-x-0 top-0 z-30 flex h-7 items-center border-b border-[#10251c] bg-[#050a08] px-2 text-[10px] tracking-[0.18em]">
+        <span className="border border-[#f1f4f2] px-1.5 text-[11px] font-bold text-[#f1f4f2]">{BRAND.a} {BRAND.b}</span>
+        <span className="ml-3 text-mint">Version 0.1.0 (IN DEVELOPMENT)</span>
+        <nav className="ml-4 flex">
+          {VIEWS.map((v, i) => <Hb key={v} onClick={() => setView(i)} active={view === i}>{v}</Hb>)}
+        </nav>
+        <div className="absolute left-1/2 -translate-x-1/2 text-[#9bafa6]">TWRSCORE <span className="ml-1 text-[#e5efeb]">{score === null ? "–.–" : score.toFixed(1)}</span></div>
+        <div className="ml-auto flex items-center">
+          <Hb onClick={() => open("bug")} solid>REPORT BUG</Hb>
+          <Hb onClick={() => setTaxiways((v) => !v)}>{taxiways ? "HIDE" : "SHOW"} TAXIWAYS</Hb>
+          <Hb onClick={fullscreen}>FULLSCREEN</Hb>
+          <Hb onClick={() => open("how", "controls")}>CONTROLS</Hb>
+          <Hb onClick={() => open("settings")}>SETTINGS</Hb>
+          <Hb onClick={() => setPaused(true)}>PAUSE</Hb>
+          <button onClick={() => set({ mute: !s.mute })} aria-label="Toggle sound" className="ml-2 mr-1 text-[#9bafa6] hover:text-mint">
+            {s.mute ? <VolumeX size={13} /> : <Volume2 size={13} />}
+          </button>
         </div>
       </header>
 
-      <div className="relative flex min-h-0 flex-1">
-        <aside className="z-10 flex w-72 flex-col gap-3 p-3 max-lg:hidden">
-          <Strips flights={flights} selected={selected} onSelect={setSelected} />
-          <Weather weather={session.weather} />
-        </aside>
-
-        <div className="relative flex-1 overflow-hidden">
-          <AirfieldView flights={flights} selected={selected} onSelect={setSelected} taxiways={taxiways} />
+      {/* map */}
+      {view === 0 && (
+        <div className="absolute inset-0 top-7">
+          <AirfieldView flights={flights} selected={selected} onSelect={(c) => select(c, true)} taxiways={taxiways} active={active} />
         </div>
+      )}
+      {view === 1 && <RadarView flights={flights} selected={selected} onSelect={(c) => select(c, true)} />}
+      {view === 2 && <WeatherView wx={wx} now={now} />}
 
-        <aside className="z-10 flex w-80 flex-col gap-3 p-3 max-lg:hidden">
-          <Schedule flights={flights} />
-          <Radio log={log} />
-        </aside>
+      {/* floating panels */}
+      <div className={`pointer-events-none absolute inset-x-2.5 top-9 z-10 flex items-start justify-between gap-3 max-lg:hidden ${view === 0 ? "" : "hidden"}`}>
+        <Strips flights={flights} selected={selected} onSelect={(c) => select(c, true)} />
+        <Schedule dep={DEPARTURES} arr={ARRIVALS} />
       </div>
-
-      <CommandBar flights={flights} selected={selected} onSelect={setSelected} onSend={send} inputRef={inputRef} />
+      <div className={`pointer-events-none absolute inset-x-2.5 bottom-2.5 z-10 flex items-end justify-between gap-3 max-lg:hidden ${view === 2 ? "hidden" : ""}`}>
+        <Radio log={log} flights={flights} value={cmd} onChange={setCmd} onSubmit={submit} inputRef={inputRef} />
+        <div className="flex items-end gap-3">
+          <RadarMini flights={flights} />
+          <AtisPanel now={now} wx={wx} />
+        </div>
+      </div>
 
       {paused && !modal && (
         <div className="fixed inset-0 z-40 grid place-items-center bg-black/70 backdrop-blur-sm">

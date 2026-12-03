@@ -1,0 +1,122 @@
+import { useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+import { BOM_STATS as S, type Row } from "../data/airportStats";
+
+const COLORS = ["#4dcea5", "#3aa586", "#2b7d66", "#1f5a49", "#17463a", "#2a3a34"];
+
+function Collapse({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="border border-[#1c3b2d] bg-[#07100d]/90 backdrop-blur">
+      <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-3 py-2.5 text-[10px] font-bold tracking-[0.2em] text-[#9bafa6]">
+        {title}
+        <ChevronDown size={14} className={open ? "rotate-180" : ""} />
+      </button>
+      {open && <div className="px-3 pb-3">{children}</div>}
+    </div>
+  );
+}
+
+function Donut({ rows, total, label }: { rows: Row[]; total: number; label: string }) {
+  const R = 20, C = 2 * Math.PI * R;
+  let acc = 0;
+  return (
+    <svg viewBox="0 0 54 54" className="h-[54px] w-[54px] shrink-0">
+      <g transform="rotate(-90 27 27)" fill="none" strokeWidth="7">
+        {rows.map((r, i) => {
+          const d = (r.pct / 100) * C;
+          const el = <circle key={i} cx="27" cy="27" r={R} stroke={COLORS[i % COLORS.length]} strokeDasharray={`${Math.max(d - 1, 0)} ${C}`} strokeDashoffset={-acc} />;
+          acc += d;
+          return el;
+        })}
+      </g>
+      <text x="27" y="28" textAnchor="middle" fontSize="11" fontWeight="700" fill="#e5efeb">{total}</text>
+      <text x="27" y="36" textAnchor="middle" fontSize="4.5" letterSpacing="0.5" fill="#6d9582">{label}</text>
+    </svg>
+  );
+}
+
+const Legend = ({ rows }: { rows: Row[] }) => (
+  <ul className="min-w-0 flex-1 space-y-1 text-[9px] tracking-wide">
+    {rows.map((r, i) => (
+      <li key={i} className="flex items-center gap-1.5 text-[#c4d4cc]">
+        <i className="h-1.5 w-1.5 shrink-0" style={{ background: COLORS[i % COLORS.length] }} />
+        {r.code && <b className="text-mint">{r.code}</b>}
+        <span className="truncate">{r.name}</span>
+        <span className="ml-auto text-[#6d9582]">{r.pct}%</span>
+      </li>
+    ))}
+  </ul>
+);
+
+const Block = ({ rows, total, label }: { rows: Row[]; total: number; label: string }) => (
+  <div className="flex items-center gap-3"><Donut rows={rows} total={total} label={label} /><Legend rows={rows} /></div>
+);
+
+export function TrafficPanel() {
+  return (
+    <Collapse title="TRAFFIC">
+      <div className="grid gap-4 min-[1500px]:grid-cols-2">
+        <Block rows={S.operators.rows} total={S.operators.total} label="OPERATORS" />
+        <Block rows={S.types.rows} total={S.types.total} label="TYPES" />
+      </div>
+    </Collapse>
+  );
+}
+
+function Rose({ bins }: { bins: number[] }) {
+  const pts = bins.map((v, i) => {
+    const a = (i * 22.5 * Math.PI) / 180, r = 8 + v * 34;
+    return `${(50 + r * Math.sin(a)).toFixed(1)},${(50 - r * Math.cos(a)).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <svg viewBox="0 0 100 100" className="h-24 w-24 shrink-0">
+      {[16, 30, 44].map((r) => <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="#15291f" />)}
+      <polygon points={pts} fill="#4dcea5" fillOpacity="0.35" stroke="#4dcea5" strokeWidth="1" />
+      <g fill="#557467" fontSize="6" textAnchor="middle">
+        <text x="50" y="6">N</text><text x="95" y="52">E</text><text x="50" y="98">S</text><text x="5" y="52">W</text>
+      </g>
+    </svg>
+  );
+}
+
+export function WeatherPanel() {
+  const W = S.weather;
+  const stat = (v: string, unit: string, label: string) => (
+    <div>
+      <div className="text-sm font-bold text-[#e5efeb]">{v}<span className="ml-0.5 text-[9px] font-normal text-[#6d9582]">{unit}</span></div>
+      <div className="text-[8px] tracking-[0.15em] text-[#557467]">{label}</div>
+    </div>
+  );
+  return (
+    <Collapse title="WEATHER">
+      <div className="flex gap-4">
+        <div className="flex flex-col items-center">
+          <Rose bins={W.rose} />
+          <div className="mt-1 text-[8px] tracking-[0.15em] text-[#557467]">MEAN WIND <b className="text-[#c4d4cc]">{W.meanWind} KT</b></div>
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex h-1.5 gap-px">
+            {W.speed.map((s, i) => <div key={i} style={{ flexBasis: `${s.pct}%`, background: COLORS[i] }} />)}
+          </div>
+          <div className="mt-1 flex gap-px text-[8px]">
+            {W.speed.map((s) => (
+              <div key={s.label} style={{ flexBasis: `${s.pct}%` }} className="min-w-0">
+                <div className="font-bold text-[#c4d4cc]">{s.pct}%</div>
+                <div className="text-[#557467]">{s.label}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 flex gap-8">
+            {stat(`+${W.meanTemp}`, "°C", "MEAN TEMP")}
+            {stat(`${W.minTemp} / ${W.maxTemp}`, "°C", "MIN / MAX")}
+            {stat(`${W.precip}%`, "", "PRECIP")}
+          </div>
+        </div>
+      </div>
+      <div className="mt-4">
+        <Block rows={W.patterns.rows} total={W.patterns.total} label="PATTERNS" />
+      </div>
+    </Collapse>
+  );
+}
