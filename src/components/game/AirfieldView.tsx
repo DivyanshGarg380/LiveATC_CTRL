@@ -13,8 +13,8 @@ const Txt = ({ x, y, size, fill, bold = true, children }: { x: number; y: number
 );
 
 /** u = metres per screen pixel, so text and symbols keep a constant on-screen size */
-export function Layers({ labels = true, standLabels = false, u = 1, active = {}, focus }: {
-  labels?: boolean; standLabels?: boolean; u?: number; active?: Record<string, string>; focus?: Set<string>;
+export function Layers({ labels = true, standLabels = false, u = 1, active = {}, focus, occupied = false }: {
+  labels?: boolean; standLabels?: boolean; u?: number; active?: Record<string, string>; focus?: Set<string>; occupied?: boolean;
 }) {
   return (
     <>
@@ -22,17 +22,31 @@ export function Layers({ labels = true, standLabels = false, u = 1, active = {},
 
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         {AF.taxiways.map((t, i) => <path key={"t" + i} d={t.d} stroke={t.lane ? "#161f1c" : "#1b2521"} strokeWidth={t.lane ? 10 : 22} />)}
-        {labels && AF.taxiways.map((t, i) => <path key={"c" + i} d={t.d} stroke="#33423b" strokeWidth={Math.max(1.2, u * 0.8)} />)}
+        {labels && AF.taxiways.map((t, i) => <path key={"c" + i} d={t.d} stroke="#2a3832" strokeWidth={Math.max(1, u * 0.7)} />)}
+        {/* green taxiway centreline lights */}
+        {labels && u < 3.5 && AF.taxiways.map((t, i) => <path key={"cl" + i} d={t.d} stroke="#2f9e63" strokeOpacity={0.75} strokeWidth={u * 2.2} strokeDasharray={`0 ${u * 11}`} />)}
       </g>
 
       {AF.terminals.map((a, i) => <path key={"m" + i} d={a.d} fill="#0b110f" stroke="#26352f" strokeWidth={2} />)}
 
-      {AF.runways.map((r, i) => (
-        <g key={"r" + i} fill="none">
-          <path d={r.d} stroke="#26302c" strokeWidth={RW_W[r.ref] ?? 45} strokeLinecap="butt" />
-          <path d={r.d} stroke="#cdd9d3" strokeWidth={Math.max(1.5, u * 1.2)} strokeDasharray={`${u * 14} ${u * 10}`} opacity={0.8} />
-        </g>
-      ))}
+      {AF.runways.map((r, i) => {
+        const [a, b] = r.pts, w = RW_W[r.ref] ?? 45;
+        const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+        const nx = -dy / L, ny = dx / L, o = w / 2 + 2;
+        const side = (s: number) => `M${a[0] + nx * o * s} ${a[1] + ny * o * s}L${b[0] + nx * o * s} ${b[1] + ny * o * s}`;
+        const bar = (p: [number, number]) => `M${p[0] + nx * w / 2} ${p[1] + ny * w / 2}L${p[0] - nx * w / 2} ${p[1] - ny * w / 2}`;
+        return (
+          <g key={"r" + i} fill="none">
+            <path d={r.d} stroke={occupied && r.ref === "09/27" ? "#3a2a2a" : "#26302c"} strokeWidth={w} strokeLinecap="butt" />
+            <path d={r.d} stroke="#cdd9d3" strokeWidth={Math.max(1.5, u * 1.2)} strokeDasharray={`${u * 14} ${u * 10}`} opacity={0.8} />
+            {/* edge lights + threshold bars */}
+            <path d={side(1)} stroke="#e8eee9" strokeOpacity={0.6} strokeWidth={u * 2.6} strokeLinecap="round" strokeDasharray={`0 ${u * 13}`} />
+            <path d={side(-1)} stroke="#e8eee9" strokeOpacity={0.6} strokeWidth={u * 2.6} strokeLinecap="round" strokeDasharray={`0 ${u * 13}`} />
+            <path d={bar(a)} stroke="#2fbf71" strokeWidth={u * 2} opacity={0.85} />
+            <path d={bar(b)} stroke="#2fbf71" strokeWidth={u * 2} opacity={0.85} />
+          </g>
+        );
+      })}
 
       {AF.stands.map((s, i) => <circle key={"s" + i} cx={s.p[0]} cy={s.p[1]} r={Math.max(2.5, u * 1.6)} fill="#4a5c54" />)}
       {AF.gates.map((g, i) => <circle key={"g" + i} cx={g.p[0]} cy={g.p[1]} r={Math.max(2.5, u * 1.6)} fill="#6d9582" />)}
@@ -47,7 +61,7 @@ export function Layers({ labels = true, standLabels = false, u = 1, active = {},
         return (
           <g key={"re" + i}>
             <Txt x={x} y={y} size={17 * u} fill="#e5efeb">{r.label}</Txt>
-            {active[r.label] && <Txt x={x} y={y + 15 * u} size={10 * u} fill="#4dcea5" bold={false}>({active[r.label]})</Txt>}
+            {active[r.label] && <Txt x={x} y={y + 15 * u} size={10 * u} fill={occupied ? "#e5614f" : "#4dcea5"} bold={false}>({occupied ? "OCCUPIED" : active[r.label]})</Txt>}
           </g>
         );
       })}
@@ -56,17 +70,16 @@ export function Layers({ labels = true, standLabels = false, u = 1, active = {},
   );
 }
 
-export default function AirfieldView({ flights, selected, onSelect, taxiways, active }: {
-  flights: Flight[]; selected: string; onSelect: (c: string) => void; taxiways: boolean; active?: Record<string, string>;
+export default function AirfieldView({ flights, selected, onSelect, taxiways, active, occupied }: {
+  flights: Flight[]; selected: string; onSelect: (c: string) => void; taxiways: boolean; active?: Record<string, string>; occupied?: boolean;
 }) {
   const b = AF.bounds;
   const home = { x: b.x - b.w * 0.1, y: b.y - b.h * 0.1, w: b.w * 1.2, h: b.h * 1.2 };
-  const [vb, setVb] = useState(home);          
+  const [vb, setVb] = useState(home);
   const [px, setPx] = useState({ w: 1200, h: 700 });
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const u = Math.max(vb.w / px.w, vb.h / px.h);
-  
 
   useEffect(() => {
     const el = svg.current!;
@@ -105,14 +118,18 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
         onPointerUp={() => (drag.current = null)}
         onPointerLeave={() => (drag.current = null)}
       >
-        <rect x={-1e5} y={-1e5} width={2e5} height={2e5} fill="#030706" onPointerDown={(e) => (drag.current = { x: e.clientX, y: e.clientY })} />
-        <g style={{ pointerEvents: "none" }}><Layers labels={taxiways} standLabels={u < 1.2} u={u} active={active} focus={new Set(flights.filter((f) => f.callsign === selected).map((f) => f.parking))} /></g>
+        <rect x={-1e5} y={-1e5} width={2e5} height={2e5} fill="#030706" onPointerDown={(e) => (e.button === 0 ? (drag.current = { x: e.clientX, y: e.clientY }) : undefined)} />
+        <g style={{ pointerEvents: "none" }}>
+          <Layers labels={taxiways} standLabels={u < 1.2} u={u} active={active} occupied={occupied}
+            focus={new Set(flights.filter((f) => f.callsign === selected).map((f) => f.parking))} />
+        </g>
 
         {flights.map((f) => {
           const on = f.callsign === selected;
           return (
             <g key={f.callsign} className="cursor-pointer" onClick={() => onSelect(f.callsign)}>
               <circle cx={f.x} cy={f.y} r={14 * u} fill="transparent" />
+              <circle cx={f.x} cy={f.y} r={9 * u} fill="rgba(245,200,66,0.10)" style={{ pointerEvents: "none" }} />
               {on && <circle cx={f.x} cy={f.y} r={13 * u} fill="none" stroke="#50d3a8" strokeWidth={u * 1.2} strokeDasharray={`${u * 4} ${u * 3}`} />}
               <g transform={`translate(${f.x} ${f.y}) rotate(${f.hdg}) scale(${u * 1.35})`}>
                 <path d={PLANE_PATH} fill={on ? "#ffe07a" : "#f5c842"} />

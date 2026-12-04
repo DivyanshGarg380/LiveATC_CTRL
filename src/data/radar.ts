@@ -30,9 +30,9 @@ export const FIXES = FIX_LL.map((f) => ({ ...f, ...toNM(f.lat, f.lon) }));
 
 export type Target = { callsign: string; type: string; x: number; y: number; hdg: number; gs: number; alt: number };
 
-// PLACEHOLDER airborne traffic (NM from BBB: x east, y north)
+// PLACEHOLDER approach-controlled traffic, still with APP (NM from BBB: x east, y north)
 export const EXTRA_TARGETS: Target[] = [
-  { callsign: "AIC864", type: "A359", x: 20, y: 14, hdg: 250, gs: 250, alt: 9000 },
-  { callsign: "QTR570", type: "A359", x: -22, y: 20, hdg: 130, gs: 250, alt: 11000 },
-  { callsign: "AKJ1171", type: "B38M", x: 9, y: 36, hdg: 185, gs: 250, alt: 13000 },
+  { callsign: "AIC864", type: "A359", x: 15.5, y: 0.3, hdg: 271, gs: 180, alt: 5200 },
+  { callsign: "QTR570", type: "A359", x: 19, y: 6.5, hdg: 255, gs: 200, alt: 6000 },
+  { callsign: "AKJ1171", type: "B38M", x: -7, y: 13, hdg: 150, gs: 210, alt: 5000 },
 ];

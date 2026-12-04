@@ -14,11 +14,11 @@ function Modal({ title, onClose, children, wide }: { title: string; onClose: () 
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4 backdrop-blur-sm fade-in" onClick={onClose}>
       <div
         role="dialog"
         aria-modal
-        className={`relative max-h-[88vh] w-full overflow-y-auto border border-[#315744] bg-[#0b1712] p-8 shadow-[0_0_80px_rgba(77,206,165,0.08)] ${wide ? "max-w-3xl" : "max-w-md"}`}
+        className={`relative max-h-[88vh] w-full overflow-y-auto border pop-in border-[#315744] bg-[#0b1712] p-8 shadow-[0_0_80px_rgba(77,206,165,0.08)] ${wide ? "max-w-3xl" : "max-w-md"}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button className="absolute right-4 top-4 text-[#9bafa6] hover:text-white" onClick={onClose} aria-label="Close">
@@ -140,6 +140,7 @@ const CONTROLS: [string, string][] = [
   ["/", "Focus the command bar"],
   ["ENTER", "Send instruction"],
   ["ESC", "Close window"],
+  ["RIGHT CLICK", "Toggle 20 NM radar (tower inbound)"],
 ];
 
 function HowToModal({ onClose, initial }: { onClose: () => void; initial: Tab }) {

@@ -120,7 +120,7 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
         </div>
       </header>
 
-      <section className={`absolute left-2.5 top-10 z-10 w-[400px] p-2 ${panel}`}>
+      <section className={`absolute left-2.5 top-10 z-10 pop-inw-[400px] p-2 ${panel}`}>
         {AIRPORTS.filter((a) => a.live).map((a) => (
           <button
             key={a.code}
@@ -136,7 +136,7 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
         ))}
       </section>
 
-      <section className={`absolute bottom-2.5 left-2.5 z-10 w-[400px] space-y-3 p-3 ${panel}`}>
+      <section className={`absolute bottom-2.5 pop-in left-2.5 z-10 w-[400px] space-y-3 p-3 ${panel}`} style={{ animationDelay: "80ms" }}>
         <Step label="TRAFFIC" opts={TRAFFIC} i={traffic} set={setTraffic} />
         <Step label="DURATION" opts={DURATION} i={duration} set={setDuration} />
         <Step label="WEATHER" opts={WEATHER} i={weather} set={setWeather} />
@@ -155,7 +155,7 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
       </section>
 
       {airport && (
-        <aside className="absolute right-2.5 top-10 z-10 max-h-[calc(100vh-3.25rem)] w-[min(560px,32vw)] min-w-[320px] space-y-2.5 overflow-y-auto">
+        <aside className="absolute right-2.5 pop-in top-10 z-10 max-h-[calc(100vh-3.25rem)] w-[min(560px,32vw)] min-w-[320px] space-y-2.5 overflow-y-auto" style={{ animationDelay: "150ms" }} key={airport.code}>
           <div className={`p-3 ${panel}`}>
             <div className="mb-3 flex items-start justify-between">
               <h3 className="text-xs font-bold tracking-[0.1em] text-[#e5efeb]">
