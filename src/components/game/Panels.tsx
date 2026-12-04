@@ -10,16 +10,14 @@ export function Panel({ title, children, className = "", head, defaultOpen = tru
   return (
     <section
       style={open ? undefined : { height: "auto" }}
-      className={`pointer-events-auto flex min-h-0 flex-col rounded-[3px] border border-[#16302a] bg-[#06100c]/85 shadow-[0_10px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md ${className}`}
+      className={`pointer-events-auto flex min-h-0 flex-col rounded-[2px] border border-[#171d1a] bg-[#0a0f0d]/80 ${className}`}
     >
-      <header className="flex items-center justify-between px-3.5 py-2">
-        <h3 className="flex items-center text-[10px] font-bold tracking-[0.25em] text-[#9bafa6]">
-          <i className="mr-2 h-1 w-1 rounded-full bg-mint/70" />{title}
-        </h3>
-        <div className="flex items-center gap-2 text-[#6d9582]">
+      <header className="flex items-center justify-between px-3 py-2">
+        <h3 className="text-[10px] font-bold tracking-[0.2em] text-[#7d8883]">{title}</h3>
+        <div className="flex items-center gap-2 text-[#59635e]">
           {head}
-          <button onClick={() => setOpen(!open)} aria-label="Collapse panel" className="hover:text-mint"><Pin size={12} className={open ? "" : "rotate-45"} /></button>
-          <MapPin size={12} />
+          <button onClick={() => setOpen(!open)} aria-label="Collapse panel" className="hover:text-[#9aa5a0]"><Pin size={11} className={open ? "" : "rotate-45"} /></button>
+          <MapPin size={11} />
         </div>
       </header>
       {open && children}
@@ -27,8 +25,8 @@ export function Panel({ title, children, className = "", head, defaultOpen = tru
   );
 }
 
-const Chip = ({ children }: { children: ReactNode }) => (
-  <span className="border border-[#3a4a43] px-1.5 py-px text-[10px] font-bold tracking-wide text-[#9bafa6]">{children}</span>
+const Chip = ({ children, solid }: { children: ReactNode; solid?: boolean }) => (
+  <span className={`rounded-[2px] px-1 text-[10px] font-semibold leading-[15px] ${solid ? "bg-[#6b7470] text-[#0c110f]" : "border border-[#3a423f] text-[#8b9591]"}`}>{children}</span>
 );
 
 /** deterministic mock squawk (octal digits) */
@@ -53,28 +51,22 @@ const detail = (f: Flight) => {
 
 export function Strips({ flights, selected, onSelect }: { flights: Flight[]; selected: string; onSelect: (c: string) => void }) {
   return (
-    <Panel title="STRIP BAY" className="h-[215px] w-[46%] min-w-[560px]" head={
-      <span className="mr-1 flex items-center gap-3 text-[9px] tracking-[0.15em] text-[#557467]">
-        <span><i className="mr-1 inline-block h-2 w-[3px] bg-[#4aa3df]" />DEP</span>
-        <span><i className="mr-1 inline-block h-2 w-[3px] bg-[#e0b84a]" />ARR</span>
-      </span>
-    }>
-      <div className="grid min-h-0 flex-1 grid-cols-4 border-t border-[#15291f]">
+    <Panel title="STRIPS" className="h-[160px] w-[600px] max-w-[34vw]">
+      <div className="grid min-h-0 flex-1 grid-cols-4 border-t border-[#171d1a]">
         {COLUMNS.map((c) => (
-          <div key={c.name} className="min-h-0 overflow-y-auto border-l border-[#15291f] first:border-l-0">
-            <div className="sticky top-0 z-10 bg-[#06100c] px-3.5 py-2 text-[10px] font-bold tracking-[0.2em] text-[#6d9582]">{c.name}</div>
+          <div key={c.name} className="min-h-0 overflow-y-auto border-l border-[#171d1a] first:border-l-0 [scrollbar-width:none]">
+            <div className="sticky top-0 z-10 bg-[#0a0f0d] px-3 py-1.5 text-[9px] font-bold tracking-[0.2em] text-[#7d8883]">{c.name}</div>
             {flights.filter((f) => c.states.includes(f.status)).map((f) => (
               <button key={f.callsign} onClick={() => onSelect(f.callsign)}
-                className={`relative block w-full border-t border-[#10201a] py-3 pl-5 pr-3 text-left transition-colors hover:bg-[#0d1a15] ${selected === f.callsign ? "bg-[#10251c]" : ""}`}>
-                <i className={`absolute inset-y-2 left-2 w-[3px] rounded-sm ${f.kind === "DEP" ? "bg-[#4aa3df]" : "bg-[#e0b84a]"}`} />
-                <div className="flex items-center gap-2">
-                  <b className="text-[15px] tracking-wide text-[#e5efeb]">{f.callsign}</b>
+                className={`block w-full px-3 py-1.5 text-left ${selected === f.callsign ? "bg-white/[0.05]" : "even:bg-white/[0.025]"}`}>
+                <div className="flex items-center gap-1 whitespace-nowrap">
+                  <b className="mr-0.5 text-[13px] tracking-wide text-[#b4bdb9]">{f.callsign}</b>
                   <Chip>{f.type}</Chip>
-                  <span className="text-[10px] text-[#6d9582]">{f.wake}</span>
-                  <span className="ml-auto text-[10px] tracking-wider text-[#557467]">SQ {squawk(f.callsign)}</span>
+                  <Chip>{f.wake}</Chip>
+                  {f.sid && <Chip solid>{f.sid}</Chip>}
+                  <Chip solid>{f.rwy}</Chip>
                 </div>
-                <div className="mt-1.5 truncate text-[11px] tracking-wide text-mint">{detail(f)}</div>
-                {f.sid && <div className="mt-0.5 text-[10px] tracking-wide text-[#557467]">SID {f.sid} · RWY {f.rwy}</div>}
+                <div className="mt-0.5 truncate text-[10px] text-[#4f9d7e]">{detail(f)}</div>
               </button>
             ))}
           </div>
@@ -85,23 +77,23 @@ export function Strips({ flights, selected, onSelect }: { flights: Flight[]; sel
 }
 
 /* ---------------- schedule ---------------- */
-const Delta = ({ v }: { v: string }) => (v ? <span className={v.startsWith("-") ? "text-mint" : "text-[#e5614f]"}>{v}</span> : null);
+const Delta = ({ v }: { v: string }) => (v ? <span className={v.startsWith("-") ? "text-[#4f9d7e]" : "text-[#b0614f]"}>{v}</span> : null);
 
 function SchedCol({ title, rows, arr }: { title: string; rows: Sched[]; arr?: boolean }) {
   return (
-    <div className="min-h-0 overflow-y-auto border-l border-[#15291f] first:border-l-0">
-      <div className="sticky top-0 bg-[#06100c] px-3.5 py-2 text-[10px] font-bold tracking-[0.2em] text-[#6d9582]">{title}</div>
+    <div className="min-h-0 overflow-y-auto border-l border-[#171d1a] first:border-l-0 [scrollbar-width:thin] [scrollbar-color:#2a322e_transparent]">
+      <div className="sticky top-0 z-10 bg-[#0a0f0d] px-3 py-1.5 text-[9px] font-bold tracking-[0.2em] text-[#7d8883]">{title}</div>
       {rows.map((r) => (
-        <div key={r.callsign} className="px-3.5 py-2 text-[11px] even:bg-[#0a120f]">
-          <div className="flex items-center gap-2">
-            <b className="text-[13px] tracking-wide text-[#e5efeb]">{r.callsign}</b>
+        <div key={r.callsign} className="px-3 py-1 text-[10px] text-[#59635e] even:bg-white/[0.025]">
+          <div className="flex items-center gap-1.5 whitespace-nowrap">
+            <b className="text-[12px] tracking-wide text-[#b4bdb9]">{r.callsign}</b>
             <Chip>{r.type}</Chip>
-            <span className="ml-auto text-[#9bafa6]">{r.spot}</span>
+            <span className="truncate text-[#6f7a75]">{r.from} → {r.to}</span>
+            <span className="ml-auto text-[#7d8883]">{r.spot}</span>
           </div>
-          <div className="mt-1 text-[#9bafa6]">{r.from} → {r.to}</div>
-          <div className="mt-0.5 flex gap-3 text-[#65766e]">
-            <span>O/B <span className="text-[#9bafa6]">{r.ob || "--:--"}</span> <Delta v={r.obD} /></span>
-            <span>{arr ? "ETA" : "ETD"} <span className="text-[#9bafa6]">{r.t}</span> <Delta v={r.tD} /></span>
+          <div className="mt-0.5 flex gap-3 whitespace-nowrap">
+            <span>O/B <b className="font-semibold text-[#9aa5a0]">{r.ob || "--:--"}</b> <Delta v={r.obD} /></span>
+            <span>{arr ? "ETA" : "ETD"} <b className="font-semibold text-[#9aa5a0]">{r.t}</b> <Delta v={r.tD} /></span>
           </div>
         </div>
       ))}
@@ -111,8 +103,8 @@ function SchedCol({ title, rows, arr }: { title: string; rows: Sched[]; arr?: bo
 
 export function Schedule({ dep, arr }: { dep: Sched[]; arr: Sched[] }) {
   return (
-    <Panel title="SCHEDULE" defaultOpen={false} className="h-[260px] w-[440px] shrink-0">
-      <div className="grid min-h-0 flex-1 grid-cols-2 border-t border-[#15291f]">
+    <Panel title="SCHEDULE" className="ml-auto h-[160px] w-[460px] max-w-[30vw] shrink-0">
+      <div className="grid min-h-0 flex-1 grid-cols-2 border-t border-[#171d1a]">
         <SchedCol title="DEPARTURES" rows={dep} />
         <SchedCol title="ARRIVALS" rows={arr} arr />
       </div>

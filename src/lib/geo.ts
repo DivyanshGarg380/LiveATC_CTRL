@@ -5,6 +5,10 @@ const clamp = (x: number) => Math.min(1, Math.max(-1, x));
 export const PLANE_PATH =
   "M0,-6 L1.2,-1.5 L6,1 L6,2.2 L1.2,0.8 L0.8,4 L2.4,5.2 L2.4,6 L0,5.4 L-2.4,6 L-2.4,5.2 L-0.8,4 L-1.2,0.8 L-6,2.2 L-6,1 L-1.2,-1.5 Z";
 
+/** top-down airliner, nose up, about 20 units long: fuselage, swept wings, tailplane and two engines */
+export const PLANE_TOP =
+  "M0,-10 C1,-10 1.7,-8.2 1.7,-5.5 L1.7,-2.6 L9.6,2.6 L9.6,4.1 L1.7,2.4 L1.5,6.4 L4.3,8.5 L4.3,9.8 L0.7,8.8 L0,10 L-0.7,8.8 L-4.3,9.8 L-4.3,8.5 L-1.5,6.4 L-1.7,2.4 L-9.6,4.1 L-9.6,2.6 L-1.7,-2.6 L-1.7,-5.5 C-1.7,-8.2 -1,-10 0,-10 Z M3.9,0.2 h1.5 v3.4 h-1.5 Z M-5.4,0.2 h1.5 v3.4 h-1.5 Z";
+
 export const angDist = ([a, b]: LL, [c, d]: LL) =>
   Math.acos(clamp(Math.sin(b * RAD) * Math.sin(d * RAD) + Math.cos(b * RAD) * Math.cos(d * RAD) * Math.cos((a - c) * RAD))) / RAD;
 

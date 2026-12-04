@@ -38,7 +38,30 @@ for (const r of R.runways) byRef.set(r.ref ?? "", [...(byRef.get(r.ref ?? "") ??
 const runways = [...byRef].map(([ref, pts]) => {
   const far = (from: XY) => pts.reduce((m, p) => (dist(p, from) > dist(m, from) ? p : m), from);
   const b = far(pts[0]), a = far(b);
-  return { ref, pts: [a, b] as XY[], d: path([a, b]) };
+  return { ref, pts: [a, b] as XY[] };
+}).map((r) => {
+  // OSM runway ways stop short of the real threshold: extend each end to the last taxiway junction lying on the centreline
+  const [a0, b0] = r.pts; let a = a0, b = b0;
+  const L = dist(a0, b0), ux = (b0[0] - a0[0]) / L, uy = (b0[1] - a0[1]) / L;
+  const tp = R.taxiways.flatMap((t) => t.pts.map(proj));
+  for (const q of tp) {
+    const al = (q[0] - a0[0]) * ux + (q[1] - a0[1]) * uy, off = Math.abs(-(q[0] - a0[0]) * uy + (q[1] - a0[1]) * ux);
+    if (off > 12) continue;
+    if (al > L && al < L + 500 && al > dist(a0, b)) b = [a0[0] + ux * al, a0[1] + uy * al];
+    if (al < 0 && al > -500 && -al > dist(a, a0)) a = [a0[0] + ux * al, a0[1] + uy * al];
+  }
+  if (r.ref === "09/27") {
+    // Jeppesen 10-9A: usable length 3448 m; TWY N3 is 258 m from the 27 end (RWY 27 TORA from N3 = 3190 m)
+    const [w, e] = a0[0] < b0[0] ? [a0, b0] : [b0, a0];
+    const wl = dist(w, e), wx = (e[0] - w[0]) / wl, wy = (e[1] - w[1]) / wl;
+    const n3 = R.taxiways.filter((t) => t.ref === "N3").flatMap((t) => t.pts.map(proj))
+      .reduce((m, q) => (Math.abs(-(q[0] - w[0]) * wy + (q[1] - w[1]) * wx) < Math.abs(-(m[0] - w[0]) * wy + (m[1] - w[1]) * wx) ? q : m));
+    const al3 = (n3[0] - w[0]) * wx + (n3[1] - w[1]) * wy;
+    const W: XY = [w[0] + wx * (al3 + 258 - 3448), w[1] + wy * (al3 + 258 - 3448)];
+    const E: XY = [w[0] + wx * (al3 + 258), w[1] + wy * (al3 + 258)];
+    return { ref: r.ref, pts: [W, E] as XY[], d: path([W, E]) };
+  }
+  return { ref: r.ref, pts: [a, b] as XY[], d: path([a, b]) };
 });
 
 const taxiways = R.taxiways.map((t) => {
@@ -54,6 +77,86 @@ const stands = R.stands.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) }));
 const best = new Map<string, (typeof taxiways)[number]>();
 for (const t of taxiways) if (t.ref && !t.lane && t.len > 50 && (best.get(t.ref)?.len ?? 0) < t.len) best.set(t.ref, t);
 const labels = [...best].map(([ref, t]) => ({ ref, p: mid(t.pts) }));
+
+// RUNWAY EXITS 09/27 from the Jeppesen VABB chart (10-9A usable lengths, 10-1P2 preferred exits).
+// d = metres from the west (09) end, side = N (apron side) / S
+const EXITS_0927: { ref: string; d: number; side: "N" | "S" }[] = [
+  { ref: "N", d: 260, side: "N" }, { ref: "N10", d: 400, side: "N" }, { ref: "N9", d: 599, side: "N" },
+  { ref: "N8", d: 913, side: "N" }, { ref: "N7", d: 1391, side: "N" }, { ref: "N6", d: 1566, side: "N" },
+  { ref: "S7", d: 1427, side: "S" }, { ref: "Q", d: 2000, side: "S" },
+  { ref: "E", d: 2349, side: "N" }, { ref: "E1", d: 2394, side: "S" }, { ref: "N5", d: 2600, side: "N" },
+  { ref: "N4", d: 2814, side: "N" }, { ref: "N3", d: 3190, side: "N" }, { ref: "N1", d: 3448, side: "N" },
+];
+const exits: { ref: string; p: XY }[] = [];
+for (const rw of runways) {
+  const [a, b] = rw.pts[0][0] < rw.pts[1][0] ? rw.pts : [rw.pts[1], rw.pts[0]], L = dist(a, b), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
+  const sOff = (q: XY) => -(q[0] - a[0]) * uy + (q[1] - a[1]) * ux; // + = south
+  const along = (q: XY) => (q[0] - a[0]) * ux + (q[1] - a[1]) * uy;
+  const cands: { ref: string; q: XY; d: number; side: "N" | "S" }[] = [];
+  taxiways.forEach((t) => {
+    if (t.lane) return;
+    const idx = t.pts.findIndex((q) => Math.abs(sOff(q)) < 22 && along(q) > -30 && along(q) < L + 30);
+    if (idx < 0) return;
+    for (const step of [1, -1]) {
+      let j = idx;
+      while (j + step >= 0 && j + step < t.pts.length && Math.abs(sOff(t.pts[j])) < 48) j += step;
+      const q = t.pts[j];
+      if (Math.abs(sOff(q)) < 30 || dist(q, t.pts[idx]) > 200) continue;
+      cands.push({ ref: t.ref ?? "", q, d: along(t.pts[idx]), side: sOff(q) > 0 ? "S" : "N" });
+    }
+  });
+  if (rw.ref === "09/27") {
+    // order-preserving match: stubs and chart exits are both sorted west -> east, so the sequence
+    // can never swap (N10, N9, N8 ...). Stubs that share an end point are merged first.
+    for (const side of ["N", "S"] as const) {
+      const E = EXITS_0927.filter((e) => e.side === side).sort((x, y) => x.d - y.d);
+      const C: typeof cands = [];
+      for (const c of cands.filter((c) => c.side === side).sort((x, y) => x.d - y.d)) if (!C.some((k) => dist(k.q, c.q) < 60)) C.push(c);
+      const n = E.length, m = C.length, PEN = 400, INF = 1e9;
+      const dp = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, () => (i === 0 ? 0 : INF)));
+      const ch = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(0)); // 0 skip stub, 1 match, 2 skip name
+      for (let i = 1; i <= n; i++) for (let j = 0; j <= m; j++) {
+        let best = dp[i - 1][j] + PEN, c = 2;
+        if (j > 0) {
+          const skip = dp[i][j - 1], match = dp[i - 1][j - 1] + Math.abs(C[j - 1].d - E[i - 1].d);
+          if (skip < best) { best = skip; c = 0; }
+          if (match < best) { best = match; c = 1; }
+        }
+        dp[i][j] = best; ch[i][j] = c;
+      }
+      for (let i = n, j = m; i > 0 && j >= 0;) {
+        const c = ch[i][j];
+        if (c === 1) { exits.push({ ref: E[i - 1].ref, p: C[j - 1].q }); i--; j--; }
+        else if (c === 0) j--;
+        else i--;
+      }
+    }
+  } else {
+    for (const c of cands) if (c.ref && !exits.some((e) => e.ref === c.ref && dist(e.p, c.q) < 150)) exits.push({ ref: c.ref, p: c.q });
+  }
+}
+
+// hold-short bars: on every taxiway that meets a runway, 75 m from the runway centreline (real OSM geometry)
+const holds: { p: XY; a: number }[] = [];
+for (const rw of runways) {
+  const [a, b] = rw.pts, L = dist(a, b), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
+  const off = (q: XY) => Math.abs(-(q[0] - a[0]) * uy + (q[1] - a[1]) * ux);
+  const al = (q: XY) => (q[0] - a[0]) * ux + (q[1] - a[1]) * uy;
+  for (const t of taxiways) {
+    if (t.lane) continue;
+    const i0 = t.pts.findIndex((q) => off(q) < 22 && al(q) > -30 && al(q) < L + 30);
+    if (i0 < 0) continue;
+    for (const st of [1, -1]) {
+      for (let j = i0; j + st >= 0 && j + st < t.pts.length; j += st) {
+        const p0 = t.pts[j], p1 = t.pts[j + st];
+        if (off(p1) < 75) continue;
+        const k = (75 - off(p0)) / (off(p1) - off(p0) || 1), q: XY = [p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k];
+        if (!holds.some((h) => dist(h.p, q) < 35)) holds.push({ p: q, a: (Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180) / Math.PI });
+        break;
+      }
+    }
+  }
+}
 
 // runway designators at the correct ends
 const runwayEnds = runways.flatMap((r) => {
@@ -73,11 +176,18 @@ const bounds = {
   w: Math.max(...xs) - Math.min(...xs) + pad * 2, h: Math.max(...ys) - Math.min(...ys) + pad * 2,
 };
 
-export const AF = { runways, taxiways, aprons, terminals, gates, stands, labels, runwayEnds, bounds };
+export const AF = { holds, exits, runways, taxiways, aprons, terminals, gates, stands, labels, runwayEnds, bounds };
 export const AF_STATS = {
   taxiways: new Set(taxiways.filter((t) => t.ref && !t.lane).map((t) => t.ref)).size,
   gates: gates.length,
   stands: stands.length,
+};
+
+const termPts = R.terminals.flatMap((t) => t.pts.map(proj));
+const faceTerminal = (p: XY) => {
+  if (!termPts.length) return 0;
+  const q = termPts.reduce((m, c) => (dist(c, p) < dist(m, p) ? c : m), termPts[0]);
+  return (hdg(p, q) + 360) % 360; // nose-in towards the building
 };
 
 /** TEMP: drop mock flights on real stands / taxiways / the 27 approach until the sim exists */
@@ -94,7 +204,7 @@ export function placeMock(fl: Flight[]): Flight[] {
   return fl.map((fx) => {
     const spot = at(spots, g++ * 7);
     const parking = spot.ref || fx.parking;
-    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") return { ...fx, x: spot.p[0], y: spot.p[1], hdg: 180, parking };
+    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") return { ...fx, x: spot.p[0], y: spot.p[1], hdg: faceTerminal(spot.p), parking };
     if (fx.status === "FINAL") {
       const o = 700 + f++ * 900, p: XY = [e[0] + ux * o, e[1] + uy * o];
       return { ...fx, x: p[0], y: p[1], hdg: hdg(p, e), parking };

@@ -7,7 +7,7 @@ import { useSettings } from "../../settings";
 import { ModalHost, type Tab } from "../Modals";
 import type { ModalKey, Session } from "../../types";
 import AirfieldView from "./AirfieldView";
-import { AtisPanel, Radio, Schedule, StatusStrip, Strips, type LogLine } from "./Panels";
+import { AtisPanel, Radio, Schedule, StatusStrip, type LogLine } from "./Panels";
 import { activeRwy, wxFor } from "../../data/weather";
 import { EXTRA_TARGETS } from "../../data/radar";
 import RadarView from "./RadarView";
@@ -36,7 +36,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
   const wx = useMemo(() => wxFor(session.weather), [session.weather]);
   const rwy = activeRwy(wx);
   const active = useMemo(() => ({ [rwy]: "ACTV MIX" }), [rwy]);
-  const occupied = flights.some((f) => f.status === "LINE UP" || f.status === "TAKEOFF" || f.status === "LANDED");
+  const occupied = false; // runway state intentionally not shown
   const [selected, setSelected] = useState("");
   const [paused, setPaused] = useState(false);
   const [taxiways, setTaxiways] = useState(true);
@@ -147,14 +147,13 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
 
       {/* floating panels */}
       <div
-        className={`pop-in pointer-events-none absolute inset-x-3 top-[72px] z-10 flex items-start justify-between gap-3 max-lg:hidden ${rowHide(view !== 0, "up")}`}
+        className={`pop-in pointer-events-none absolute inset-x-3 top-[72px] z-10 flex items-start justify-between gap-3 max-lg:hidden ${rowHide(view === 2, "up")}`}
         style={{ animationDelay: "150ms" }}
       >
-        <Strips flights={flights} selected={selected} onSelect={(c) => select(c, true)} />
         <Schedule dep={DEPARTURES} arr={ARRIVALS} />
       </div>
       <div
-        className={`pop-in pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3 max-lg:hidden ${rowHide(view !== 0, "down")}`}
+        className={`pop-in pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3 max-lg:hidden ${rowHide(view === 2, "down")}`}
         style={{ animationDelay: "250ms" }}
       >
         <Radio log={log} flights={flights} value={cmd} onChange={setCmd} onSubmit={submit} inputRef={inputRef} freq={`${freq} ${freq === "TWR" ? "118.1" : freq === "GND" ? "121.9" : freq === "DEL" ? "121.85" : "126.4"}`} />
