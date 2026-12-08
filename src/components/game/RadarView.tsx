@@ -59,17 +59,40 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
           return <line key={a + b} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#2a3a34" />;
         })}
 
-        {Array.from({ length: 28 }, (_, j) => {
-          const i = j < 20 ? j + 1 : 19 - j;
-          const x = ax + ox * i * k, y = ay - oy * i * k, big = Math.abs(i) % 5 === 0, h = big ? 6 : 3;
-          return <line key={i} x1={x} y1={y - h} x2={x} y2={y + h} stroke="#e5efeb" strokeOpacity={big ? 0.5 : 0.25} />;
+        {/* Symmetric runway-axis distance ticks */}
+        <line
+          x1={ax - ox * RANGE * k}
+          y1={ay + oy * RANGE * k}
+          x2={ax + ox * RANGE * k}
+          y2={ay - oy * RANGE * k}
+          stroke="#26362f"
+        />
+
+        {Array.from({ length: RANGE * 2 }, (_, i) => {
+          const d = i - RANGE + 1;
+
+          if (d === 0) return null;
+
+          const x = ax + ox * d * k;
+          const y = ay - oy * d * k;
+
+          const major = Math.abs(d) % 5 === 0;
+          const h = major ? 7 : 4;
+
+          return (
+            <line
+              key={d}
+              x1={x}
+              y1={y - h}
+              x2={x}
+              y2={y + h}
+              stroke="#6d8379"
+              strokeOpacity={major ? 0.5 : 0.25}
+              strokeWidth={1}
+            />
+          );
         })}
 
-        <line x1={ax} y1={ay} x2={ax + ox * 60 * k} y2={ay - oy * 60 * k} stroke="#26362f" />
-        {Array.from({ length: 40 }, (_, i) => {
-          const x = ax + ox * (i + 1) * k, y = ay - oy * (i + 1) * k, big = (i + 1) % 5 === 0;
-          return <line key={i} x1={x} y1={y - (big ? 7 : 4)} x2={x} y2={y + (big ? 7 : 4)} stroke="#6d8379" />;
-        })}
         {runway(91, 0.93, "r1")}{runway(136, 0.78, "r2")}
         <path d={`M${ax - 11} ${ay}h22M${ax} ${ay - 11}v22`} stroke="#e5efeb" strokeWidth={1.5} />
 
