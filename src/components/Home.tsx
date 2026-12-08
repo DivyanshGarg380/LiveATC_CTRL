@@ -30,13 +30,13 @@ export default function Home({ onSelectAirport }: { onSelectAirport: () => void 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_50%,rgba(21,75,53,0.35),transparent_65%)]" />
         <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-1/3 bg-gradient-to-r from-[#030706] to-transparent" />
 
-        <div className={`absolute right-8 top-7 z-[2] flex items-center gap-2 px-4 py-2 text-[10px] tracking-[0.2em] text-[#8fb5a2] ${glass}`}>
+        {/* <div className={`absolute right-8 top-7 z-[2] flex items-center gap-2 px-4 py-2 text-[10px] tracking-[0.2em] text-[#8fb5a2] ${glass}`}>
           <span className="relative flex h-[7px] w-[7px]">
             <span className="absolute inset-0 animate-ping rounded-full bg-mint/70 motion-reduce:hidden" />
             <span className="relative h-[7px] w-[7px] rounded-full bg-mint shadow-[0_0_12px_#50d3a8]" />
           </span>
           LIVE · INDIAN AIRSPACE
-        </div>
+        </div> */}
 
         {/* wrapper must fill the section: a transformed ancestor becomes the containing block for IndiaMap's absolute positioning */}
         <div className={`pointer-events-none absolute inset-0 transition-opacity duration-[1400ms] ease-out motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>

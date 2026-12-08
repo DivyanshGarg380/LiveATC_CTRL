@@ -48,8 +48,8 @@ export default function Sidebar({ onOpen }: { onOpen: (k: ModalKey) => void }) {
           {BRAND.a}
         </div>
         <p className="ml-[34px] text-[9px] leading-[1.4] tracking-[0.05em] text-[#65766e]">
-          A {BRAND.studio} PROJECT
-          <br />© 2026 {BRAND.studio}
+         AN INDEPENDENT AVIATION PROJECT
+          <br />© 2026 LIVE. All rights reserved.
         </p>
       </footer>
     </aside>
