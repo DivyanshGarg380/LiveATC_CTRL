@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Flight } from "../../data/mock";
 import { AF } from "../../data/airfield";
-import { PLANE_TOP } from "../../lib/geo";
+import AircraftGlyph from "../AircraftGlyph";
 
 const RW_W: Record<string, number> = { "09/27": 60, "14/32": 45 };
 
@@ -135,10 +135,9 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
           return (
             <g key={f.callsign} className="cursor-pointer" onClick={() => onSelect(f.callsign)}>
               <circle cx={f.x} cy={f.y} r={14 * u} fill="transparent" />
-              <circle cx={f.x} cy={f.y} r={9 * u} fill="rgba(245,200,66,0.10)" style={{ pointerEvents: "none" }} />
               {on && <circle cx={f.x} cy={f.y} r={13 * u} fill="none" stroke="#50d3a8" strokeWidth={u * 1.2} strokeDasharray={`${u * 4} ${u * 3}`} />}
-              <g transform={`translate(${f.x} ${f.y}) rotate(${f.hdg}) scale(${u * 0.9})`}>
-                <path d={PLANE_TOP} fill={on ? "#ffe07a" : "#f5c842"} />
+              <g transform={`translate(${f.x} ${f.y})`}>
+                <AircraftGlyph type={f.type} heading={f.hdg} unitsPerPixel={u} fill={on ? "#ffe07a" : "#f5c842"} />
               </g>
               <text x={f.x + 16 * u} y={f.y - 6 * u} fontSize={11 * u} stroke="#050b09" strokeWidth={u * 2.5} paintOrder="stroke" style={{ pointerEvents: "none" }}>
                 <tspan fill={on ? "#ffe07a" : "#e5efeb"} fontWeight={700}>{f.callsign}</tspan>

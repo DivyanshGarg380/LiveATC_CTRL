@@ -1,3 +1,4 @@
+import AircraftGlyph from "../AircraftGlyph";
 import { useEffect, useRef, useState } from "react";
 import type { Flight } from "../../data/mock";
 import { ARP, EXTRA_TARGETS, FIXES, type Target } from "../../data/radar";
@@ -87,9 +88,11 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
             <g key={t.callsign} className="cursor-pointer" onClick={() => onSelect(t.callsign)}>
               <circle cx={x} cy={y} r={12} fill="transparent" />
               <line x1={x} y1={y} x2={x - dx * l} y2={y + dy * l} stroke={col} strokeOpacity={0.8} />
-              <rect x={x - 3} y={y - 3} width={6} height={6} fill={col} />
-              <text x={x + 10} y={y - 4} fontSize={11} fill={col}>{t.callsign}</text>
-              <text x={x + 10} y={y + 8} fontSize={10} fill={on ? "#ffe07a" : "#8a9c94"}>{Math.round(t.gs)} {fl(t.alt)}</text>
+              <g transform={`translate(${x} ${y})`}>
+                <AircraftGlyph type={t.type} heading={t.hdg} fill={on ? "#ffe07a" : "#f5c842"} />
+              </g>
+              <text x={x + 16} y={y - 4} fontSize={11} fill={col}>{t.callsign}</text>
+              <text x={x + 16} y={y + 8} fontSize={10} fill={on ? "#ffe07a" : "#8a9c94"}>{Math.round(t.gs)} {fl(t.alt)}</text>
             </g>
           );
         })}
