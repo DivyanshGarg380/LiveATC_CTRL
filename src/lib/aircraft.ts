@@ -1,11 +1,11 @@
-export type AircraftFamily = 'regional' | 'a320' | 'b737' | 'a330' | 'a350' | 'a380' | 'b747' | 'b767' | 'b777' | 'b787';
+export type AircraftFamily = 'regional' | 'ga' | 'biz' | 'a320' | 'b737' | 'a330' | 'a350' | 'a380' | 'b747' | 'b767' | 'b777' | 'b787';
 export type AircraftProfile = Readonly<{
   family: AircraftFamily; length: number; span: number; engines: 2 | 4;
   size: 'small' | 'medium' | 'large'; path: string; pixels: number;
 }>;
 
 const bodyWidths: Record<AircraftFamily, number> = {
-  regional: 2.9, a320: 3.95, b737: 3.76, a330: 5.64, a350: 5.94,
+  regional: 2.9, ga: 1.5, biz: 2.3, a320: 3.95, b737: 3.76, a330: 5.64, a350: 5.94,
   a380: 7.14, b747: 6.5, b767: 5.03, b777: 6.2, b787: 5.77,
 };
 
@@ -45,7 +45,7 @@ function a380Silhouette(): string {
 function silhouette(family: AircraftFamily, length: number, span: number, engines: 2 | 4): string {
   if (family === 'a380') return a380Silhouette();
   const b = bodyWidths[family] / 2, w = span / 2, n = -length / 2, t = length / 2;
-  const prop = family === 'regional';
+  const prop = family === 'regional' || family === 'ga';
   // Forward wing shoulders avoid the thin, extended forebody of the old icon.
   const root = -length * (prop ? .10 : family === 'b747' ? .25 : .22);
   const tip = length * (prop ? -.06 : .09);
@@ -76,7 +76,7 @@ function silhouette(family: AircraftFamily, length: number, span: number, engine
 
 function profile(family: AircraftFamily, length: number, span: number): AircraftProfile {
   const engines = family === 'a380' || family === 'b747' ? 4 : 2;
-  const size = family === 'regional' ? 'small' : family === 'a320' || family === 'b737' ? 'medium' : 'large';
+  const size = family === 'regional' || family === 'ga' || family === 'biz' ? 'small' : family === 'a320' || family === 'b737' ? 'medium' : 'large';
   return Object.freeze({ family, length, span, engines, size,
     path: silhouette(family, length, span, engines),
     // 9 px regional, ~12–14 px narrowbody, ~17–22 px widebody.
@@ -86,7 +86,8 @@ function profile(family: AircraftFamily, length: number, span: number): Aircraft
 }
 
 export const AIRCRAFT: Readonly<Record<string, AircraftProfile>> = Object.freeze({
-  AT76: profile('regional', 27.17, 27.05),
+  AT76: profile('regional', 27.17, 27.05), DH8D: profile('regional', 32.84, 28.42), DH8C: profile('regional', 25.7, 27.4),
+  BE99: profile('ga', 13.6, 14), GLF6: profile('biz', 29.4, 30.4), CL35: profile('biz', 21, 19.6), E190: profile('b737', 36.2, 28.7),
   A319: profile('a320', 33.84, 35.8), A19N: profile('a320', 33.84, 35.8),
   A320: profile('a320', 37.57, 35.8), A20N: profile('a320', 37.57, 35.8),
   A321: profile('a320', 44.51, 35.8), A21N: profile('a320', 44.51, 35.8),
@@ -112,9 +113,22 @@ export function aircraftProfile(type: string): AircraftProfile | undefined {
   const key = Object.prototype.hasOwnProperty.call(ALIASES, code) ? ALIASES[code] : code;
   return Object.prototype.hasOwnProperty.call(AIRCRAFT, key) ? AIRCRAFT[key] : undefined;
 }
+// Smallest on-screen size (px, longest dimension) for the true-to-scale airfield view.
+// Zoomed out, every aircraft stays readable and keeps its size class; zoomed in, it is drawn at real metres.
+const MIN_PX = { small: 8, medium: 11, large: 14 } as const;
 export function aircraftSymbol(type: string) {
   const p = aircraftProfile(type);
   // Unknown type is a neutral directional marker, not an invented aircraft identity.
-  return p ? { path: p.path, scale: p.pixels / Math.max(p.length, p.span), pixels: p.pixels }
-    : { path: 'M0 -5 L3 3 L0 1 L-3 3 Z', scale: 1, pixels: 10 };
+  return p ? { path: p.path, scale: p.pixels / Math.max(p.length, p.span), pixels: p.pixels,
+      meters: Math.max(p.length, p.span), length: p.length, minPx: MIN_PX[p.size] }
+    : { path: 'M0 -5 L3 3 L0 1 L-3 3 Z', scale: 1, pixels: 10, meters: 8, length: 8, minPx: 14 };
+}
+/** Path units are metres. Factor to draw an aircraft true-to-scale, but never below its minimum pixel size (u = metres per pixel). */
+export function groundScale(type: string, u: number) {
+  const s = aircraftSymbol(type);
+  return Math.max(1, (s.minPx * u) / s.meters);
+}
+/** Half-size of the drawn aircraft in world metres: for hit targets, selection rings and label offsets. */
+export function groundRadius(type: string, u: number) {
+  return (groundScale(type, u) * aircraftSymbol(type).meters) / 2;
 }

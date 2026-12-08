@@ -1,4 +1,3 @@
-import AircraftGlyph from "../AircraftGlyph";
 import { useEffect, useRef, useState } from "react";
 import type { Flight } from "../../data/mock";
 import { ARP, EXTRA_TARGETS, FIXES, type Target } from "../../data/radar";
@@ -60,8 +59,13 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
           return <line key={a + b} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#2a3a34" />;
         })}
 
-        {/* ILS 27 extended centreline with ticks every NM */}
-        <line x1={ax} y1={ay} x2={ax + ox * 60 * k} y2={ay - oy * 60 * k} stroke="#2e4a40" />
+        {Array.from({ length: 28 }, (_, j) => {
+          const i = j < 20 ? j + 1 : 19 - j;
+          const x = ax + ox * i * k, y = ay - oy * i * k, big = Math.abs(i) % 5 === 0, h = big ? 6 : 3;
+          return <line key={i} x1={x} y1={y - h} x2={x} y2={y + h} stroke="#e5efeb" strokeOpacity={big ? 0.5 : 0.25} />;
+        })}
+
+        <line x1={ax} y1={ay} x2={ax + ox * 60 * k} y2={ay - oy * 60 * k} stroke="#26362f" />
         {Array.from({ length: 40 }, (_, i) => {
           const x = ax + ox * (i + 1) * k, y = ay - oy * (i + 1) * k, big = (i + 1) % 5 === 0;
           return <line key={i} x1={x} y1={y - (big ? 7 : 4)} x2={x} y2={y + (big ? 7 : 4)} stroke="#6d8379" />;
@@ -80,19 +84,61 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
           );
         })}
 
+        
         {targets.filter((t) => vis(t.x, t.y)).map((t) => {
           const on = t.callsign === selected;
-          const [x, y] = P(t.x, t.y), [dx, dy] = dir(t.hdg), l = (t.gs / 60) * k * 2;
-          const col = on ? "#ffe07a" : "#e5efeb";
+          const [x, y] = P(t.x, t.y), [dx, dy] = dir(t.hdg), l = t.gs / 12;
+          const col = on ? "#ffe07a" : "#ffffff";
+
+          // Move labels upward for aircraft near the airport axis
+          const onAxis = Math.abs(t.y - ARP.y) < 1.2 && t.x > ARP.x - 8;
+          const dyL = onAxis ? -18 : 0;
+
           return (
             <g key={t.callsign} className="cursor-pointer" onClick={() => onSelect(t.callsign)}>
-              <circle cx={x} cy={y} r={12} fill="transparent" />
-              <line x1={x} y1={y} x2={x - dx * l} y2={y + dy * l} stroke={col} strokeOpacity={0.8} />
-              <g transform={`translate(${x} ${y})`}>
-                <AircraftGlyph type={t.type} heading={t.hdg} fill={on ? "#ffe07a" : "#f5c842"} />
-              </g>
-              <text x={x + 16} y={y - 4} fontSize={11} fill={col}>{t.callsign}</text>
-              <text x={x + 16} y={y + 8} fontSize={10} fill={on ? "#ffe07a" : "#8a9c94"}>{Math.round(t.gs)} {fl(t.alt)}</text>
+              <circle cx={x} cy={y} r={14} fill="transparent" />
+
+              <line
+                x1={x}
+                y1={y}
+                x2={x - dx * l}
+                y2={y + dy * l}
+                stroke={col}
+                strokeOpacity={0.9}
+              />
+
+              <rect
+                x={x - 3}
+                y={y - 3}
+                width={6}
+                height={6}
+                fill={col}
+              />
+
+              <text
+                x={x + 9}
+                y={y - 2 + dyL}
+                fontSize={12}
+                fontWeight={600}
+                fill={col}
+                stroke="#050a08"
+                strokeWidth={3}
+                paintOrder="stroke"
+              >
+                {t.callsign}
+              </text>
+
+              <text
+                x={x + 9}
+                y={y + 11 + dyL}
+                fontSize={11}
+                fill={on ? "#ffe07a" : "#7f9bb3"}
+                stroke="#050a08"
+                strokeWidth={3}
+                paintOrder="stroke"
+              >
+                {Math.round(t.gs)} {fl(t.alt)}
+              </text>
             </g>
           );
         })}

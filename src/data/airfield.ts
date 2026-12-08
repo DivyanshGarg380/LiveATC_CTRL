@@ -1,5 +1,6 @@
 import raw from "./vabb.json";
-import type { Flight } from "./mock";
+import { ARRIVALS, DEPARTURES, type Flight } from "./mock";
+import { aircraftProfile } from "../lib/aircraft";
 
 export type XY = [number, number];
 type LL = [number, number];
@@ -183,28 +184,98 @@ export const AF_STATS = {
   stands: stands.length,
 };
 
-const termPts = R.terminals.flatMap((t) => t.pts.map(proj));
-const faceTerminal = (p: XY) => {
-  if (!termPts.length) return 0;
-  const q = termPts.reduce((m, c) => (dist(c, p) < dist(m, p) ? c : m), termPts[0]);
-  return (hdg(p, q) + 360) % 360; // nose-in towards the building
-};
+// ---------------------------------------------------------------------------------------------
+// Parking geometry
+// ---------------------------------------------------------------------------------------------
+type Seg = [XY, XY];
+const termEdges: Seg[] = R.terminals.flatMap((t) => {
+  const q = t.pts.map(proj);
+  return q.map((a, i) => [a, q[(i + 1) % q.length]] as Seg);
+});
+const laneEdges: Seg[] = taxiways.flatMap((t) => t.pts.slice(1).map((b, i) => [t.pts[i], b] as Seg));
+
+/** closest point on any segment to p, and its distance */
+function nearestOn(p: XY, segs: Seg[]): { q: XY; d: number } | undefined {
+  let best: { q: XY; d: number } | undefined;
+  for (const [a, b] of segs) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2));
+    const q: XY = [a[0] + dx * t, a[1] + dy * t], d = dist(p, q);
+    if (!best || d < best.d) best = { q, d };
+  }
+  return best;
+}
+
+/**
+ * Nose-in heading for a parking position.
+ * Contact stands face the terminal face squarely (perpendicular to the nearest building edge).
+ * Remote stands sit nose-in, perpendicular to the taxilane they push back onto (tail towards the lane).
+ */
+function parkHeading(p: XY): number {
+  const term = nearestOn(p, termEdges);
+  const lane = nearestOn(p, laneEdges);
+  // frontage direction = principal axis of the neighbouring stands (they are laid out in a row along the building face),
+  // which ignores the jagged finger edges of the terminal outline
+  const row = [...stands, ...gates].map((s) => s.p).filter((q) => dist(q, p) < 130);
+  let nx = 0, ny = 0;
+  if (row.length >= 3) {
+    const mx = row.reduce((s, q) => s + q[0], 0) / row.length, my = row.reduce((s, q) => s + q[1], 0) / row.length;
+    let sxx = 0, syy = 0, sxy = 0;
+    for (const q of row) { sxx += (q[0] - mx) ** 2; syy += (q[1] - my) ** 2; sxy += (q[0] - mx) * (q[1] - my); }
+    const th = 0.5 * Math.atan2(2 * sxy, sxx - syy);          // principal axis angle
+    nx = -Math.sin(th); ny = Math.cos(th);                     // normal to the row
+  } else {
+    const q = term && term.d < 260 ? term.q : lane?.q;
+    if (!q || dist(p, q) < 1) return 0;
+    nx = q[0] - p[0]; ny = q[1] - p[1]; const l = Math.hypot(nx, ny); nx /= l; ny /= l;
+  }
+  // contact stands: nose towards the building; remote stands: tail towards the taxilane they push back onto
+  const target = term && term.d < 260 ? term.q : undefined;
+  const sign = target ? Math.sign((target[0] - p[0]) * nx + (target[1] - p[1]) * ny) || 1
+    : lane ? Math.sign((p[0] - lane.q[0]) * nx + (p[1] - lane.q[1]) * ny) || 1 : 1;
+  return Math.round((hdg([0, 0], [nx * sign, ny * sign]) + 360) % 360);
+}
+const fwd = (h: number): XY => [Math.sin((h * Math.PI) / 180), -Math.cos((h * Math.PI) / 180)]; // unit vector along heading (x east, y south)
+const wingspanOf = (type: string) => aircraftProfile(type)?.span ?? 36;
+const lengthOf = (type: string) => aircraftProfile(type)?.length ?? 38;
+
+type Spot = { ref: string; p: XY };
+const spotByRef = (ref: string): Spot | undefined => stands.find((s) => s.ref === ref) ?? gates.find((g) => g.ref === ref);
+const scheduled = new Map([...DEPARTURES, ...ARRIVALS].map((s) => [s.callsign, clean(s.spot)]));
 
 /** TEMP: drop mock flights on real stands / taxiways / the 27 approach until the sim exists */
 export function placeMock(fl: Flight[]): Flight[] {
   const at = <T,>(a: T[], i: number) => a[i % a.length];
   const tx = taxiways.filter((t) => t.ref && !t.lane && t.len > 150);
-  const spots = stands.length ? stands : gates;
   const rw = runways.find((r) => r.ref === "09/27") ?? runways[0];
-  if (!rw || !spots.length || !tx.length) return fl;
-  const [w, e] = rw.pts[0][0] < rw.pts[1][0] ? [rw.pts[0], rw.pts[1]] : [rw.pts[1], rw.pts[0]]; // west, east ends
-  const ux = (e[0] - w[0]) / dist(e, w), uy = (e[1] - w[1]) / dist(e, w);                         // west -> east
-  let g = 0, t = 0, f = 0;
+  if (!rw || !(stands.length || gates.length) || !tx.length) return fl;
+  const [w, e] = rw.pts[0][0] < rw.pts[1][0] ? [rw.pts[0], rw.pts[1]] : [rw.pts[1], rw.pts[0]];
+  const ux = (e[0] - w[0]) / dist(e, w), uy = (e[1] - w[1]) / dist(e, w);
+  let t = 0, f = 0;
+
+  // Fallback stands: named, close to a terminal (a real gate-side stand), best first
+  const fallback = [...stands, ...gates].filter((s) => s.ref && (nearestOn(s.p, termEdges)?.d ?? 1e9) < 240)
+    .sort((a, b) => (nearestOn(a.p, termEdges)?.d ?? 0) - (nearestOn(b.p, termEdges)?.d ?? 0));
+  const used: Spot[] = [];
+  const pickSpot = (fx: Flight): Spot => {
+    // 1) the stand the schedule assigned; 2) otherwise a free, uncrowded stand beside the terminal
+    const want = spotByRef(scheduled.get(fx.callsign) ?? "");
+    if (want && !used.some((u2) => dist(u2.p, want.p) < 25)) return want;
+    return fallback.find((c) => !used.some((u2) => dist(u2.p, c.p) < 25 + wingspanOf(fx.type))) ?? fallback[used.length % fallback.length];
+  };
 
   return fl.map((fx) => {
-    const spot = at(spots, g++ * 7);
-    const parking = spot.ref || fx.parking;
-    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") return { ...fx, x: spot.p[0], y: spot.p[1], hdg: faceTerminal(spot.p), parking };
+    const parking = scheduled.get(fx.callsign) || fx.parking;
+    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") {
+      const spot = pickSpot(fx);
+      used.push(spot);
+      const h = parkHeading(spot.p), d = fwd(h);
+      // the stand marker is the nose-wheel stop: the fuselage centre sits behind it along the heading
+      let off = lengthOf(fx.type) * 0.4;
+      // pushback: tail-first, away from the building; nose stays pointed at the stand
+      if (fx.status === "PUSHBACK") off += 28;
+      return { ...fx, x: spot.p[0] - d[0] * off, y: spot.p[1] - d[1] * off, hdg: h, parking: spot.ref || parking };
+    }
     if (fx.status === "FINAL") {
       const o = 700 + f++ * 900, p: XY = [e[0] + ux * o, e[1] + uy * o];
       return { ...fx, x: p[0], y: p[1], hdg: hdg(p, e), parking };
