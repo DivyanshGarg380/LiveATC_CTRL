@@ -1,6 +1,5 @@
 import raw from "./vabb.json";
-import { ARRIVALS, DEPARTURES, type Flight } from "./mock";
-import { aircraftProfile } from "../lib/aircraft";
+import type { Flight } from "./mock";
 
 export type XY = [number, number];
 type LL = [number, number];
@@ -13,6 +12,24 @@ type Raw = {
   stands: { ref?: string; pt: LL }[];
 };
 const R = raw as unknown as Raw;
+
+// OSM tags the far-east exit (curve + straight stub to the runway, lon ~72.8800-72.8805) as "N1",
+// same as the parallel taxiway. On the chart that exit is N2, so re-tag those two ways.
+const N2_WAYS: LL[] = [
+  [72.8800684, 19.0905713], // corner + diagonal down to the runway at ~72.8792
+  [72.8805284, 19.0896427], // straight stub down to the runway at ~72.8800
+];
+for (const t of R.taxiways) {
+  if (t.ref === "N1" && N2_WAYS.some((f) => t.pts[0][0] === f[0] && t.pts[0][1] === f[1])) t.ref = "N2";
+}
+
+// OSM tags two extra ways as "N9": a diagonal exit to the runway near lon 72.8553 and the loop spur off it.
+// The chart has only one N9 (the straight exit near lon 72.8512), so drop those two ways by their first node.
+const DROP_WAYS: { ref: string; first: LL }[] = [
+  { ref: "N9", first: [72.851231, 19.0902604] },  // diagonal N9 -> runway at ~72.8553
+  { ref: "N9", first: [72.8525043, 19.0894224] }, // loop spur off that diagonal
+];
+R.taxiways = R.taxiways.filter((t) => !DROP_WAYS.some((d) => t.ref === d.ref && t.pts[0][0] === d.first[0] && t.pts[0][1] === d.first[1]));
 
 const rp = R.runways.flatMap((r) => r.pts);
 const lon0 = rp.reduce((s, p) => s + p[0], 0) / (rp.length || 1);
@@ -74,89 +91,127 @@ const terminals = R.terminals.map((a) => ({ d: path(a.pts.map(proj)) + "Z" }));
 const gates = R.gates.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) }));
 const stands = R.stands.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) }));
 
-// one label per taxiway designator, on its longest piece
-const best = new Map<string, (typeof taxiways)[number]>();
-for (const t of taxiways) if (t.ref && !t.lane && t.len > 50 && (best.get(t.ref)?.len ?? 0) < t.len) best.set(t.ref, t);
-const labels = [...best].map(([ref, t]) => ({ ref, p: mid(t.pts) }));
-
-// RUNWAY EXITS 09/27 from the Jeppesen VABB chart (10-9A usable lengths, 10-1P2 preferred exits).
-// d = metres from the west (09) end, side = N (apron side) / S
-const EXITS_0927: { ref: string; d: number; side: "N" | "S" }[] = [
-  { ref: "N", d: 260, side: "N" }, { ref: "N10", d: 400, side: "N" }, { ref: "N9", d: 599, side: "N" },
-  { ref: "N8", d: 913, side: "N" }, { ref: "N7", d: 1391, side: "N" }, { ref: "N6", d: 1566, side: "N" },
-  { ref: "S7", d: 1427, side: "S" }, { ref: "Q", d: 2000, side: "S" },
-  { ref: "E", d: 2349, side: "N" }, { ref: "E1", d: 2394, side: "S" }, { ref: "N5", d: 2600, side: "N" },
-  { ref: "N4", d: 2814, side: "N" }, { ref: "N3", d: 3190, side: "N" }, { ref: "N1", d: 3448, side: "N" },
-];
-const exits: { ref: string; p: XY }[] = [];
-for (const rw of runways) {
-  const [a, b] = rw.pts[0][0] < rw.pts[1][0] ? rw.pts : [rw.pts[1], rw.pts[0]], L = dist(a, b), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
-  const sOff = (q: XY) => -(q[0] - a[0]) * uy + (q[1] - a[1]) * ux; // + = south
-  const along = (q: XY) => (q[0] - a[0]) * ux + (q[1] - a[1]) * uy;
-  const cands: { ref: string; q: XY; d: number; side: "N" | "S" }[] = [];
-  taxiways.forEach((t) => {
-    if (t.lane) return;
-    const idx = t.pts.findIndex((q) => Math.abs(sOff(q)) < 22 && along(q) > -30 && along(q) < L + 30);
-    if (idx < 0) return;
-    for (const step of [1, -1]) {
-      let j = idx;
-      while (j + step >= 0 && j + step < t.pts.length && Math.abs(sOff(t.pts[j])) < 48) j += step;
-      const q = t.pts[j];
-      if (Math.abs(sOff(q)) < 30 || dist(q, t.pts[idx]) > 200) continue;
-      cands.push({ ref: t.ref ?? "", q, d: along(t.pts[idx]), side: sOff(q) > 0 ? "S" : "N" });
+// Chart labels are anchored to their named paths. Never assign a different name
+// to a nearby runway stub: distance-based matching put N6 on W and hid N9.
+const nearestOnNamedPath = (ref: string, ll: LL): XY | undefined => {
+  const target = proj(ll);
+  let nearest: XY | undefined, bestDistance = Infinity;
+  for (const t of taxiways) {
+    if (t.ref !== ref || t.lane) continue;
+    for (let i = 1; i < t.pts.length; i++) {
+      const a = t.pts[i - 1], b = t.pts[i];
+      const dx = b[0] - a[0], dy = b[1] - a[1], d2 = dx * dx + dy * dy;
+      const f = d2 ? Math.max(0, Math.min(1, ((target[0] - a[0]) * dx + (target[1] - a[1]) * dy) / d2)) : 0;
+      const q: XY = [a[0] + f * dx, a[1] + f * dy];
+      const d = dist(target, q);
+      if (d < bestDistance) { bestDistance = d; nearest = q; }
     }
-  });
-  if (rw.ref === "09/27") {
-    // order-preserving match: stubs and chart exits are both sorted west -> east, so the sequence
-    // can never swap (N10, N9, N8 ...). Stubs that share an end point are merged first.
-    for (const side of ["N", "S"] as const) {
-      const E = EXITS_0927.filter((e) => e.side === side).sort((x, y) => x.d - y.d);
-      const C: typeof cands = [];
-      for (const c of cands.filter((c) => c.side === side).sort((x, y) => x.d - y.d)) if (!C.some((k) => dist(k.q, c.q) < 60)) C.push(c);
-      const n = E.length, m = C.length, PEN = 400, INF = 1e9;
-      const dp = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, () => (i === 0 ? 0 : INF)));
-      const ch = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(0)); // 0 skip stub, 1 match, 2 skip name
-      for (let i = 1; i <= n; i++) for (let j = 0; j <= m; j++) {
-        let best = dp[i - 1][j] + PEN, c = 2;
-        if (j > 0) {
-          const skip = dp[i][j - 1], match = dp[i - 1][j - 1] + Math.abs(C[j - 1].d - E[i - 1].d);
-          if (skip < best) { best = skip; c = 0; }
-          if (match < best) { best = match; c = 1; }
-        }
-        dp[i][j] = best; ch[i][j] = c;
-      }
-      for (let i = n, j = m; i > 0 && j >= 0;) {
-        const c = ch[i][j];
-        if (c === 1) { exits.push({ ref: E[i - 1].ref, p: C[j - 1].q }); i--; j--; }
-        else if (c === 0) j--;
-        else i--;
-      }
-    }
-  } else {
-    for (const c of cands) if (c.ref && !exits.some((e) => e.ref === c.ref && dist(e.p, c.q) < 150)) exits.push({ ref: c.ref, p: c.q });
   }
-}
+  return nearest;
+};
 
-// hold-short bars: on every taxiway that meets a runway, 75 m from the runway centreline (real OSM geometry)
+// Read west to east: N, N10, N9, N8, N7, N6, W, E, N5, N4, N3, N2.
+// N2 is the far-east exit (re-tagged from OSM's N1 above). Points lie on existing geometry.
+const EXIT_LABEL_ANCHORS: { ref: string; at: LL }[] = [
+  { ref: "N", at: [72.8480887, 19.0891985] },
+  { ref: "N10", at: [72.8493759, 19.0893007] },
+  { ref: "N9", at: [72.8512401, 19.089476] },
+  { ref: "N8", at: [72.8549827, 19.0894501] },
+  { ref: "N7", at: [72.8585144, 19.0894234] },
+  { ref: "N6", at: [72.8607574, 19.0896655] },
+  { ref: "W", at: [72.8643641, 19.0895019] },
+  { ref: "E", at: [72.8690833, 19.0898382] },
+  { ref: "N5", at: [72.8712139, 19.0896065] },
+  { ref: "N4", at: [72.8745383, 19.0897815] },
+  { ref: "N3", at: [72.878071, 19.0897] },
+  { ref: "N2", at: [72.8805173, 19.0898651] },
+  { ref: "S7", at: [72.8570429, 19.0866167] },
+  { ref: "Q", at: [72.8660183, 19.0879732] },
+];
+const exits: { ref: string; p: XY }[] = EXIT_LABEL_ANCHORS.flatMap(({ ref, at }) => {
+  const p = nearestOnNamedPath(ref, at);
+  return p ? [{ ref, p }] : [];
+});
+
+// Separate labels for distinct sections of the long parallel/apron taxiways.
+// H needs a label on the curved section north of F, not just near cargo.
+const ROUTE_LABEL_ANCHORS: { ref: string; at: LL }[] = [
+  { ref: "N", at: [72.8537923, 19.0901988] },
+  { ref: "N", at: [72.8599026, 19.09029] },
+  { ref: "N", at: [72.8645227, 19.0903589] },
+  { ref: "N1", at: [72.8672751, 19.0903959] },
+  { ref: "N1", at: [72.8702, 19.090435] },
+  { ref: "N1", at: [72.8759, 19.090514] },
+  { ref: "K1", at: [72.8586, 19.09255] },
+  { ref: "K1", at: [72.8602827, 19.0954703] }, // stub next to the runway
+  { ref: "K2", at: [72.8609825, 19.0946504] },
+  { ref: "K3", at: [72.8623849, 19.0933528] },
+  { ref: "H", at: [72.8698538, 19.0926054] },
+  { ref: "H", at: [72.8744228, 19.0941958] },
+  { ref: "H", at: [72.8779555, 19.0945559] },
+  { ref: "H", at: [72.87943, 19.09697] },
+  { ref: "F", at: [72.8754, 19.0923274] },
+  { ref: "M4", at: [72.877608, 19.0918514] },
+  { ref: "E1", at: [72.8728241, 19.0863748] },
+  { ref: "E1", at: [72.8767545, 19.0820007] },
+];
+const labels: { ref: string; p: XY }[] = ROUTE_LABEL_ANCHORS.flatMap(({ ref, at }) => {
+  const p = nearestOnNamedPath(ref, at);
+  return p ? [{ ref, p }] : [];
+});
+const explicitlyLabeled = new Set([...EXIT_LABEL_ANCHORS, ...ROUTE_LABEL_ANCHORS].map(({ ref }) => ref));
+const best = new Map<string, (typeof taxiways)[number]>();
+for (const t of taxiways) {
+  if (t.ref && !t.lane && !explicitlyLabeled.has(t.ref) && t.len > 50 && (best.get(t.ref)?.len ?? 0) < t.len) best.set(t.ref, t);
+}
+for (const [ref, t] of best) labels.push({ ref, p: mid(t.pts) });
+
+// hold-short bars: 75 m from the runway centreline, walking across connected ways
+// (OSM splits some taxiways into short pieces, so a single way may end before 75 m)
+const nl = taxiways.filter((t) => !t.lane);
+const key = (p: XY) => p[0].toFixed(2) + "," + p[1].toFixed(2);
+const nodes = new Map<string, { t: number; i: number }[]>();
+nl.forEach((t, ti) => t.pts.forEach((p, i) => {
+  const k = key(p);
+  nodes.set(k, [...(nodes.get(k) ?? []), { t: ti, i }]);
+}));
+
 const holds: { p: XY; a: number }[] = [];
+const addHold = (q: XY, a: number) => { if (!holds.some((h) => dist(h.p, q) < 35)) holds.push({ p: q, a }); };
+
 for (const rw of runways) {
   const [a, b] = rw.pts, L = dist(a, b), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
   const off = (q: XY) => Math.abs(-(q[0] - a[0]) * uy + (q[1] - a[1]) * ux);
   const al = (q: XY) => (q[0] - a[0]) * ux + (q[1] - a[1]) * uy;
-  for (const t of taxiways) {
-    if (t.lane) continue;
-    const i0 = t.pts.findIndex((q) => off(q) < 22 && al(q) > -30 && al(q) < L + 30);
-    if (i0 < 0) continue;
-    for (const st of [1, -1]) {
-      for (let j = i0; j + st >= 0 && j + st < t.pts.length; j += st) {
-        const p0 = t.pts[j], p1 = t.pts[j + st];
-        if (off(p1) < 75) continue;
-        const k = (75 - off(p0)) / (off(p1) - off(p0) || 1), q: XY = [p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k];
-        if (!holds.some((h) => dist(h.p, q) < 35)) holds.push({ p: q, a: (Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180) / Math.PI });
-        break;
-      }
+
+  const walk = (ti: number, j: number, st: number, seen: Set<number>, depth: number) => {
+    const pts = nl[ti].pts;
+    if (j + st >= 0 && j + st < pts.length && off(pts[j + st]) < off(pts[j]) - 1) return; // heading back to the runway
+    for (; j + st >= 0 && j + st < pts.length; j += st) {
+      const p0 = pts[j], p1 = pts[j + st];
+      if (off(p1) < 75) continue;
+      const k = (75 - off(p0)) / (off(p1) - off(p0) || 1);
+      addHold(
+        [p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k],
+        (Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180) / Math.PI,
+      );
+      return;
     }
-  }
+    if (depth > 6) return;
+    for (const n of nodes.get(key(pts[j])) ?? []) { // way ended short of 75 m: continue on joined ways
+      if (seen.has(n.t)) continue;
+      const s2 = new Set(seen).add(n.t);
+      walk(n.t, n.i, 1, s2, depth + 1);
+      walk(n.t, n.i, -1, s2, depth + 1);
+    }
+  };
+
+  nl.forEach((t, ti) => t.pts.forEach((q, i) => {
+    if (off(q) < 22 && al(q) > -30 && al(q) < L + 30) {
+      walk(ti, i, 1, new Set([ti]), 0);
+      walk(ti, i, -1, new Set([ti]), 0);
+    }
+  }));
 }
 
 // runway designators at the correct ends
@@ -177,105 +232,72 @@ const bounds = {
   w: Math.max(...xs) - Math.min(...xs) + pad * 2, h: Math.max(...ys) - Math.min(...ys) + pad * 2,
 };
 
-export const AF = { holds, exits, runways, taxiways, aprons, terminals, gates, stands, labels, runwayEnds, bounds };
+// ---- label declutter (zoom aware) -------------------------------------------------------------
+// Gates 9-20 sit ~12 m apart and stand labels land on top of gate labels, so labels are thinned the way
+// real charts do it: gates closer than `px` on screen collapse into one range label ("9-20"), and a stand
+// label is hidden if it would touch a gate label or a higher-priority stand label.
+// `mpp` = metres per screen pixel (units of this file's XY space / on-screen px at the current zoom).
+const refNum = (r: string) => parseInt(r.replace(/\D/g, ""), 10);
+const centroid = (ps: XY[]): XY => [ps.reduce((s, p) => s + p[0], 0) / ps.length, ps.reduce((s, p) => s + p[1], 0) / ps.length];
+
+function labelGates(mpp: number, px = 46): { text: string; p: XY; n: number }[] {
+  const gap = px * mpp, g = gates.filter((x) => x.ref);
+  const parent = g.map((_, i) => i);
+  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (dist(g[i].p, g[j].p) < gap) parent[find(i)] = find(j);
+  const groups = new Map<number, typeof g>();
+  g.forEach((x, i) => groups.set(find(i), [...(groups.get(find(i)) ?? []), x]));
+  return [...groups.values()].map((grp) => {
+    const sorted = [...grp].sort((a, b) => (refNum(a.ref) - refNum(b.ref)) || a.ref.localeCompare(b.ref));
+    const text = sorted.length === 1 ? sorted[0].ref : `${sorted[0].ref}\u2013${sorted[sorted.length - 1].ref}`;
+    return { text, p: centroid(grp.map((x) => x.p)), n: grp.length };
+  });
+}
+
+function labelStands(mpp: number, px = 46): { ref: string; p: XY }[] {
+  const gap = px * mpp, kept: { ref: string; p: XY }[] = [];
+  const gateLabels = labelGates(mpp, px);
+  for (const s of stands) {
+    if (!s.ref) continue;
+    if (gateLabels.some((g) => dist(g.p, s.p) < gap)) continue;
+    if (kept.some((k) => dist(k.p, s.p) < gap)) continue;
+    kept.push(s);
+  }
+  return kept;
+}
+
+export const AF = { holds, exits, runways, taxiways, aprons, terminals, gates, stands, labels, runwayEnds, bounds, labelGates, labelStands };
+
+// OSM connectors that are not charted taxiways
+const NOT_TWY = new Set(["LINK1"]);
 export const AF_STATS = {
-  taxiways: new Set(taxiways.filter((t) => t.ref && !t.lane).map((t) => t.ref)).size,
+  taxiways: new Set(taxiways.filter((t) => t.ref && !t.lane && !NOT_TWY.has(t.ref)).map((t) => t.ref)).size,
   gates: gates.length,
   stands: stands.length,
 };
 
-// ---------------------------------------------------------------------------------------------
-// Parking geometry
-// ---------------------------------------------------------------------------------------------
-type Seg = [XY, XY];
-const termEdges: Seg[] = R.terminals.flatMap((t) => {
-  const q = t.pts.map(proj);
-  return q.map((a, i) => [a, q[(i + 1) % q.length]] as Seg);
-});
-const laneEdges: Seg[] = taxiways.flatMap((t) => t.pts.slice(1).map((b, i) => [t.pts[i], b] as Seg));
-
-/** closest point on any segment to p, and its distance */
-function nearestOn(p: XY, segs: Seg[]): { q: XY; d: number } | undefined {
-  let best: { q: XY; d: number } | undefined;
-  for (const [a, b] of segs) {
-    const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
-    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2));
-    const q: XY = [a[0] + dx * t, a[1] + dy * t], d = dist(p, q);
-    if (!best || d < best.d) best = { q, d };
-  }
-  return best;
-}
-
-/**
- * Nose-in heading for a parking position.
- * Contact stands face the terminal face squarely (perpendicular to the nearest building edge).
- * Remote stands sit nose-in, perpendicular to the taxilane they push back onto (tail towards the lane).
- */
-function parkHeading(p: XY): number {
-  const term = nearestOn(p, termEdges);
-  const lane = nearestOn(p, laneEdges);
-  // frontage direction = principal axis of the neighbouring stands (they are laid out in a row along the building face),
-  // which ignores the jagged finger edges of the terminal outline
-  const row = [...stands, ...gates].map((s) => s.p).filter((q) => dist(q, p) < 130);
-  let nx = 0, ny = 0;
-  if (row.length >= 3) {
-    const mx = row.reduce((s, q) => s + q[0], 0) / row.length, my = row.reduce((s, q) => s + q[1], 0) / row.length;
-    let sxx = 0, syy = 0, sxy = 0;
-    for (const q of row) { sxx += (q[0] - mx) ** 2; syy += (q[1] - my) ** 2; sxy += (q[0] - mx) * (q[1] - my); }
-    const th = 0.5 * Math.atan2(2 * sxy, sxx - syy);          // principal axis angle
-    nx = -Math.sin(th); ny = Math.cos(th);                     // normal to the row
-  } else {
-    const q = term && term.d < 260 ? term.q : lane?.q;
-    if (!q || dist(p, q) < 1) return 0;
-    nx = q[0] - p[0]; ny = q[1] - p[1]; const l = Math.hypot(nx, ny); nx /= l; ny /= l;
-  }
-  // contact stands: nose towards the building; remote stands: tail towards the taxilane they push back onto
-  const target = term && term.d < 260 ? term.q : undefined;
-  const sign = target ? Math.sign((target[0] - p[0]) * nx + (target[1] - p[1]) * ny) || 1
-    : lane ? Math.sign((p[0] - lane.q[0]) * nx + (p[1] - lane.q[1]) * ny) || 1 : 1;
-  return Math.round((hdg([0, 0], [nx * sign, ny * sign]) + 360) % 360);
-}
-const fwd = (h: number): XY => [Math.sin((h * Math.PI) / 180), -Math.cos((h * Math.PI) / 180)]; // unit vector along heading (x east, y south)
-const wingspanOf = (type: string) => aircraftProfile(type)?.span ?? 36;
-const lengthOf = (type: string) => aircraftProfile(type)?.length ?? 38;
-
-type Spot = { ref: string; p: XY };
-const spotByRef = (ref: string): Spot | undefined => stands.find((s) => s.ref === ref) ?? gates.find((g) => g.ref === ref);
-const scheduled = new Map([...DEPARTURES, ...ARRIVALS].map((s) => [s.callsign, clean(s.spot)]));
+const termPts = R.terminals.flatMap((t) => t.pts.map(proj));
+const faceTerminal = (p: XY) => {
+  if (!termPts.length) return 0;
+  const q = termPts.reduce((m, c) => (dist(c, p) < dist(m, p) ? c : m), termPts[0]);
+  return (hdg(p, q) + 360) % 360; // nose-in towards the building
+};
 
 /** TEMP: drop mock flights on real stands / taxiways / the 27 approach until the sim exists */
 export function placeMock(fl: Flight[]): Flight[] {
   const at = <T,>(a: T[], i: number) => a[i % a.length];
   const tx = taxiways.filter((t) => t.ref && !t.lane && t.len > 150);
+  const spots = stands.length ? stands : gates;
   const rw = runways.find((r) => r.ref === "09/27") ?? runways[0];
-  if (!rw || !(stands.length || gates.length) || !tx.length) return fl;
-  const [w, e] = rw.pts[0][0] < rw.pts[1][0] ? [rw.pts[0], rw.pts[1]] : [rw.pts[1], rw.pts[0]];
-  const ux = (e[0] - w[0]) / dist(e, w), uy = (e[1] - w[1]) / dist(e, w);
-  let t = 0, f = 0;
-
-  // Fallback stands: named, close to a terminal (a real gate-side stand), best first
-  const fallback = [...stands, ...gates].filter((s) => s.ref && (nearestOn(s.p, termEdges)?.d ?? 1e9) < 240)
-    .sort((a, b) => (nearestOn(a.p, termEdges)?.d ?? 0) - (nearestOn(b.p, termEdges)?.d ?? 0));
-  const used: Spot[] = [];
-  const pickSpot = (fx: Flight): Spot => {
-    // 1) the stand the schedule assigned; 2) otherwise a free, uncrowded stand beside the terminal
-    const want = spotByRef(scheduled.get(fx.callsign) ?? "");
-    if (want && !used.some((u2) => dist(u2.p, want.p) < 25)) return want;
-    return fallback.find((c) => !used.some((u2) => dist(u2.p, c.p) < 25 + wingspanOf(fx.type))) ?? fallback[used.length % fallback.length];
-  };
+  if (!rw || !spots.length || !tx.length) return fl;
+  const [w, e] = rw.pts[0][0] < rw.pts[1][0] ? [rw.pts[0], rw.pts[1]] : [rw.pts[1], rw.pts[0]]; // west, east ends
+  const ux = (e[0] - w[0]) / dist(e, w), uy = (e[1] - w[1]) / dist(e, w);                         // west -> east
+  let g = 0, t = 0, f = 0;
 
   return fl.map((fx) => {
-    const parking = scheduled.get(fx.callsign) || fx.parking;
-    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") {
-      const spot = pickSpot(fx);
-      used.push(spot);
-      const h = parkHeading(spot.p), d = fwd(h);
-      // the stand marker is the nose-wheel stop: the fuselage centre sits behind it along the heading
-      let off = lengthOf(fx.type) * 0.4;
-      // pushback: tail-first, away from the building; nose stays pointed at the stand
-      if (fx.status === "PUSHBACK") off += 28;
-      return { ...fx, x: spot.p[0] - d[0] * off, y: spot.p[1] - d[1] * off, hdg: h, parking: spot.ref || parking };
-    }
+    const spot = at(spots, g++ * 7);
+    const parking = spot.ref || fx.parking;
+    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") return { ...fx, x: spot.p[0], y: spot.p[1], hdg: faceTerminal(spot.p), parking };
     if (fx.status === "FINAL") {
       const o = 700 + f++ * 900, p: XY = [e[0] + ux * o, e[1] + uy * o];
       return { ...fx, x: p[0], y: p[1], hdg: hdg(p, e), parking };
