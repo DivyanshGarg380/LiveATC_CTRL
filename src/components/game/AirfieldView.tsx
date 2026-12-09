@@ -109,6 +109,18 @@ export function Layers({
   );
 }
 
+// pan limit: airfield bounds + 25% margin on every side
+const WORLD = { x: AF.bounds.x - AF.bounds.w * 0.25, y: AF.bounds.y - AF.bounds.h * 0.25, w: AF.bounds.w * 1.5, h: AF.bounds.h * 1.5 };
+
+/** keep the *visible* area (preserveAspectRatio "meet" makes it larger than vb) inside WORLD */
+function clampVb(v: { x: number; y: number; w: number; h: number }, p: { w: number; h: number }) {
+  const u = Math.max(v.w / p.w, v.h / p.h), hw = (p.w * u) / 2, hh = (p.h * u) / 2;
+  const fit = (c: number, half: number, lo: number, len: number) =>
+    len <= half * 2 ? lo + len / 2 : Math.min(lo + len - half, Math.max(lo + half, c));
+  const cx = fit(v.x + v.w / 2, hw, WORLD.x, WORLD.w), cy = fit(v.y + v.h / 2, hh, WORLD.y, WORLD.h);
+  return { x: cx - v.w / 2, y: cy - v.h / 2, w: v.w, h: v.h };
+}
+
 export default function AirfieldView({ flights, selected, onSelect, taxiways, active }: {
   flights: Flight[]; selected: string; onSelect: (c: string) => void; taxiways: boolean; active?: Record<string, string>; occupied?: boolean;
 }) {
@@ -116,6 +128,8 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
   const home = { x: b.x - b.w * 0.1, y: b.y - b.h * 0.1, w: b.w * 1.2, h: b.h * 1.2 };
   const [vb, setVb] = useState(home);
   const [px, setPx] = useState({ w: 1200, h: 700 });
+  const pxRef = useRef(px);
+  pxRef.current = px;
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const u = Math.max(vb.w / px.w, vb.h / px.h);
@@ -132,8 +146,8 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
       const p = pt.matrixTransform(el.getScreenCTM()!.inverse());
       const k = e.deltaY > 0 ? 1.15 : 1 / 1.15;
       setVb((v) => {
-        const w = Math.min(b.w * 2, Math.max(150, v.w * k)), s = w / v.w;
-        return { x: p.x - (p.x - v.x) * s, y: p.y - (p.y - v.y) * s, w, h: v.h * s };
+        const w = Math.min(b.w * 1.6, Math.max(150, v.w * k)), s = w / v.w;
+        return clampVb({ x: p.x - (p.x - v.x) * s, y: p.y - (p.y - v.y) * s, w, h: v.h * s }, pxRef.current);
       });
     };
     el.addEventListener("wheel", onWheel, { passive: false });
@@ -144,7 +158,7 @@ export default function AirfieldView({ flights, selected, onSelect, taxiways, ac
     if (!drag.current) return;
     const dx = (e.clientX - drag.current.x) * u, dy = (e.clientY - drag.current.y) * u;
     drag.current = { x: e.clientX, y: e.clientY };
-    setVb((v) => ({ ...v, x: v.x - dx, y: v.y - dy }));
+    setVb((v) => clampVb({ ...v, x: v.x - dx, y: v.y - dy }, px));
   };
 
   const { labs, blocked } = (() => {
