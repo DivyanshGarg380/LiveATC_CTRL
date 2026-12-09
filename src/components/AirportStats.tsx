@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { BOM_STATS as S, loadBomWeather, type Row, type Weather } from "../data/airportStats";
 
 const COLORS = ["#4dcea5", "#3aa586", "#2b7d66", "#1f5a49", "#17463a", "#2a3a34"];
+const SPEED = ["#1f5a49", "#2b7d66", "#3aa586", "#4dcea5", "#a7f3d8"];
 
 function Collapse({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -73,17 +74,34 @@ export function TrafficPanel() {
   );
 }
 
-function Rose({ bins }: { bins: number[] }) {
-  const pts = bins.map((v, i) => {
-    const a = (i * 22.5 * Math.PI) / 180, r = 8 + v * 34;
-    return `${(50 + r * Math.sin(a)).toFixed(1)},${(50 - r * Math.cos(a)).toFixed(1)}`;
-  }).join(" ");
+function Rose({ data }: { data: number[][] }) {
+  const C = 60, R0 = 12, R1 = 46, HALF = 8.5, RAD = Math.PI / 180;
+  const pol = (r: number, a: number) => [C + r * Math.sin(a * RAD), C - r * Math.cos(a * RAD)];
+  const sector = (r0: number, r1: number, a0: number, a1: number) => {
+    const [x0, y0] = pol(r1, a0), [x1, y1] = pol(r1, a1), [x2, y2] = pol(r0, a1), [x3, y3] = pol(r0, a0);
+    return `M${x0},${y0}A${r1},${r1} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z`;
+  };
   return (
-    <svg viewBox="0 0 100 100" className="h-24 w-24 shrink-0">
-      {[16, 30, 44].map((r) => <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="#15291f" />)}
-      <polygon points={pts} fill="#4dcea5" fillOpacity="0.35" stroke="#4dcea5" strokeWidth="1" />
-      <g fill="#557467" fontSize="6" textAnchor="middle">
-        <text x="50" y="6">N</text><text x="95" y="52">E</text><text x="50" y="98">S</text><text x="5" y="52">W</text>
+    <svg viewBox="0 0 120 120" className="h-[112px] w-[112px] shrink-0">
+      {[0.25, 0.5, 0.75, 1].map((f) => (
+        <circle key={f} cx={C} cy={C} r={R0 + f * (R1 - R0)} fill="none" stroke="#15291f" strokeWidth={0.6} strokeDasharray={f === 1 ? "" : "1.5 2"} />
+      ))}
+      {[0, 90, 180, 270].map((a) => {
+        const [x0, y0] = pol(R0, a), [x1, y1] = pol(R1 + 3, a);
+        return <line key={a} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#15291f" strokeWidth={0.6} />;
+      })}
+      {data.map((bins, i) => {
+        let acc = 0;
+        return bins.map((v, j) => {
+          const r0 = R0 + acc * (R1 - R0);
+          acc += v;
+          const r1 = R0 + acc * (R1 - R0);
+          if (v <= 0) return null;
+          return <path key={`${i}-${j}`} d={sector(r0, r1, i * 22.5 - HALF, i * 22.5 + HALF)} fill={SPEED[j]} />;
+        });
+      })}
+      <g fill="#6d9582" fontSize="6.5" fontWeight="600" textAnchor="middle">
+        <text x={C} y={5}>N</text><text x={116} y={C + 2}>E</text><text x={C} y={119}>S</text><text x={4} y={C + 2}>W</text>
       </g>
     </svg>
   );
@@ -111,12 +129,12 @@ export function WeatherPanel() {
         <>
           <div className="flex gap-4">
             <div className="flex flex-col items-center">
-              <Rose bins={W.rose} />
+              <Rose data={W.rose} />
               <div className="mt-1 text-[8px] tracking-[0.15em] text-[#557467]">MEAN WIND <b className="text-[#c4d4cc]">{W.meanWind} KT</b></div>
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex h-1.5 gap-px">
-                {W.speed.map((s, i) => <div key={i} style={{ flexBasis: `${s.pct}%`, background: COLORS[i] }} />)}
+                {W.speed.map((s, i) => <div key={i} style={{ flexBasis: `${s.pct}%`, background: SPEED[i] }} />)}
               </div>
               <div className="mt-1 flex gap-px text-[8px]">
                 {W.speed.map((s) => (
@@ -126,7 +144,7 @@ export function WeatherPanel() {
                   </div>
                 ))}
               </div>
-              <div className="mt-4 flex gap-8">
+              <div className="mt-4 grid grid-cols-3 gap-2">
                 {stat(`+${W.meanTemp}`, "°C", "MEAN TEMP")}
                 {stat(`${W.minTemp} / ${W.maxTemp}`, "°C", "MIN / MAX")}
                 {stat(`${W.precip}%`, "", "PRECIP")}

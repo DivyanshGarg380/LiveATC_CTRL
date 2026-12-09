@@ -23,7 +23,7 @@ export const BOM_STATS = {
 
 export type Weather = {
   meanWind: number;
-  rose: number[]; // 16 bins, N clockwise, normalised 0..1
+  rose: number[][];
   speed: { label: string; pct: number }[];
   meanTemp: number; minTemp: number; maxTemp: number; precip: number;
   patterns: { total: number; rows: Row[] };
@@ -49,15 +49,16 @@ export function loadBomWeather(): Promise<Weather> {
     if (!res.ok) throw new Error(String(res.status));
     const h = (await res.json()).hourly;
 
-    const rose = Array(16).fill(0), bins = Array(5).fill(0);
+    const rose = Array.from({ length: 16 }, () => Array(5).fill(0)), bins = Array(5).fill(0);
     const cnt: Record<string, number> = {}, dayRain: Record<string, number> = {};
     let ws = 0, wn = 0, ts = 0, tn = 0, tmin = 99, tmax = -99;
 
     for (let i = 0; i < h.time.length; i++) {
       const w = h.wind_speed_10m[i], d = h.wind_direction_10m[i], t = h.temperature_2m[i], c = h.weather_code[i];
       if (w != null && d != null) {
-        rose[Math.round(d / 22.5) % 16]++;
-        bins[w < 6 ? 0 : w < 13 ? 1 : w < 23 ? 2 : w < 33 ? 3 : 4]++;
+        const b = w < 6 ? 0 : w < 13 ? 1 : w < 23 ? 2 : w < 33 ? 3 : 4;
+        rose[Math.round(d / 22.5) % 16][b]++;
+        bins[b]++;
         ws += w; wn++;
       }
       if (t != null) { ts += t; tn++; tmin = Math.min(tmin, t); tmax = Math.max(tmax, t); }
@@ -66,7 +67,7 @@ export function loadBomWeather(): Promise<Weather> {
       dayRain[day] = (dayRain[day] ?? 0) + (h.precipitation[i] ?? 0);
     }
 
-    const rmax = Math.max(...rose, 1);
+    const rmax = Math.max(...rose.map((r: number[]) => r.reduce((a, x) => a + x, 0)), 1);
     const days = Object.values(dayRain);
     const sorted = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
     const tot = sorted.reduce((a, [, v]) => a + v, 0) || 1;
@@ -75,7 +76,7 @@ export function loadBomWeather(): Promise<Weather> {
 
     return {
       meanWind: Math.round(ws / (wn || 1)),
-      rose: rose.map((v) => v / rmax),
+      rose: rose.map((r: number[]) => r.map((x) => x / rmax)),
       speed: bins.map((b, i) => ({ label: LABELS[i], pct: Math.round((b / (wn || 1)) * 100) })),
       meanTemp: Math.round(ts / (tn || 1)), minTemp: Math.round(tmin), maxTemp: Math.round(tmax),
       precip: Math.round((days.filter((d) => d >= 0.1).length / days.length) * 100),

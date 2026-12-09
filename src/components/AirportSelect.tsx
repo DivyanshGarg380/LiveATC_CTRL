@@ -1,7 +1,7 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ComposableMap, Geographies, Geography, Graticule, Line, Marker, Sphere } from "react-simple-maps";
 import { ChevronDown, Volume2, VolumeX } from "lucide-react";
-import worldData from "world-atlas/countries-110m.json";
+import worldData from "world-atlas/countries-50m.json";
 import { AIRPORTS, PAIRS, ap } from "../data/airports";
 import { AF, AF_STATS } from "../data/airfield";
 import { BRAND } from "../brand";
@@ -9,8 +9,9 @@ import { useSettings } from "../settings";
 import type { Session } from "../types";
 import { Layers } from "./game/AirfieldView";
 import { TrafficPanel, WeatherPanel } from "./AirportStats";
-
-const world = worldData as unknown as Parameters<typeof Geographies>[0]["geography"];
+import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import w110 from "world-atlas/countries-110m.json";
 
 const BOM_NAME = "CHHATRAPATI SHIVAJI MAHARAJ INTL AIRPORT";
 const RUNWAYS: [string, string][] = [["09-27", "3445 × 60 M"], ["14-32", "2925 × 45 M"]];
@@ -22,87 +23,186 @@ const WEATHER = ["RANDOM", "CLEAR", "RAIN", "MONSOON", "FOG"];
 
 const panel = "border border-[#1c3b2d] bg-[#07100d]/90 backdrop-blur";
 
-const Land = memo(function Land() {
-  return (
-    <>
-      <Sphere id="sel-globe" fill="#07100d" stroke="#1f5a45" strokeWidth={1.5} />
-      <Graticule stroke="#0f2a21" strokeWidth={0.4} />
-      <Geographies geography={world}>
-        {({ geographies }) =>
-          geographies.map((geo) => (
-            <Geography
-              key={geo.rsmKey} geography={geo}
-              fill={geo.properties?.name === "India" ? "#173d31" : "#0f211b"}
-              stroke="#1d3a30" strokeWidth={0.5}
-              style={{ default: { outline: "none" }, hover: { outline: "none" }, pressed: { outline: "none" } }}
-            />
-          ))
-        }
-      </Geographies>
-    </>
-  );
-});
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const split = (topo: any) => {
+  const fs = (feature(topo, topo.objects.countries) as any).features as any[];
+  const fc = (f: any[]) => ({ type: "FeatureCollection", features: f }) as any;
+  return {
+    india: fc(fs.filter((f) => f.properties?.name === "India")),
+    rest: fc(fs.filter((f) => f.properties?.name !== "India")),
+  };
+};
+type Land = ReturnType<typeof split>;
+const LOW = split(w110);
+const GRAT = geoGraticule10();
+const SPHERE = { type: "Sphere" } as any;
+
+type View = { r: [number, number, number]; s: number };
+const HOME: View = { r: [-78, -20, 0], s: 470 };
+const ZOOM: View = { r: [-76.5, -20, -9], s: 1100 }; // [lon, lat, tilt], scale
+const DUR = 1600;
+const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+
+function drawGlobe(ctx: CanvasRenderingContext2D, proj: any, w: number, h: number, dpr: number, land: Land) {
+  const path = geoPath(proj, ctx);
+  const R = proj.scale() as number;
+  const [cx, cy] = proj.translate() as [number, number];
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.save();
+  if (R < h * 0.6) { ctx.shadowColor = "rgba(80,211,168,0.22)"; ctx.shadowBlur = 60; } // glow sirf jab globe poora dikhe
+  ctx.fillStyle = "#07100d";
+  ctx.beginPath(); path(SPHERE); ctx.fill();
+  ctx.restore();
+
+  ctx.beginPath(); path(GRAT); ctx.strokeStyle = "#0f2a21"; ctx.lineWidth = 0.4; ctx.stroke();
+
+  ctx.strokeStyle = "#1d3a30"; ctx.lineWidth = 0.5;
+  ctx.beginPath(); path(land.rest); ctx.fillStyle = "#0f211b"; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); path(land.india); ctx.fillStyle = "#173d31"; ctx.fill(); ctx.stroke();
+
+  const g = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, R); // soft atmosphere edge
+  g.addColorStop(0, "rgba(77,206,165,0)"); g.addColorStop(1, "rgba(77,206,165,0.10)");
+  ctx.fillStyle = g; ctx.beginPath(); path(SPHERE); ctx.fill();
+
+  ctx.beginPath(); path(SPHERE); ctx.strokeStyle = "#1f5a45"; ctx.lineWidth = 1.5; ctx.stroke();
+}
 
 function Globe({ picked }: { picked: boolean }) {
   const bom = ap("BOM");
-  const dests = PAIRS.filter((p) => p.includes("BOM")).map((p) => ap(p[0] === "BOM" ? p[1] : p[0]));
+  const dests = useMemo(() => PAIRS.filter((p) => p.includes("BOM")).map((p) => ap(p[0] === "BOM" ? p[1] : p[0])), []);
+  const box = useRef<HTMLDivElement>(null);
+  const cv = useRef<HTMLCanvasElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [v, setV] = useState<View>(HOME);
+  const [ready, setReady] = useState(false);
+  const [hi, setHi] = useState<Land | null>(null);
   const [hover, setHover] = useState<string | null>(null);
+  const vRef = useRef(v);
+  vRef.current = v;
+
+  useLayoutEffect(() => {
+    const el = box.current!;
+    const m = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    m();
+    const ro = new ResizeObserver(m);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // 50m map lazy load, zoom ke baad crisp coastlines
+  useEffect(() => {
+    if (picked) import("world-atlas/countries-50m.json").then((m: any) => setHi(split(m.default ?? m)));
+  }, [picked]);
+
+  useEffect(() => {
+    if (!picked) return;
+    setReady(false);
+    const from = vRef.current, to = ZOOM, t0 = performance.now();
+    let id = 0;
+    const step = (now: number) => {
+      const raw = Math.min(1, (now - t0) / DUR), k = ease(raw);
+      setV({
+        r: [0, 1, 2].map((i) => from.r[i] + (to.r[i] - from.r[i]) * k) as [number, number, number],
+        s: from.s * Math.pow(to.s / from.s, k),
+      });
+      if (raw < 1) id = requestAnimationFrame(step);
+      else setReady(true);
+    };
+    id = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(id);
+  }, [picked]);
+
+  const proj = useMemo(() => {
+    const k = (size.h * 0.92) / 1000;
+    return geoOrthographic().rotate(v.r).scale(v.s * k).translate([size.w * 0.6, size.h / 2]).clipAngle(90).precision(0.5);
+  }, [v, size]);
+
+  useLayoutEffect(() => {
+    const c = cv.current;
+    if (!c || !size.w) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (c.width !== Math.round(size.w * dpr)) { c.width = Math.round(size.w * dpr); c.height = Math.round(size.h * dpr); }
+    drawGlobe(c.getContext("2d")!, proj, size.w, size.h, dpr, ready && hi ? hi : LOW);
+  }, [proj, size, ready, hi]);
+
+  const gp = geoPath(proj);
+  const center: [number, number] = [-v.r[0], -v.r[1]];
+  const vis = (p: [number, number]) => geoDistance(p, center) < Math.PI / 2 - 0.03;
+  const xy = (p: [number, number]) => proj(p) as [number, number];
+  const [bx, by] = xy(bom.c);
 
   return (
-    <div className="absolute left-[60%] top-1/2 aspect-square h-[92vh] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_80px_rgba(80,211,168,0.18)]">
-      <ComposableMap
-        projection="geoOrthographic"
-        projectionConfig={{ rotate: [-74, -19, 0], scale: 470 }}
-        width={1000} height={1000}
-        style={{ width: "100%", height: "100%" }}
-      >
-        <Land />
-
-        {picked && dests.map((d) => {
-          const on = hover === d.code, dim = hover && !on;
-          return (
-            <Line
-              key={d.code} from={bom.c} to={d.c}
-              stroke="#4dcea5" strokeLinecap="round"
-              strokeWidth={on ? 1.4 : 0.6}
-              strokeOpacity={on ? 1 : dim ? 0.08 : 0.35}
-              style={{ transition: "stroke-opacity .2s, stroke-width .2s" }}
-            />
-          );
-        })}
-
-        {picked && dests.map((d) => {
-          const on = hover === d.code;
-          const west = d.c[0] < bom.c[0]; // west wale labels left side pe, overlap kam
-          return (
-            <Marker key={d.code} coordinates={d.c}>
-              <g onMouseEnter={() => setHover(d.code)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }}>
-                <circle r={10} fill="transparent" />
-                <circle r={on ? 3.2 : 1.8} fill={on ? "#e5efeb" : "#4dcea5"} style={{ transition: "r .15s" }} />
-                <text
-                  x={west ? -6 : 6} y={3} textAnchor={west ? "end" : "start"}
-                  fill={on ? "#e5efeb" : "#a7c7b9"} fontSize={8} fontWeight={on ? 700 : 500} letterSpacing={1}
-                  stroke="#07100d" strokeWidth={2.5} style={{ paintOrder: "stroke" }}
-                >
+    <div ref={box} className="absolute inset-0">
+      <canvas ref={cv} className="absolute inset-0 h-full w-full" />
+      <svg className="pointer-events-none absolute inset-0 h-full w-full">
+        <g style={{ opacity: ready ? 1 : 0, transition: "opacity .7s ease-out" }}>
+          {ready && picked && dests.map((d) => {
+            const on = hover === d.code, dim = hover && !on;
+            return (
+              <path
+                key={d.code} d={gp({ type: "LineString", coordinates: [bom.c, d.c] } as any) ?? ""}
+                fill="none" stroke="#4dcea5" strokeLinecap="round"
+                strokeWidth={on ? 1.5 : 0.7} strokeOpacity={on ? 1 : dim ? 0.08 : 0.35}
+                style={{ transition: "stroke-opacity .2s, stroke-width .2s" }}
+              />
+            );
+          })}
+          {ready && picked && dests.filter((d) => vis(d.c)).map((d) => {
+            const [x, y] = xy(d.c);
+            const on = hover === d.code, west = d.c[0] < bom.c[0];
+            return (
+              <g key={d.code} transform={`translate(${x} ${y})`} pointerEvents="auto" style={{ cursor: "pointer" }}
+                onMouseEnter={() => setHover(d.code)} onMouseLeave={() => setHover(null)}>
+                <circle r={12} fill="transparent" />
+                <circle r={on ? 3.5 : 2.2} fill={on ? "#e5efeb" : "#4dcea5"} style={{ transition: "r .15s" }} />
+                <text x={west ? -8 : 8} y={3.5} textAnchor={west ? "end" : "start"} fontSize={10} letterSpacing={1}
+                  fontWeight={on ? 700 : 500} fill={on ? "#e5efeb" : "#a7c7b9"} stroke="#07100d" strokeWidth={3} style={{ paintOrder: "stroke" }}>
                   {d.code}
                 </text>
               </g>
-            </Marker>
-          );
-        })}
+            );
+          })}
+        </g>
 
-        <Marker coordinates={bom.c}>
-          {picked && (
-            <circle r={4} fill="none" stroke="#4dcea5" strokeWidth={1}>
-              <animate attributeName="r" values="4;16" dur="2.4s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.6;0" dur="2.4s" repeatCount="indefinite" />
-            </circle>
-          )}
-          <circle r={3.5} fill={picked ? "#fff" : "#030706"} stroke="#e5efeb" strokeWidth={1.5} />
-          <text x={-9} y={4} textAnchor="end" fill="#e5efeb" fontSize={10} fontWeight={700} letterSpacing={1.5}>BOM</text>
-        </Marker>
-      </ComposableMap>
+        {vis(bom.c) && (
+          <g transform={`translate(${bx} ${by})`}>
+            {picked && (
+              <circle r={5} fill="none" stroke="#4dcea5" strokeWidth={1}>
+                <animate attributeName="r" values="5;20" dur="2.4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.6;0" dur="2.4s" repeatCount="indefinite" />
+              </circle>
+            )}
+            <circle r={4.5} fill={picked ? "#fff" : "#030706"} stroke="#e5efeb" strokeWidth={1.5} />
+            <text x={-11} y={4} textAnchor="end" fontSize={12} fontWeight={700} letterSpacing={1.5} fill="#e5efeb" stroke="#07100d" strokeWidth={3} style={{ paintOrder: "stroke" }}>BOM</text>
+          </g>
+        )}
+      </svg>
     </div>
+  );
+}
+
+// preview svg ~260x176px, bounds metres mein hain, to k = metres per pixel
+const KPX = Math.max(AF.bounds.w / 260, AF.bounds.h / 176);
+const VB_PAD = 14 * KPX; // numbers runway ke end se bahar hain, crop na hon
+
+function RunwayNums() {
+  return (
+    <g
+      textAnchor="middle" dominantBaseline="central" fill="#e5efeb" fontWeight={700}
+      fontSize={9 * KPX} letterSpacing={0.4 * KPX}
+      stroke="#0a1511" strokeWidth={1.6 * KPX} style={{ paintOrder: "stroke" }}
+    >
+      {AF.runwayEnds.map((r, i) => {
+        const h = ((parseInt(r.label) || 0) * 10 * Math.PI) / 180, off = 8 * KPX;
+        return (
+          <text key={i} x={r.p[0] - Math.sin(h) * off} y={r.p[1] + Math.cos(h) * off}>
+            {r.label}
+          </text>
+        );
+      })}
+    </g>
   );
 }
 
@@ -240,10 +340,11 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
             </div>
             <div className="flex gap-3">
               <svg
-                viewBox={`${AF.bounds.x} ${AF.bounds.y} ${AF.bounds.w} ${AF.bounds.h}`}
+                viewBox={`${AF.bounds.x - VB_PAD} ${AF.bounds.y - VB_PAD} ${AF.bounds.w + VB_PAD * 2} ${AF.bounds.h + VB_PAD * 2}`}
                 className="h-44 flex-1 border border-[#1c3b2d] bg-[#0a1511]"
               >
                 <Layers labels={false} />
+                <RunwayNums />
               </svg>
               <div className="flex w-32 flex-col justify-between">
                 <div className="grid grid-cols-2 gap-y-3">
