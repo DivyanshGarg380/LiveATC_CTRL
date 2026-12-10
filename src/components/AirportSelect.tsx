@@ -1,7 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ComposableMap, Geographies, Geography, Graticule, Line, Marker, Sphere } from "react-simple-maps";
-import { ChevronDown, Volume2, VolumeX } from "lucide-react";
-import worldData from "world-atlas/countries-50m.json";
+import { Volume2, VolumeX } from "lucide-react";
 import { AIRPORTS, PAIRS, ap } from "../data/airports";
 import { AF, AF_STATS } from "../data/airfield";
 import { BRAND } from "../brand";
