@@ -31,6 +31,9 @@ const DROP_WAYS: { ref: string; first: LL }[] = [
 ];
 R.taxiways = R.taxiways.filter((t) => !DROP_WAYS.some((d) => t.ref === d.ref && t.pts[0][0] === d.first[0] && t.pts[0][1] === d.first[1]));
 
+import extra from "./vabb_extra_taxiways.json";
+R.taxiways.push(...(extra as Raw["taxiways"]));
+
 const rp = R.runways.flatMap((r) => r.pts);
 const lon0 = rp.reduce((s, p) => s + p[0], 0) / (rp.length || 1);
 const lat0 = rp.reduce((s, p) => s + p[1], 0) / (rp.length || 1);
@@ -90,6 +93,36 @@ const aprons = R.aprons.map((a) => ({ d: path(a.pts.map(proj)) + "Z" }));
 const terminals = R.terminals.map((a) => ({ d: path(a.pts.map(proj)) + "Z" }));
 const gates = R.gates.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) }));
 const stands = R.stands.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) }));
+
+// Spread crowded gates/stands: pairwise repulsion with a minimum spacing.
+// Collinear rows stay on their line and keep their order; pinned items don't move.
+function spread<T extends { p: XY }>(items: T[], min: number, pin: (t: T) => boolean = () => false) {
+  for (let k = 0; k < 400; k++) {
+    let moved = false;
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+      const a = items[i], b = items[j], d = dist(a.p, b.p);
+      if (d >= min) continue;
+      const nx = d > 0.01 ? (b.p[0] - a.p[0]) / d : 1, ny = d > 0.01 ? (b.p[1] - a.p[1]) / d : 0;
+      const need = min - d + 0.01, pa = pin(a), pb = pin(b);
+      if (pa && pb) continue;
+      const sa = pa ? 0 : pb ? need : need / 2, sb = pb ? 0 : pa ? need : need / 2;
+      a.p[0] -= nx * sa; a.p[1] -= ny * sa; b.p[0] += nx * sb; b.p[1] += ny * sb;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+}
+// Gates 9-20: one straight, evenly spaced row in number order, anchored at gate 20
+{
+  const isRow = (g: { ref: string }) => /^(9|1\d|20)$/.test(g.ref);
+  const row = gates.filter(isRow);
+  const g20 = row.find((g) => g.ref === "20")!, g9 = row.find((g) => g.ref === "9")!;
+  const d = dist(g20.p, g9.p) || 1, ux = (g9.p[0] - g20.p[0]) / d, uy = (g9.p[1] - g20.p[1]) / d;
+  const o: XY = [g20.p[0], g20.p[1]];
+  for (const g of row) { const k = 20 - +g.ref; g.p = [o[0] + ux * k * 25, o[1] + uy * k * 25]; }
+  spread(gates.filter((g) => !isRow(g)), 32); // other gates (69-78 etc.) just get more room
+}
+spread(stands, 30);
 
 // Chart labels are anchored to their named paths. Never assign a different name
 // to a nearby runway stub: distance-based matching put N6 on W and hid N9.
