@@ -1,17 +1,16 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Bug, Keyboard, Layers, Maximize, Pause, Settings, Volume2, VolumeX } from "lucide-react";
 import { BRAND } from "../../brand";
-import { ARRIVALS, DEPARTURES, FLIGHTS } from "../../data/mock";
-import { placeMock } from "../../data/airfield";
+import { ARRIVALS, DEPARTURES } from "../../data/mock";
 import { useSettings } from "../../settings";
 import { ModalHost, type Tab } from "../Modals";
 import type { ModalKey, Session } from "../../types";
 import AirfieldView from "./AirfieldView";
 import { AtisPanel, Radio, Schedule, StatusStrip, type LogLine } from "./Panels";
 import { activeRwy, wxFor } from "../../data/weather";
-import { EXTRA_TARGETS } from "../../data/radar";
 import RadarView from "./RadarView";
 import WeatherView from "./WeatherView";
+import { Sim } from "../../sim/engine";
 
 const utc = () => new Date().toISOString().slice(11, 19);
 const VIEWS = ["AIRPORT VIEW", "RADAR VIEW", "WEATHER VIEW"];
@@ -32,9 +31,12 @@ const Ib = ({ icon, label, onClick, active }: { icon: ReactNode; label: string; 
 
 export default function GameScreen({ session, onExit, onRestart }: { session: Session; onExit: () => void; onRestart: () => void }) {
   const { s, set } = useSettings();
-  const flights = useMemo(() => placeMock(FLIGHTS), []);
   const wx = useMemo(() => wxFor(session.weather), [session.weather]);
   const rwy = activeRwy(wx);
+  const sim = useMemo(() => new Sim({ rwy, traffic: session.traffic }), [session]); // eslint-disable-line react-hooks/exhaustive-deps
+  const snap = useSyncExternalStore(sim.subscribe, sim.getSnapshot);
+  const flights = snap.ac;
+  const score = snap.score;
   const active = useMemo(() => ({ [rwy]: "ACTV MIX" }), [rwy]);
   const occupied = false; // runway state intentionally not shown
   const [selected, setSelected] = useState("");
@@ -48,7 +50,6 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
   const [now, setNow] = useState(() => new Date());
   const [freq, setFreq] = useState("TWR");
   const [hint, setHint] = useState(true);
-  const [score] = useState<number | null>(null); // wire to the sim
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -64,16 +65,25 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
     if (focus) inputRef.current?.focus();
   };
 
+  // ---- simulation wiring: radio log, pause, game clock ----
+  const pushRef = useRef(push);
+  pushRef.current = push;
+  useEffect(() => { sim.onRadio = (who, text) => pushRef.current(who, text); }, [sim]);
+  useEffect(() => { sim.paused = paused || !!modal; }, [sim, paused, modal]);
+  useEffect(() => {
+    let last = performance.now(), id = 0;
+    const loop = (n: number) => { sim.step((n - last) / 1000); last = n; id = requestAnimationFrame(loop); };
+    id = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(id);
+  }, [sim]);
+
   const submit = () => {
     const raw = cmd.trim().toUpperCase();
     if (!raw) return;
-    const [cs, ...rest] = raw.split(/\s+/);
-    const known = flights.some((x) => x.callsign === cs) || EXTRA_TARGETS.some((x) => x.callsign === cs);
     push("TWR", raw); setCmd("");
-    if (!known) return void setTimeout(() => push("SYS", `UNKNOWN CALLSIGN ${cs}`), 200);
-    setSelected(cs);
-    if (!rest.length) return void setTimeout(() => push("SYS", `${cs}: NO INSTRUCTION`), 200);
-    setTimeout(() => push("PLT", `${rest.join(" ")}, ${cs}`), 700);
+    const cs = raw.split(/\s+/)[0];
+    if (flights.some((x) => x.callsign === cs)) setSelected(cs);
+    sim.command(raw);
   };
 
   useEffect(() => {
@@ -85,6 +95,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
       else if (e.key === "/") { e.preventDefault(); inputRef.current?.focus(); }
       else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
+        if (!flights.length) return;
         const i = flights.findIndex((f) => f.callsign === selected);
         const d = e.key === "ArrowDown" ? 1 : -1;
         select(flights[(i + d + flights.length) % flights.length].callsign);
@@ -117,7 +128,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
         <nav className="ml-5 flex gap-1">
           {VIEWS.map((v, i) => <Hb key={v} onClick={() => setView(i)} active={view === i}>{v}</Hb>)}
         </nav>
-        <div className="absolute left-1/2 -translate-x-1/2 text-[#9bafa6] max-2xl:hidden">TWRSCORE <span className="ml-1 text-[#e5efeb]">{score === null ? "–.–" : score.toFixed(1)}</span></div>
+        <div className="absolute left-1/2 -translate-x-1/2 text-[#9bafa6] max-2xl:hidden">TWRSCORE <span className="ml-1 text-[#e5efeb]">{score.toFixed(1)}</span></div>
         <div className="ml-auto flex items-center gap-0.5">
           <Ib icon={<Bug size={14} />} label="Report bug" onClick={() => open("bug")} />
           <Ib icon={<Layers size={14} />} label={taxiways ? "Hide taxiways" : "Show taxiways"} onClick={() => setTaxiways((v) => !v)} active={taxiways} />

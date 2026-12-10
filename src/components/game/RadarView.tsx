@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Flight } from "../../data/mock";
-import { ARP, EXTRA_TARGETS, FIXES, type Target } from "../../data/radar";
+import { ARP, FIXES, type Target } from "../../data/radar";
+import { mToNM } from "../../sim/geo";
 
 const RANGE = 20; // NM from the airport to the top/bottom edge of the scope
 const RAD = Math.PI / 180;
@@ -35,14 +36,21 @@ type T = Target & { tower: boolean };
 
 export default function RadarView({ flights, selected, onSelect }: { flights: Flight[]; selected: string; onSelect: (c: string) => void }) {
   const box = useRef<HTMLDivElement>(null);
-
-  const [view, setView] = useState<View>({ range: RANGE, x: 0, y: 0 }) // range = NM top-to-centre, x/y = pan in px
+  const [sz, setSz] = useState({ w: 1200, h: 700 });
+  const [view, setView] = useState<View>({ range: RANGE, x: 0, y: 0 }); // range = NM top-to-centre, x/y = pan in px
   const drag = useRef({ down: false, moved: false, sx: 0, sy: 0 });
+
+  useEffect(() => {
+    const el = box.current!;
+    const ro = new ResizeObserver(() => setSz({ w: el.clientWidth || 1, h: el.clientHeight || 1 }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const onWheel = (e: React.WheelEvent) => {
     const r = box.current!.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
     setView((v) => {
-      const range = Math.min(40, Math.max(2, v.range * Math.exp(e.deltaY * 0.0015))); // 80 → 40, warna box se bada ho jata hai
+      const range = Math.min(40, Math.max(2, v.range * Math.exp(e.deltaY * 0.0015)));
       const f = v.range / range;
       const c0 = sz.w / 2 + v.x, c1 = sz.h / 2 + v.y;
       return clampView({ range, x: mx - (mx - c0) * f - sz.w / 2, y: my - (my - c1) * f - sz.h / 2 }, sz);
@@ -54,7 +62,7 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
     if (!d.down) return;
     const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
     if (!d.moved) {
-      if (Math.hypot(dx, dy) < 4) return; // chhota click = target select, drag nahi
+      if (Math.hypot(dx, dy) < 4) return; // small movement = click (select target), not a drag
       d.moved = true;
       e.currentTarget.setPointerCapture(e.pointerId);
     }
@@ -63,15 +71,6 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
   };
   const onUp = () => { drag.current.down = false; };
 
-  const [sz, setSz] = useState({ w: 1200, h: 700 });
-
-  useEffect(() => {
-    const el = box.current!;
-    const ro = new ResizeObserver(() => setSz({ w: el.clientWidth || 1, h: el.clientHeight || 1 }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
   const k = Math.min(sz.w, sz.h) / 2 / view.range, cx = sz.w / 2 + view.x, cy = sz.h / 2 + view.y;
   const P = (x: number, y: number): [number, number] => [cx + (x - ARP.x) * k, cy - (y - ARP.y) * k];
   const vis = (x: number, y: number) => { const [px, py] = P(x, y); return px > -20 && px < sz.w + 20 && py > -20 && py < sz.h + 20; };
@@ -79,10 +78,11 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
   const fix = (n: string) => FIXES.find((f) => f.n === n)!;
   const onLeg = new Set(LEGS.flat());
 
-  const tower: T[] = flights.filter((f) => f.status === "FINAL").map((f) => ({
-    callsign: f.callsign, type: f.type, x: ARP.x + Math.max(0, (f.alt - 39) / 318), y: ARP.y, hdg: 271, gs: f.gs, alt: f.alt, tower: true,
-  }));
-  const targets: T[] = [...EXTRA_TARGETS.map((t) => ({ ...t, tower: false })), ...tower];
+  // every airborne aircraft from the sim (tower-view metres → radar NM)
+  const targets: T[] = flights.filter((f) => f.alt > 120).map((f) => {
+    const n = mToNM(f.x, f.y);
+    return { callsign: f.callsign, type: f.type, x: n.x, y: n.y, hdg: f.hdg, gs: f.gs, alt: f.alt, tower: f.alt < 3000 };
+  });
 
   /* ---------- data block declutter: selected first, then first free slot ---------- */
   const items = targets
@@ -221,7 +221,6 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
       <div className="pointer-events-none absolute left-3 top-3 text-[8px] leading-tight tracking-[0.18em] text-[#2f4a3f]">
         RNG <b className="font-semibold text-[#4f7a69]">{Math.round(view.range)} NM</b>
       </div>
-
 
       <div className="pointer-events-none absolute bottom-2 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-[8px] tracking-[0.18em] text-[#1e8f62]">
         SCROLL ZOOM · DRAG PAN · DBL-CLICK RESET · R-CLICK EXIT

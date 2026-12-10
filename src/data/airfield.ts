@@ -37,6 +37,7 @@ R.taxiways.push(...(extra as Raw["taxiways"]));
 const rp = R.runways.flatMap((r) => r.pts);
 const lon0 = rp.reduce((s, p) => s + p[0], 0) / (rp.length || 1);
 const lat0 = rp.reduce((s, p) => s + p[1], 0) / (rp.length || 1);
+export const ORIGIN = { lon: lon0, lat: lat0 };
 const proj = ([lon, lat]: LL): XY => [(lon - lon0) * 111320 * Math.cos((lat0 * Math.PI) / 180), -(lat - lat0) * 110540];
 const path = (p: XY[]) => "M" + p.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("L");
 const dist = (a: XY, b: XY) => Math.hypot(a[0] - b[0], a[1] - b[1]);
