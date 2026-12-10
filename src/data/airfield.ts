@@ -91,8 +91,22 @@ const taxiways = R.taxiways.map((t) => {
 });
 const aprons = R.aprons.map((a) => ({ d: path(a.pts.map(proj)) + "Z" }));
 const terminals = R.terminals.map((a) => ({ d: path(a.pts.map(proj)) + "Z" }));
-const gates = R.gates.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) }));
-const stands = R.stands.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) }));
+const isAGate = (ref?: string) => /^A\d{1,2}$/i.test(clean(ref)); // Terminal 1A contact stands A1-A12
+const gates = [
+  ...R.gates.map((g) => ({ ref: clean(g.ref), p: proj(g.pt) })),
+  ...R.stands.filter((s) => isAGate(s.ref)).map((s) => ({ ref: clean(s.ref), p: proj(s.pt) })),
+];
+const dropStand = (ref?: string) => {
+  const n = clean(ref);
+  return /^V\d+[LR]?$/i.test(n) || (/^\d+A?$/.test(n) && parseInt(n, 10) <= 40);
+};
+const R_LANE: Record<string, LL> = {
+  R1: [72.874, 19.09195], R2: [72.8747, 19.09195], R3: [72.8754, 19.09195], R4: [72.8761, 19.09195],
+};
+const stands = R.stands
+  .filter((s) => !dropStand(s.ref) && !isAGate(s.ref) && clean(s.ref) !== "R5")
+  .map((g) => ({ ref: clean(g.ref), p: proj(R_LANE[clean(g.ref)] ?? g.pt) }));
+
 
 // Spread crowded gates/stands: pairwise repulsion with a minimum spacing.
 // Collinear rows stay on their line and keep their order; pinned items don't move.
@@ -122,7 +136,7 @@ function spread<T extends { p: XY }>(items: T[], min: number, pin: (t: T) => boo
   for (const g of row) { const k = 20 - +g.ref; g.p = [o[0] + ux * k * 25, o[1] + uy * k * 25]; }
   spread(gates.filter((g) => !isRow(g)), 32); // other gates (69-78 etc.) just get more room
 }
-spread(stands, 30);
+
 
 // Chart labels are anchored to their named paths. Never assign a different name
 // to a nearby runway stub: distance-based matching put N6 on W and hid N9.
@@ -199,6 +213,38 @@ for (const t of taxiways) {
 }
 for (const [ref, t] of best) labels.push({ ref, p: mid(t.pts) });
 
+// Keep taxiway labels clear of the runways: move any label that sits inside the hold-short line
+// (75 m from the centreline) to the nearest point on the same taxiway that is >= 100 m out.
+const segDist = (p: XY, a: XY, b: XY) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], d2 = dx * dx + dy * dy;
+  const f = d2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / d2)) : 0;
+  return Math.hypot(p[0] - a[0] - f * dx, p[1] - a[1] - f * dy);
+};
+const rwDist = (q: XY) => Math.min(...runways.map((r) => segDist(q, r.pts[0], r.pts[1])));
+const CLEAR = 100;
+const BAR = 100; // fallback: just behind the hold-short bars (bars are at 75 m)
+for (let i = labels.length - 1; i >= 0; i--) {
+  const l = labels[i];
+  if (rwDist(l.p) >= CLEAR) continue;
+  let nearest: XY | undefined, bd = Infinity, barQ: XY | undefined, barD = Infinity, farQ: XY | undefined, farD = 0;
+  for (const t of taxiways) {
+    if (t.ref !== l.ref || t.lane) continue;
+    for (let k = 1; k < t.pts.length; k++) {
+      const a = t.pts[k - 1], b = t.pts[k], n = Math.max(1, Math.ceil(dist(a, b) / 4));
+      for (let s = 0; s <= n; s++) {
+        const q: XY = [a[0] + ((b[0] - a[0]) * s) / n, a[1] + ((b[1] - a[1]) * s) / n];
+        const rd = rwDist(q), d = dist(q, l.p);
+        if (rd > farD) { farD = rd; farQ = q; }
+        if (rd >= BAR && rd < barD) { barD = rd; barQ = q; }
+        if (d < bd && rd >= CLEAR) { bd = d; nearest = q; }
+      }
+    }
+  }
+  l.p = nearest ?? barQ ?? farQ ?? l.p;
+}
+
+const k2 = labels.find((l) => l.ref === "K2");
+if (k2) k2.p = proj([72.8605617, 19.0941152]);
 // hold-short bars: 75 m from the runway centreline, walking across connected ways
 // (OSM splits some taxiways into short pieces, so a single way may end before 75 m)
 const nl = taxiways.filter((t) => !t.lane);
@@ -309,12 +355,53 @@ export const AF_STATS = {
   stands: stands.length,
 };
 
-const termPts = R.terminals.flatMap((t) => t.pts.map(proj));
-const faceTerminal = (p: XY) => {
-  if (!termPts.length) return 0;
-  const q = termPts.reduce((m, c) => (dist(c, p) < dist(m, p) ? c : m), termPts[0]);
-  return (hdg(p, q) + 360) % 360; // nose-in towards the building
+const termPolys = R.terminals.map((t) => t.pts.map(proj));
+const termEdges: [XY, XY][] = termPolys.flatMap((p) => p.map((q, i) => [q, p[(i + 1) % p.length]] as [XY, XY]));
+const onSeg = (p: XY, a: XY, b: XY): XY => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], d2 = dx * dx + dy * dy;
+  const f = d2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / d2)) : 0;
+  return [a[0] + f * dx, a[1] + f * dy];
 };
+const inside = (p: XY) => termPolys.some((poly) => {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++)
+    if ((poly[i][1] > p[1]) !== (poly[j][1] > p[1]) && p[0] < ((poly[j][0] - poly[i][0]) * (p[1] - poly[i][1])) / (poly[j][1] - poly[i][1]) + poly[i][0]) c = !c;
+  return c;
+});
+
+// Gate: nose-in to the terminal wall. Stand: nose-in, facing away from the taxiway/lane it is entered from.
+const wallHdg = (p: XY): number | undefined => {
+  let bq: XY | undefined, ba: [XY, XY] | undefined, bd = Infinity;
+  for (const e of termEdges) { const q = onSeg(p, e[0], e[1]), d = dist(p, q); if (d < bd) { bd = d; bq = q; ba = e; } }
+  if (!bq || !ba || bd > 90) return undefined;
+  if (bd > 3) return (hdg(p, bq) + 360) % 360;
+  const ex = ba[1][0] - ba[0][0], ey = ba[1][1] - ba[0][1], L = Math.hypot(ex, ey) || 1;
+  let nx = -ey / L, ny = ex / L;
+  if (!inside([p[0] + nx * 10, p[1] + ny * 10])) { nx = -nx; ny = -ny; }
+  return (Math.atan2(nx, -ny) * 180 / Math.PI + 360) % 360;
+};
+const accessOf = (p: XY) => { // nearest point on any taxiway/lane
+  let q: XY = p, seg: [XY, XY] | undefined, bd = Infinity;
+  for (const t of taxiways) for (let i = 1; i < t.pts.length; i++) {
+    const c = onSeg(p, t.pts[i - 1], t.pts[i]), d = dist(p, c);
+    if (d < bd) { bd = d; q = c; seg = [t.pts[i - 1], t.pts[i]]; }
+  }
+  return { q, seg, d: bd };
+};
+const laneHdg = (p: XY): number => {
+  const { q, seg, d } = accessOf(p);
+  if (!seg) return 0;
+  if (d > 4) return (hdg(q, p) + 360) % 360;              // stand beside a taxiway: nose away from it
+  let dx = seg[1][0] - seg[0][0], dy = seg[1][1] - seg[0][1]; // stand on a lane: point along the lane,
+  let md = Infinity, q0: XY | undefined;                      // away from the nearest main taxiway
+  for (const t of taxiways) if (!t.lane) for (let i = 1; i < t.pts.length; i++) {
+    const c = onSeg(p, t.pts[i - 1], t.pts[i]), e = dist(p, c); if (e < md) { md = e; q0 = c; }
+  }
+  if (q0 && dx * (p[0] - q0[0]) + dy * (p[1] - q0[1]) < 0) { dx = -dx; dy = -dy; }
+  return (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+};
+const gateSet = new Set<object>(gates);
+export const standHdg = (s: { p: XY }) => (gateSet.has(s) ? wallHdg(s.p) : undefined) ?? laneHdg(s.p);
 
 /** TEMP: drop mock flights on real stands / taxiways / the 27 approach until the sim exists */
 export function placeMock(fl: Flight[]): Flight[] {
@@ -330,7 +417,7 @@ export function placeMock(fl: Flight[]): Flight[] {
   return fl.map((fx) => {
     const spot = at(spots, g++ * 7);
     const parking = spot.ref || fx.parking;
-    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") return { ...fx, x: spot.p[0], y: spot.p[1], hdg: faceTerminal(spot.p), parking };
+    if (fx.status === "AT STAND" || fx.status === "PUSHBACK") return { ...fx, x: spot.p[0], y: spot.p[1], hdg: standHdg(spot), parking };
     if (fx.status === "FINAL") {
       const o = 700 + f++ * 900, p: XY = [e[0] + ux * o, e[1] + uy * o];
       return { ...fx, x: p[0], y: p[1], hdg: hdg(p, e), parking };
@@ -339,7 +426,80 @@ export function placeMock(fl: Flight[]): Flight[] {
       const p: XY = [e[0] - ux * 220, e[1] - uy * 220];
       return { ...fx, x: p[0], y: p[1], hdg: hdg(e, w), parking };
     }
-    const tw = at(tx, t++ * 3), i = Math.floor(tw.pts.length / 2);
-    return { ...fx, x: tw.pts[i][0], y: tw.pts[i][1], hdg: hdg(tw.pts[i], tw.pts[Math.min(i + 1, tw.pts.length - 1)]), parking };
+    const tw = at(tx, t++ * 3);
+    let h = len(tw.pts) / 2, i = 1;
+    while (i < tw.pts.length - 1 && h > dist(tw.pts[i - 1], tw.pts[i])) { h -= dist(tw.pts[i - 1], tw.pts[i]); i++; }
+    const a = tw.pts[i - 1], b = tw.pts[i], k = h / (dist(a, b) || 1);
+    return { ...fx, x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, hdg: hdg(a, b), parking };
   });
+}
+
+// ---- parking poses + taxi routing (everything derived from gates/stands/taxiways, no per-stand data) ----
+export type Pose = { x: number; y: number; hdg: number };
+const spots = [...gates, ...stands];
+export const parkPose = (ref: string): Pose | undefined => {
+  const s = spots.find((x) => x.ref === ref);
+  return s && { x: s.p[0], y: s.p[1], hdg: standHdg(s) };
+};
+export const randomSpot = () => spots[Math.floor(Math.random() * spots.length)]?.ref;
+
+// Taxi graph: nodes are shared taxiway vertices; weights are metres.
+const gKey = (p: XY) => p[0].toFixed(1) + "," + p[1].toFixed(1);
+const gIdx = new Map<string, number>(), gP: XY[] = [], gAdj: { to: number; w: number }[][] = [];
+const gNode = (p: XY) => {
+  const k = gKey(p); let i = gIdx.get(k);
+  if (i === undefined) { i = gP.length; gIdx.set(k, i); gP.push(p); gAdj.push([]); }
+  return i;
+};
+for (const t of taxiways) for (let i = 1; i < t.pts.length; i++) {
+  const a = gNode(t.pts[i - 1]), b = gNode(t.pts[i]), w = dist(t.pts[i - 1], t.pts[i]);
+  if (a !== b) { gAdj[a].push({ to: b, w }); gAdj[b].push({ to: a, w }); }
+}
+const nearNode = (p: XY) => gP.reduce((m, q, i) => (dist(q, p) < dist(gP[m], p) ? i : m), 0);
+
+const shortest = (from: number, to: number): XY[] => {
+  const d = gP.map(() => Infinity), prev = gP.map(() => -1), done = gP.map(() => false);
+  d[from] = 0;
+  for (;;) {
+    let u = -1;
+    for (let i = 0; i < d.length; i++) if (!done[i] && d[i] < Infinity && (u < 0 || d[i] < d[u])) u = i;
+    if (u < 0 || u === to) break;
+    done[u] = true;
+    for (const e of gAdj[u]) if (d[u] + e.w < d[e.to]) { d[e.to] = d[u] + e.w; prev[e.to] = u; }
+  }
+  if (d[to] === Infinity) return [];
+  const out: XY[] = [];
+  for (let i = to; i >= 0; i = prev[i]) out.unshift(gP[i]);
+  return out;
+};
+
+/** Path from `from` (e.g. the runway exit) to a gate/stand, ending exactly on the parking pose. */
+export function taxiRoute(from: XY, ref: string): { path: XY[]; pose: Pose } | undefined {
+  const pose = parkPose(ref); if (!pose) return;
+  const p: XY = [pose.x, pose.y], h = (pose.hdg * Math.PI) / 180;
+  const pre: XY = [p[0] - Math.sin(h) * 18, p[1] + Math.cos(h) * 18]; // 18 m straight-in lead, on the parking heading
+  const route = shortest(nearNode(from), nearNode(pre));
+  return route.length ? { path: [...route, pre, p], pose } : undefined;
+}
+
+/** Position + heading `s` metres along a path; the last 18 m blend to the parking heading so it parks exactly aligned. */
+export function poseAlong(path: XY[], s: number, finalHdg: number): Pose {
+  let rem = Math.max(0, s);
+  const total = len(path);
+  for (let i = 1; i < path.length; i++) {
+    const L = dist(path[i - 1], path[i]);
+    if (rem <= L || i === path.length - 1) {
+      const k = L ? Math.min(1, rem / L) : 1, a = path[i - 1], b = path[i];
+      let h = hdg(a, b);
+      const left = total - s;
+      if (left < 18) { // ease into the stand heading
+        const t = 1 - Math.max(0, left) / 18, dh = ((finalHdg - h + 540) % 360) - 180;
+        h = h + dh * t;
+      }
+      return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, hdg: (h + 360) % 360 };
+    }
+    rem -= L;
+  }
+  const e = path[path.length - 1];
+  return { x: e[0], y: e[1], hdg: finalHdg };
 }
