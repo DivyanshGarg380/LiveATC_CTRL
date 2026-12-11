@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Bug, Keyboard, Layers, Maximize, Pause, Settings, Volume2, VolumeX } from "lucide-react";
 import { BRAND } from "../../brand";
-import { ARRIVALS, DEPARTURES } from "../../data/mock";
 import { useSettings } from "../../settings";
 import { ModalHost, type Tab } from "../Modals";
 import type { ModalKey, Session } from "../../types";
@@ -12,6 +11,7 @@ import RadarView from "./RadarView";
 import WeatherView from "./WeatherView";
 import { Sim } from "../../sim/engine";
 
+const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const utc = () => new Date().toISOString().slice(11, 19);
 const VIEWS = ["AIRPORT VIEW", "RADAR VIEW", "WEATHER VIEW"];
 
@@ -31,12 +31,13 @@ const Ib = ({ icon, label, onClick, active }: { icon: ReactNode; label: string; 
 
 export default function GameScreen({ session, onExit, onRestart }: { session: Session; onExit: () => void; onRestart: () => void }) {
   const { s, set } = useSettings();
-  const wx = useMemo(() => wxFor(session.weather), [session.weather]);
+  const wx = useMemo(() => wxFor(session.weather), [session]); // eslint-disable-line react-hooks/exhaustive-deps  // CHANGED (was [session.weather])
   const rwy = activeRwy(wx);
-  const sim = useMemo(() => new Sim({ rwy, traffic: session.traffic }), [session]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sim = useMemo(() => new Sim({ rwy, traffic: session.traffic, wx, duration: session.duration }), [session]); // eslint-disable-line react-hooks/exhaustive-deps
   const snap = useSyncExternalStore(sim.subscribe, sim.getSnapshot);
   const flights = snap.ac;
   const score = snap.score;
+  const left = session.duration ? Math.max(0, session.duration * 60 - snap.t) : null; // null = free play
   const active = useMemo(() => ({ [rwy]: "ACTV MIX" }), [rwy]);
   const occupied = false; // runway state intentionally not shown
   const [selected, setSelected] = useState("");
@@ -130,6 +131,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
         </nav>
         <div className="absolute left-1/2 -translate-x-1/2 text-[#9bafa6] max-2xl:hidden">TWRSCORE <span className="ml-1 text-[#e5efeb]">{score.toFixed(1)}</span></div>
         <div className="ml-auto flex items-center gap-0.5">
+          <span className="mr-3 text-[#9bafa6]">{left === null ? "FREE PLAY" : <>TIME <b className="ml-1 text-[#e5efeb]">{mmss(left)}</b></>}</span>
           <Ib icon={<Bug size={14} />} label="Report bug" onClick={() => open("bug")} />
           <Ib icon={<Layers size={14} />} label={taxiways ? "Hide taxiways" : "Show taxiways"} onClick={() => setTaxiways((v) => !v)} active={taxiways} />
           <Ib icon={<Maximize size={14} />} label="Fullscreen" onClick={fullscreen} />
@@ -161,7 +163,7 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
         className={`pop-in pointer-events-none absolute inset-x-3 top-[72px] z-10 flex items-start justify-between gap-3 max-lg:hidden ${rowHide(view === 2, "up")}`}
         style={{ animationDelay: "150ms" }}
       >
-        <Schedule dep={DEPARTURES} arr={ARRIVALS} />
+        <Schedule dep={snap.board.dep} arr={snap.board.arr} />
       </div>
       <div
         className={`pop-in pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3 max-lg:hidden ${rowHide(view === 2, "down")}`}
@@ -177,13 +179,32 @@ export default function GameScreen({ session, onExit, onRestart }: { session: Se
         </div>
       )}
 
-      {paused && !modal && (
+      {paused && !modal && !snap.done && (
         <div className="fade-in fixed inset-0 z-40 grid place-items-center bg-black/70 backdrop-blur-sm">
           <div className="pop-in flex flex-col items-center gap-4">
             <h2 className="mb-2 text-sm tracking-[0.4em] text-[#6d9582]">PAUSED</h2>
             <button onClick={() => setPaused(false)} className="w-56 bg-mint py-3 text-sm font-bold tracking-[0.3em] text-[#03110c] hover:bg-[#72e5bf]">CONTINUE</button>
             <button onClick={onRestart} className="w-56 border border-[#315744] py-3 text-xs font-bold tracking-[0.3em] text-[#9bafa6] hover:text-mint">RESTART</button>
             <button onClick={onExit} className="w-56 border border-[#315744] py-3 text-xs font-bold tracking-[0.3em] text-[#9bafa6] hover:text-mint">HOME</button>
+          </div>
+        </div>
+      )}
+
+      {snap.done && (
+        <div className="fade-in fixed inset-0 z-40 grid place-items-center bg-black/80 backdrop-blur-sm">
+          <div className="pop-in flex w-72 flex-col items-center gap-4">
+            <h2 className="text-sm tracking-[0.4em] text-[#6d9582]">SESSION COMPLETE</h2>
+            <div className="mb-2 text-center">
+              <div className="text-5xl font-medium text-mint">{score.toFixed(1)}</div>
+              <div className="mt-1 text-[10px] tracking-[0.25em] text-[#9bafa6]">TWRSCORE</div>
+            </div>
+            <div className="mb-2 grid w-full grid-cols-3 border border-[#1c3b2d] bg-[#0a1511] py-3 text-center text-[10px] tracking-[0.2em] text-[#9bafa6]">
+              <div><b className="block text-lg text-[#e5efeb]">{snap.stats.dep}</b>DEPARTED</div>
+              <div><b className="block text-lg text-[#e5efeb]">{snap.stats.arr}</b>LANDED</div>
+              <div><b className="block text-lg text-[#e5efeb]">{snap.stats.ga}</b>GO-AROUNDS</div>
+            </div>
+            <button onClick={onRestart} className="w-full bg-mint py-3 text-sm font-bold tracking-[0.3em] text-[#03110c] hover:bg-[#72e5bf]">RESTART</button>
+            <button onClick={onExit} className="w-full border border-[#315744] py-3 text-xs font-bold tracking-[0.3em] text-[#9bafa6] hover:text-mint">HOME</button>
           </div>
         </div>
       )}

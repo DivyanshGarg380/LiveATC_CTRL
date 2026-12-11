@@ -1,11 +1,27 @@
-import { AF, type XY } from "../data/airfield";
+import { AF, standHdg, type XY } from "../data/airfield";
 import { ARRIVALS, DEPARTURES, FLIGHTS, type Flight, type Sched } from "../data/mock";
 import { aircraftProfile } from "../lib/aircraft";
+import { comp, type Wx } from "../data/weather";
 import { dist, nearestNode, route } from "./graph";
 
 const KT = 0.514444, NM = 1852;
 const HEAVY = new Set(["B77W", "B77L", "B744", "B748", "A388", "A359", "A35K", "A333", "A332", "A339", "B788", "B789", "B78X", "B763"]);
-const TRAFFIC: Record<string, number> = { LIGHT: 1.6, NORMAL: 1, BUSY: 0.65 };
+/**
+ * Traffic presets. Every number here is something you can see in the game:
+ *  initDep  departures already sitting on stands when the session starts
+ *  reqGap   seconds between the pushback requests of those first departures
+ *  depGap   average seconds between new departures after that
+ *  arrFirst when the first arrival appears (seconds)
+ *  arrGap   average seconds between arrivals
+ * NORMAL is the old behaviour; LIGHT is about half of it, BUSY about 1.6x.
+ */
+const TRAFFIC: Record<string, { initDep: number; reqGap: number; depGap: number; arrFirst: number; arrGap: number }> = {
+  LIGHT:  { initDep: 2, reqGap: 110, depGap: 240, arrFirst: 25, arrGap: 320 },
+  NORMAL: { initDep: 6, reqGap: 60,  depGap: 110, arrFirst: 6,  arrGap: 150 },
+  BUSY:   { initDep: 8, reqGap: 35,  depGap: 70,  arrFirst: 6,  arrGap: 100 },
+};
+const TAXI_OUT = 360, ARR_NOMINAL = 385;
+const GRIP: Record<string, number> = { DRY: 1, DAMP: 0.9, WET: 0.75, "WET / STANDING WATER": 0.6 };
 
 export type Phase =
   | "AT_STAND" | "PUSH_REQ" | "PUSHBACK" | "TAXI_REQ" | "TAXI" | "HOLD_SHORT" | "LINEUP" | "LINED_UP" | "ROLL" | "AIRBORNE"
@@ -15,11 +31,14 @@ export type Ac = Flight & {
   phase: Phase; len: number; v: number;
   path: XY[]; cum: number[]; turn: number[]; s: number;
   hold: boolean; cleared: boolean; cto: boolean; said: boolean;
-  standRef: string; standP: XY; reqAt: number; since: number;
+  standRef: string; standP: XY; standH: number; reqAt: number; since: number;
   pd: number; pushed: number; d: number; along: number; holdP: XY | null;
   exit: { ref: string; p: XY; along: number } | null; exitWant: string;
 };
-export type Snap = { t: number; score: number; ac: Ac[] };
+
+export type Stats = { dep: number; arr: number; ga: number };
+export type Board = { dep: Sched[]; arr: Sched[] };
+export type Snap = { t: number; score: number; ac: Ac[]; done: boolean; stats: Stats; board: Board };
 type Msg = { t: number; who: "PLT" | "SYS"; text: string };
 
 // ---------- helpers ----------
@@ -44,18 +63,34 @@ const ALIAS: Record<string, string> = {
 
 export class Sim {
   t = 0; speed = 1; paused = false; score = 10;
+  done = false; stats: Stats = { dep: 0, arr: 0, ga: 0 }; 
   ac = new Map<string, Ac>();
   onRadio: (who: "PLT" | "SYS", text: string) => void = () => {};
   rw: { name: string; thr: XY; u: XY; hdg: number; len: number; nrm: XY; hold: { p: XY; along: number }; exits: { ref: string; p: XY; along: number }[] };
   lock: string | null = null;
-  private snap: Snap = { t: 0, score: 10, ac: [] };
+  private snap: Snap = { t: 0, score: 10, ac: [], done: false, stats: { dep: 0, arr: 0, ga: 0 }, board: { dep: [], arr: [] } };
+  private dur: number; // session length in seconds, 0 = free play
   private subs = new Set<() => void>();
   private q: Msg[] = [];
   private nDep = 0; private nArr = 0; private lastDepRoll = -999; private lastDepWake = "M";
-  private rnd: () => number; private mult: number;
+  private rnd: () => number; private cfg: (typeof TRAFFIC)[string];
+  private grip: number; private taxiF: number; private head: number; private lvp: boolean; private rain: number; private dly: number;
+  private nextDep: number; private nextArr: number; private wxGo = new Map<string, string>(); // callsign -> go-around reason
+  private clock0: number; // UTC seconds-of-day when the session started (schedule board clock)
+  private dRec = new Map<string, { s: Sched; sobt: number; ob?: number; off?: number }>(); // departure: scheduled / actual off-block, airborne
+  private aRec = new Map<string, { s: Sched; eta0: number; land?: number }>();            
 
-  constructor(o: { rwy: string; traffic: string; seed?: number }) {
-    this.rnd = mulberry(o.seed ?? 7); this.mult = TRAFFIC[o.traffic] ?? 1;
+  constructor(o: { rwy: string; traffic: string; wx: Wx; duration?: number; seed?: number }) {
+    this.dur = (o.duration ?? 0) * 60;
+    { const n = new Date(); this.clock0 = n.getUTCHours() * 3600 + n.getUTCMinutes() * 60 + n.getUTCSeconds(); }
+    this.rnd = mulberry(o.seed ?? 7); this.cfg = TRAFFIC[o.traffic] ?? TRAFFIC.NORMAL;
+    this.nextDep = this.cfg.depGap; this.nextArr = this.cfg.arrFirst;
+    // weather -> sim: braking, taxi speed, low-visibility spacing, wind component on the runway
+    const w = o.wx;
+    this.grip = GRIP[w.rwy] ?? 1;
+    this.taxiF = Math.min(w.vis < 600 ? 0.6 : w.vis < 1600 ? 0.8 : 1, w.rain >= 20 ? 0.85 : 1);
+    this.lvp = w.vis < 600; this.rain = w.rain;
+    this.dly = this.lvp ? 150 : w.rain >= 20 ? 110 : w.rain > 0 ? 50 : 0; // typical weather delay per flight (s): ramp/handling, approach holding
     const r = AF.runways.find((x) => x.ref === "09/27")!;
     const [p0, p1] = r.pts as XY[];
     const [W, E] = p0[0] < p1[0] ? [p0, p1] : [p1, p0];
@@ -69,17 +104,20 @@ export class Sim {
     const exits = AF.exits.map((e) => ({ ...e, along: along(e.p), off: off(e.p) }))
       .filter((e) => e.off > 30 && e.off < 110 && e.along > 700 && e.along < len - 250).sort((a, b) => a.along - b.along);
     this.rw = { name, thr, u, hdg: hdgOf(thr, end), len, nrm, hold, exits };
+    this.head = comp({ ...w, spd: w.spd + (w.gust ? (w.gust - w.spd) / 2 : 0) }, this.rw.hdg).head; // + = headwind (kt)
+    this.sys(`SESSION ${w.name} / ${o.traffic} TRAFFIC. RWY ${name} ${w.rwy}. VIS ${w.vis >= 9999 ? "10 KM+" : w.vis + " M"}${this.lvp ? ". LOW VISIBILITY PROCEDURES" : ""}`);
   }
 
   subscribe = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f); }; };
   getSnapshot = () => this.snap;
 
   step(dtReal: number) {
-    if (!this.paused) {
+    if (!this.paused && !this.done) {
       let dt = Math.min(dtReal, 0.25) * this.speed;
       while (dt > 1e-9) { const h = Math.min(dt, 0.1); this.tick(h); dt -= h; }
+      if (this.dur && this.t >= this.dur) { this.t = this.dur; this.done = true; }
     }
-    this.snap = { t: this.t, score: this.score, ac: [...this.ac.values()].map((a) => ({ ...a })) };
+    this.snap = { t: this.t, score: this.score, ac: [...this.ac.values()].map((a) => ({ ...a })), done: this.done, stats: { ...this.stats }, board: this.board() };
     this.subs.forEach((f) => f());
   }
 
@@ -100,12 +138,13 @@ export class Sim {
     switch (verb) {
       case "PUSH":
         if (a.phase !== "PUSH_REQ" && a.phase !== "AT_STAND") return this.no(a, "not on stand");
-        a.phase = "PUSHBACK"; a.pushed = 0; return this.say(a, "pushback approved, pushing back");
+        a.phase = "PUSHBACK"; a.pushed = 0; { const d = this.dRec.get(a.callsign); if (d && d.ob === undefined) d.ob = this.t; }
+        return this.say(a, "pushback approved, pushing back");
       case "TAXI": {
         const vi = args.indexOf("VIA"), via = vi >= 0 ? args.slice(vi + 1) : [], dest = (vi >= 0 ? args.slice(0, vi) : args)[0];
         if (a.kind === "DEP") {
           if (!["TAXI_REQ", "TAXI", "HOLD_SHORT"].includes(a.phase)) return this.no(a, "not ready for taxi");
-          if (dest && /^\d\d$/.test(dest) && dest !== r.name) return this.no(a, `runway ${dest} not active`);
+          if (dest) { const s = this.spots().find((x) => x.ref === dest); if (s && !this.taken(s.ref)) { a.standRef = s.ref; a.standP = s.p; a.standH = standHdg(s); a.parking = s.ref; } }
           const rt = route(nearestNode([a.x, a.y]), nearestNode(r.hold.p), via);
           if (!rt) return this.no(a, "no route");
           this.setPath(a, trimEnd([[a.x, a.y], ...rt], a.len / 2 + 8));
@@ -116,8 +155,9 @@ export class Sim {
         if (dest) { const s = this.spots().find((x) => x.ref === dest); if (s && !this.taken(s.ref)) { a.standRef = s.ref; a.standP = s.p; a.parking = s.ref; } }
         const rt = route(nearestNode([a.x, a.y]), nearestNode(a.standP), via);
         if (!rt) return this.no(a, "no route");
-        const last = rt[rt.length - 1], h = hdgOf(last, a.standP), f = fwd(h);
-        this.setPath(a, [[a.x, a.y], ...rt, [a.standP[0] - f[0] * a.len * 0.4, a.standP[1] - f[1] * a.len * 0.4]]);
+        const f = fwd(a.standH), park: XY = [a.standP[0] - f[0] * a.len * 0.4, a.standP[1] - f[1] * a.len * 0.4];
+        const run = clamp(dist(rt[rt.length - 1], park), 12, 45), lead: XY = [park[0] - f[0] * run, park[1] - f[1] * run];
+        this.setPath(a, [[a.x, a.y], ...rt, lead, park]);
         a.phase = "TAXI_IN"; a.hold = false; a.route = via.join(" ");
         return this.say(a, `taxi to stand ${a.standRef}${via.length ? " via " + via.join(" ") : ""}`);
       }
@@ -126,12 +166,12 @@ export class Sim {
       case "LU": {
         if (a.phase !== "HOLD_SHORT") return this.no(a, "not holding short");
         if (this.lock && this.lock !== a.callsign) return this.no(a, "runway occupied");
-        if (nearestFinal() < 3000) return this.no(a, "traffic on short final");
+        if (nearestFinal() < (this.lvp ? 5500 : 3000)) return this.no(a, "traffic on short final");
         this.lock = a.callsign; this.enterRunway(a); return this.say(a, `line up and wait runway ${r.name}`);
       }
       case "CTO": {
         if (!["HOLD_SHORT", "LINEUP", "LINED_UP"].includes(a.phase)) return this.no(a, "not at the runway");
-        if (nearestFinal() < 4500) return this.no(a, "traffic on short final");
+        if (nearestFinal() < (this.lvp ? 7500 : 4500)) return this.no(a, "traffic on short final");
         if (a.phase === "HOLD_SHORT") { if (this.lock) return this.no(a, "runway occupied"); this.lock = a.callsign; this.enterRunway(a); }
         a.cto = true; return this.say(a, `cleared for takeoff runway ${r.name}`);
       }
@@ -169,32 +209,84 @@ export class Sim {
     return {
       callsign: s.callsign, type: s.type, wake: HEAVY.has(s.type) ? "H" : "M", kind, status: "", parking: "", time: "", route: "", sid,
       rwy: this.rw.name, gs: 0, alt: 39, x: 0, y: 0, hdg: 0, phase: "AT_STAND", len: aircraftProfile(s.type)?.length ?? 38, v: 0,
-      path: [], cum: [0], turn: [], s: 0, hold: false, cleared: false, cto: false, said: false, standRef: "", standP: [0, 0], reqAt: 0,
+      path: [], cum: [0], turn: [], s: 0, hold: false, cleared: false, cto: false, said: false, standRef: "", standP: [0, 0], standH: 0, reqAt: 0,
       since: this.t, pd: 0, pushed: 0, d: 0, along: 0, holdP: null, exit: null, exitWant: "",
     };
   }
+  
+    private wxDelay() { return this.dly * (0.5 + this.rnd()); } // 0 in good weather
   private spawn() {
-    const m = this.mult;
-    for (;;) { // departures start at their stand
-      const n = this.nDep, at = n < 6 ? 0 : (n - 5) * 110 * m, req = n < 6 ? 12 + n * 60 * m : at + 15;
-      if (this.t < at) break;
+    const c = this.cfg, jit = () => 0.8 + 0.4 * this.rnd();
+    // departures start at their stand: the first `initDep` are there from t=0, then one every ~depGap
+    while (this.nDep < c.initDep || this.t >= this.nextDep) {
+      const n = this.nDep, init = n < c.initDep, sobt = init ? 12 + n * c.reqGap : this.t + 15; // planned off-block time
       const s = this.sched(DEPARTURES, n), sp = this.pick(s.spot);
       if (!sp) break;
-      const a = this.base(s, "DEP"), node = nearestNode(sp.p), h = hdgOf(this.nodeP(node), sp.p), f = fwd(h);
-      Object.assign(a, { standRef: sp.ref, standP: sp.p, parking: sp.ref, hdg: h, x: sp.p[0] - f[0] * a.len * 0.4, y: sp.p[1] - f[1] * a.len * 0.4, reqAt: req });
-      a.pd = clamp(dist(sp.p, this.nodeP(node)) + 10, 20, 80);
-      this.ac.set(a.callsign, a); this.nDep++;
+      const a = this.base(s, "DEP"), h = standHdg(sp), f = fwd(h); // park nose-in, exactly like the stand is drawn
+      // weather delays the actual pushback request (ramp / handling), the board shows it against the plan
+      Object.assign(a, { standRef: sp.ref, standP: sp.p, standH: h, parking: sp.ref, hdg: h, x: sp.p[0] - f[0] * a.len * 0.4, y: sp.p[1] - f[1] * a.len * 0.4, reqAt: sobt + this.wxDelay() });
+      a.pd = this.pushDist([a.x, a.y], h); // straight back, stop on the taxiway centreline
+      this.ac.set(a.callsign, a); this.nDep++; this.dRec.set(a.callsign, { s, sobt });
+      if (!init) this.nextDep = this.t + c.depGap * jit();
     }
-    for (;;) { // arrivals appear on final, 18 NM out
-      const n = this.nArr, at = 6 + n * 150 * m;
-      if (this.t < at) break;
-      const s = this.sched(ARRIVALS, n), sp = this.pick(s.spot);
+    while (this.t >= this.nextArr) { // arrivals appear on final, ~18 NM out (further out = held, when the weather is bad)
+      const s = this.sched(ARRIVALS, this.nArr), sp = this.pick(s.spot);
       const a = this.base(s, "ARR");
-      Object.assign(a, { phase: "FINAL", d: 33000, hdg: this.rw.hdg, standRef: sp?.ref ?? "", standP: sp?.p ?? [0, 0], parking: sp?.ref ?? "" });
+      Object.assign(a, { phase: "FINAL", d: 33000 + this.wxDelay() * 100, hdg: this.rw.hdg, standRef: sp?.ref ?? "", standP: sp?.p ?? [0, 0], standH: sp ? standHdg(sp) : 0, parking: sp?.ref ?? "" });
       this.ac.set(a.callsign, a); this.nArr++;
-      this.say(a, `${s.from} inbound, 18 miles final runway ${this.rw.name}`, 0);
+      this.aRec.set(a.callsign, { s, eta0: this.t + ARR_NOMINAL / (1 - this.head / 150) });
+      this.nextArr = this.t + c.arrGap * jit();
+      const k = this.rnd(); // weather go-arounds: decided now, flown when the aircraft is close to the runway
+      const why = this.lvp ? (k < 0.3 ? "no runway in sight" : "") : this.rain >= 20 ? (k < 0.15 ? "windshear alert" : "") : this.rain > 0 ? (k < 0.05 ? "unstable approach" : "") : "";
+      if (why) this.wxGo.set(a.callsign, why);
+      this.say(a, `${s.from} inbound, ${Math.round(a.d / NM)} miles final runway ${this.rw.name}`, 0);
     }
   }
+
+  // ---------- schedule board (built from the live sim, so traffic and weather show up in it) ----------
+  private board(): Board {
+    const T = this.t, c = this.cfg, c0 = this.clock0;
+    const hm = (s: number) => { const m = Math.floor((((c0 + s) % 86400) + 86400) % 86400 / 60); return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+    const dl = (s: number) => (Math.abs(s) < 10 ? "" : `${s < 0 ? "-" : "+"}${Math.floor(Math.abs(s) / 60)}:${String(Math.floor(Math.abs(s) % 60)).padStart(2, "0")}`);
+    const dur = (from: string) => (60 + ([...from].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 5) * 45) * 60; // fake flight time for the origin's off-block
+    const dep: { k: number; r: Sched }[] = [], arr: { k: number; r: Sched }[] = [];
+
+    for (const [cs, d] of this.dRec) {
+      const a = this.ac.get(cs); if (!a) { this.dRec.delete(cs); continue; }
+      const est = d.off ?? Math.max((d.ob ?? Math.max(T, d.sobt)) + TAXI_OUT, T + 20);
+      const spot = d.s.spot.replace(/^(STAND|GATE|BAY)\s+/, "") === a.standRef || !a.standRef ? d.s.spot : `STAND ${a.standRef}`;
+      dep.push({ k: d.sobt, r: { ...d.s, spot, ob: hm(d.sobt), obD: d.ob !== undefined ? dl(d.ob - d.sobt) : T > d.sobt ? dl(T - d.sobt) : "", t: hm(est), tD: dl(est - (d.sobt + TAXI_OUT)) } });
+    }
+    for (let k = 0; k < 2; k++) { // next departures still to come
+      const s = this.sched(DEPARTURES, this.nDep + k), sobt = Math.max(T, this.nextDep) + k * c.depGap;
+      dep.push({ k: sobt, r: { ...s, ob: hm(sobt), obD: "", t: hm(sobt + TAXI_OUT), tD: "" } });
+    }
+
+    for (const [cs, r] of this.aRec) {
+      const a = this.ac.get(cs); if (!a) { this.aRec.delete(cs); continue; }
+      const est = r.land ?? (a.phase === "GO_AROUND" ? T + Math.max(0, 75 - (T - a.since)) + 280 : T + Math.max(0, a.d) / Math.max(a.v, 50));
+      arr.push({ k: r.eta0, r: { ...r.s, ob: hm(r.eta0 - dur(r.s.from)), obD: "", t: hm(est), tD: dl(est - r.eta0) } });
+    }
+    for (let k = 0; k < 2; k++) { // next arrivals still to come
+      const s = this.sched(ARRIVALS, this.nArr + k), eta = Math.max(T, this.nextArr) + k * c.arrGap + ARR_NOMINAL;
+      arr.push({ k: eta, r: { ...s, ob: hm(eta - dur(s.from)), obD: "", t: hm(eta), tD: "" } });
+    }
+    const by = (x: { k: number }, y: { k: number }) => x.k - y.k;
+    return { dep: dep.sort(by).map((x) => x.r), arr: arr.sort(by).map((x) => x.r) };
+  }
+
+  private pushDist(p: XY, h: number) {
+    const f = fwd(h), d: XY = [-f[0], -f[1]]; let best = 150;
+    for (const t of AF.taxiways) for (let i = 1; i < t.pts.length; i++) {
+      const a = t.pts[i - 1], b = t.pts[i], ex = b[0] - a[0], ey = b[1] - a[1], den = d[0] * ey - d[1] * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const wx = a[0] - p[0], wy = a[1] - p[1], tt = (wx * ey - wy * ex) / den, u = (wx * d[1] - wy * d[0]) / den;
+      if (u >= 0 && u <= 1 && tt > 12 && tt < best) best = tt;
+    }
+    if (best < 150) return clamp(best, 15, 120);
+    return clamp(dist(p, this.nodeP(nearestNode(p))) + 5, 15, 80); // nothing straight behind it: back towards the nearest taxi node
+  }
+
   private nodeP(i: number): XY { return route(i, i)![0]; }
 
   // ---------- movement ----------
@@ -225,7 +317,7 @@ export class Sim {
     const tot = a.cum[a.cum.length - 1], rem = tot - a.s;
     if (a.path.length < 2 || rem < 0.8) { a.v = 0; a.gs = 0; return true; }
     const hLook = this.at(a, Math.min(tot, a.s + 12))[1];
-    let vmax = a.hold ? 0 : top * Math.max(0, 1 - Math.abs(angDiff(hLook, a.hdg)) / 75);
+    let vmax = a.hold ? 0 : top * this.taxiF * Math.max(0, 1 - Math.abs(angDiff(hLook, a.hdg)) / 75);
     for (let i = 1; i < a.cum.length - 1; i++) {
       const d = a.cum[i] - a.s; if (d < 0) continue; if (d > 160) break;
       if (a.turn[i] > 20) vmax = Math.min(vmax, Math.sqrt(3.5 * 3.5 + 2 * 1.2 * d));
@@ -244,12 +336,12 @@ export class Sim {
     this.setPath(a, [[a.x, a.y], hp, foot]); a.phase = "LINEUP"; a.hold = false; a.said = false; a.along = al;
   }
   private goAround(a: Ac, why: string, penal = true) {
-    a.phase = "GO_AROUND"; a.since = this.t; a.cleared = false; a.cto = false;
+    a.phase = "GO_AROUND"; a.since = this.t; a.cleared = false; a.cto = false; this.stats.ga++;
     this.say(a, `going around, ${why}`, 0.3);
     if (penal) this.penalty(0.3, `GO-AROUND ${a.callsign}: ${why.toUpperCase()}`);
   }
   private pickExit(a: Ac) {
-    const ex = this.rw.exits, need = 300 + (HEAVY.has(a.type) ? 1250 : 1050);
+    const ex = this.rw.exits, need = 300 + (HEAVY.has(a.type) ? 1250 : 1050) / this.grip;
     const want = a.exitWant && ex.find((e) => e.ref === a.exitWant && e.along > a.along + 650);
     return want || ex.find((e) => e.along >= need) || ex[ex.length - 1];
   }
@@ -281,7 +373,7 @@ export class Sim {
         }
         case "ROLL": {
           a.v += 1.5 * dt; a.along += a.v * dt; const p = pos(); a.x = p[0]; a.y = p[1]; a.hdg = r.hdg; a.gs = a.v / KT;
-          if (a.v >= (HEAVY.has(a.type) ? 160 : 146) * KT) { a.phase = "AIRBORNE"; a.alt = 60; }
+          if (a.v >= ((HEAVY.has(a.type) ? 160 : 146) - this.head) * KT) { a.phase = "AIRBORNE"; a.alt = 60; this.stats.dep++; const d = this.dRec.get(a.callsign); if (d) d.off = this.t; }
           break;
         }
         case "AIRBORNE": {
@@ -293,18 +385,20 @@ export class Sim {
         }
         case "FINAL": {
           const nm = a.d / NM, vapp = HEAVY.has(a.type) ? 150 : 138;
-          a.gs = nm > 14 ? 200 : nm > 4 ? vapp + ((nm - 4) * (200 - vapp)) / 10 : vapp; a.v = a.gs * KT;
+          const ias = nm > 14 ? 200 : nm > 4 ? vapp + ((nm - 4) * (200 - vapp)) / 10 : vapp;
+          a.gs = Math.max(60, ias - this.head); a.v = a.gs * KT;
           a.d -= a.v * dt; a.alt = 39 + clamp(a.d, 0, 32000) * 0.172; a.hdg = r.hdg;
           a.x = r.thr[0] - r.u[0] * a.d; a.y = r.thr[1] - r.u[1] * a.d;
-          if (a.d < 1500 && !a.cleared) this.goAround(a, "no landing clearance");
+          if (a.d < 1800 && this.wxGo.has(a.callsign)) { const why = this.wxGo.get(a.callsign)!; this.wxGo.delete(a.callsign); this.goAround(a, why, false); }
+          else if (a.d < 1500 && !a.cleared) this.goAround(a, "no landing clearance");
           else if (a.d < 1200 && this.lock && this.lock !== a.callsign) this.goAround(a, "runway occupied");
           else if (a.d <= -300) {
-            this.lock = a.callsign; a.phase = "LANDING"; a.along = 300; a.alt = 39; a.exit = this.pickExit(a);
+            this.lock = a.callsign; a.phase = "LANDING"; a.along = 300; a.alt = 39; a.exit = this.pickExit(a); this.stats.arr++; { const r2 = this.aRec.get(a.callsign); if (r2) r2.land = this.t; }
           }
           break;
         }
         case "LANDING": {
-          a.v = Math.max(14, a.v - (HEAVY.has(a.type) ? 2.2 : 2.5) * dt); a.along += a.v * dt;
+          a.v = Math.max(14, a.v - (HEAVY.has(a.type) ? 2.2 : 2.5) * this.grip * dt); a.along += a.v * dt;
           const p = pos(); a.x = p[0]; a.y = p[1]; a.gs = a.v / KT;
           if (!a.exit || (a.exitWant && a.exit.ref !== a.exitWant)) a.exit = this.pickExit(a);
           const ex = a.exit;
@@ -321,7 +415,7 @@ export class Sim {
           if (done) { if (this.lock === a.callsign) this.lock = null; a.phase = "TAXI_IN_REQ"; this.say(a, "request taxi to stand", 1); }
           break;
         }
-        case "TAXI_IN": if (this.ground(a, dt, 10)) { a.phase = "PARKED"; a.since = this.t; a.hdg = hdgOf(a.path[a.path.length - 2], a.standP); this.say(a, "on stand, thank you", 0.5); } break;
+        case "TAXI_IN": if (this.ground(a, dt, 10)) { a.phase = "PARKED"; a.since = this.t; a.hdg = a.standH; this.say(a, "on stand, thank you", 0.5); } break;
         case "PARKED": if (this.t - a.since > 150) this.ac.delete(a.callsign); break;
         case "GO_AROUND": {
           a.v = 150 * KT; a.gs = 150; a.alt += 25 * dt; a.d -= a.v * dt;

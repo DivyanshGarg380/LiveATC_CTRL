@@ -266,8 +266,8 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
     return () => window.removeEventListener("keydown", k);
   }, [onBack]);
 
-  const start = (sandbox: boolean) =>
-    airport && onStart({ airport, duration: DURATION_MIN[duration], weather: WEATHER[weather], traffic: TRAFFIC[traffic], sandbox });
+  const start = () =>
+    airport && onStart({ airport, duration: DURATION_MIN[duration], weather: WEATHER[weather], traffic: TRAFFIC[traffic] });
 
   const stats: [string, string | number][] = [
     ["TAXIWAYS", AF_STATS.taxiways], ["GATES", AF_STATS.gates], ["STANDS", AF_STATS.stands], ["ELEV", "39 FT"],
@@ -311,16 +311,13 @@ export default function AirportSelect({ onBack, onStart }: { onBack: () => void;
         <Step label="TRAFFIC" opts={TRAFFIC} i={traffic} set={setTraffic} />
         <Step label="DURATION" opts={DURATION} i={duration} set={setDuration} />
         <Step label="WEATHER" opts={WEATHER} i={weather} set={setWeather} />
-        <div className="flex items-center justify-between pt-1">
+        <div className="pt-1">
           <button
             disabled={!airport}
-            onClick={() => start(false)}
-            className="bg-mint px-10 py-3 text-lg tracking-[0.35em] text-[#03110c] transition hover:bg-[#72e5bf] disabled:cursor-not-allowed disabled:bg-[#10251c] disabled:text-[#3c5a4d]"
+            onClick={start}
+            className="w-full bg-mint px-10 py-3 text-lg tracking-[0.35em] text-[#03110c] transition hover:bg-[#72e5bf] disabled:cursor-not-allowed disabled:bg-[#10251c] disabled:text-[#3c5a4d]"
           >
             START
-          </button>
-          <button disabled={!airport} onClick={() => start(true)} className="px-6 text-xs font-bold tracking-[0.25em] text-[#9bafa6] hover:text-mint disabled:text-[#3c5a4d]">
-            SANDBOX
           </button>
         </div>
       </section>
