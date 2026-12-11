@@ -32,9 +32,9 @@ const SLOTS: [number, number][] = [[14, -46], [14, 8], [-102, -46], [-102, 8], [
 type Box = { x: number; y: number; w: number; h: number };
 const hit = (a: Box, b: Box) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
-type T = Target & { tower: boolean };
+type T = Target & { tower: boolean; ours: boolean };
 
-export default function RadarView({ flights, selected, onSelect }: { flights: Flight[]; selected: string; onSelect: (c: string) => void }) {
+export default function RadarView({ flights, selected, onSelect }: { flights: (Flight & { ours?: boolean })[]; selected: string; onSelect: (c: string) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [sz, setSz] = useState({ w: 1200, h: 700 });
   const [view, setView] = useState<View>({ range: RANGE, x: 0, y: 0 }); // range = NM top-to-centre, x/y = pan in px
@@ -81,7 +81,7 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
   // every airborne aircraft from the sim (tower-view metres → radar NM)
   const targets: T[] = flights.filter((f) => f.alt > 120).map((f) => {
     const n = mToNM(f.x, f.y);
-    return { callsign: f.callsign, type: f.type, x: n.x, y: n.y, hdg: f.hdg, gs: f.gs, alt: f.alt, tower: f.alt < 3000 };
+    return { callsign: f.callsign, type: f.type, x: n.x, y: n.y, hdg: f.hdg, gs: f.gs, alt: f.alt, tower: f.alt < 3000, ours: f.ours !== false };
   });
 
   /* ---------- data block declutter: selected first, then first free slot ---------- */
@@ -188,7 +188,7 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
         {/* targets */}
         {laid.map(({ t, x, y, o, b }) => {
           const on = t.callsign === selected;
-          const col = on ? "#ffe07a" : t.tower ? "#ffffff" : "#9fd8ea";
+          const col = !t.ours ? "#6f8794" : on ? "#ffe07a" : t.tower ? "#ffffff" : "#9fd8ea"; // handed off: dim, not ours any more
           const [dx, dy] = dir(t.hdg);
           const step = t.gs / 300; // NM covered in 12 s
           const vec = t.gs / 60; // 1-minute predicted track, NM
@@ -197,7 +197,7 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
           const tx = right ? b.x + 3 : b.x + BW - 3, anchor = right ? "start" : "end";
           const txt = { stroke: "#050a08", strokeWidth: 3, paintOrder: "stroke", textAnchor: anchor } as const;
           return (
-            <g key={t.callsign} className="cursor-pointer" onClick={() => onSelect(t.callsign)}>
+            <g key={t.callsign} className={t.ours ? "cursor-pointer" : "pointer-events-none"} opacity={t.ours ? 1 : 0.7} onClick={() => t.ours && onSelect(t.callsign)}>
               <circle cx={x} cy={y} r={16} fill="transparent" />
 
               {[1, 2, 3, 4, 5].map((i) => {
@@ -207,12 +207,12 @@ export default function RadarView({ flights, selected, onSelect }: { flights: Fl
               <line x1={x} y1={y} x2={x + dx * vec * k} y2={y - dy * vec * k} stroke={col} strokeOpacity={0.55} />
 
               <line x1={x} y1={y} x2={lx} y2={ly} stroke={col} strokeOpacity={0.35} />
-              {on && <rect x={x - 9} y={y - 9} width={18} height={18} fill="none" stroke={col} strokeOpacity={0.8} />}
+              {on && t.ours && <rect x={x - 9} y={y - 9} width={18} height={18} fill="none" stroke={col} strokeOpacity={0.8} />}
               <rect x={x - 3} y={y - 3} width={6} height={6} fill={col} />
 
               <text x={tx} y={b.y + 12} fontSize={12.5} fontWeight={700} fill={col} {...txt}>{t.callsign}</text>
               <text x={tx} y={b.y + 26} fontSize={11} fill={on ? "#ffe07a" : "#a8c7d6"} {...txt}>{fl(t.alt)}  {Math.round(t.gs)}</text>
-              <text x={tx} y={b.y + 39} fontSize={9.5} letterSpacing={0.8} fill="#5f7d72" {...txt}>{t.type}</text>
+              <text x={tx} y={b.y + 39} fontSize={9.5} letterSpacing={0.8} fill="#5f7d72" {...txt}>{t.ours ? t.type : "DEP"}</text>
             </g>
           );
         })}
