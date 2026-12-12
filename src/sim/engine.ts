@@ -143,7 +143,7 @@ export class Sim {
       while (dt > 1e-9) { const h = Math.min(dt, 0.1); this.tick(h); dt -= h; }
       if (this.dur && this.t >= this.dur) { this.t = this.dur; this.done = true; }
     }
-    this.snap = { t: this.t, score: this.score, ac: [...this.ac.values()].map((a) => ({ ...a })), done: this.done, stats: { ...this.stats }, board: this.board() };
+    this.snap = { t: this.t, score: this.score, ac: [...this.ac.values()].map((a) => ({ ...a, alt: Math.round(a.alt), gs: Math.round(a.gs) })), done: this.done, stats: { ...this.stats }, board: this.board() };
     this.subs.forEach((f) => f());
   }
 
@@ -159,6 +159,15 @@ export class Sim {
     return al > -60 && al < r.len + 60 && la < m;
   }
   private busy(except: Ac) { return [...this.ac.values()].some((b) => b !== except && GROUND_PH.includes(b.phase) && this.strip(b)); }
+  /** is another aircraft on the strip between `lo` and `hi` metres from the threshold? (position matters: a landing aircraft already past the entry point is no conflict) */
+  private busyAt(except: Ac, lo: number, hi: number) {
+    const r = this.rw;
+    return [...this.ac.values()].some((b) => {
+      if (b === except || !GROUND_PH.includes(b.phase) || !this.strip(b)) return false;
+      const al = (b.x - r.thr[0]) * r.u[0] + (b.y - r.thr[1]) * r.u[1];
+      return al >= lo && al <= hi;
+    });
+  }
   private finalNear(m: number) { return [...this.ac.values()].some((b) => b.phase === "FINAL" && b.d < m); }
   private parked(except: Ac): XY[] { return [...this.ac.values()].filter((b) => b !== except && ["AT_STAND", "PUSH_REQ", "PARKED"].includes(b.phase)).map((b) => [b.x, b.y] as XY); }
 
@@ -184,6 +193,7 @@ export class Sim {
         // natural phrasing: "TAXI TO RWY 27 VIA N, HOLD SHORT N3" (commas and filler words are ignored)
         const toks = args.map((t) => t.replace(/[,.;:]/g, "")).filter((t) => t && !["TO", "RWY", "RUNWAY", "TWY", "TAXIWAY", "OF", "AND", "THE", "POINT", "POSITION"].includes(t));
         for (const t of toks) {
+          if (/^(RWY)?\d\d[LRC]?$/.test(t)) { const n = t.replace(/^RWY/, ""); if (mode === "dest" && !dest) dest = n; continue; } // "RWY14" in a route = crossing it, nothing to look up
           if (t === "VIA") mode = "via";
           else if (t === "HS" || t === "HOLDSHORT" || t === "HOLD" || t === "SHORT") mode = "hs";
           else if (mode === "via") via.push(t); else if (mode === "hs") hs = t; else if (!dest) dest = t;
@@ -203,9 +213,7 @@ export class Sim {
           }
           if (r.len - hold.along < (HEAVY.has(a.type) ? 2400 : 1700)) return this.no(a, `${hold.ref} is too short for departure`);
           const rt = route(nearestNode([a.x, a.y]), nearestNode(hold.p), via, this.parked(a));
-          if (!rt) return this.no(a, "no route");
-          const miss = via.find((v) => graphRefs.has(v) && !rt.refs.includes(v));
-          if (miss) return this.no(a, `cannot taxi via ${miss}`);
+          if (!rt) return this.no(a, `cannot join ${via.join(" ")} to the holding point`);
           this.setPath(a, trimEnd(dedupe([[a.x, a.y], ...rt.pts]), a.len / 2 + 8));
           a.phase = "TAXI"; a.hold = false; a.lu = false; a.route = rt.refs.join(" "); a.holdP = rt.pts[rt.pts.length - 1]; a.holdAlong = hold.along;
           return this.say(a, `taxi runway ${r.name} via ${rt.refs.join(" ") || "direct"}, hold short ${hold.ref}`);
@@ -214,8 +222,6 @@ export class Sim {
         if (dest) { const s = this.spots().find((x) => x.ref === dest); if (s && !this.taken(s.ref)) { a.standRef = s.ref; a.standP = s.p; a.standH = standHdg(s); a.parking = s.ref; } }
         const rt = route(nearestNode([a.x, a.y]), nearestNode(a.standP), via, this.parked(a));
         if (!rt) return this.no(a, "no route");
-        const miss = via.find((v) => graphRefs.has(v) && !rt.refs.includes(v));
-        if (miss) return this.no(a, `cannot taxi via ${miss}`);
         const f = fwd(a.standH), park: XY = [a.standP[0] - f[0] * a.len * 0.4, a.standP[1] - f[1] * a.len * 0.4];
         const run = clamp(dist(rt.pts[rt.pts.length - 1], park), 12, 45), lead: XY = [park[0] - f[0] * run, park[1] - f[1] * run];
         this.setPath(a, dedupe([[a.x, a.y], ...rt.pts, lead, park]));
@@ -413,7 +419,7 @@ export class Sim {
   }
   /** room for a missed approach at its turn onto final: 3 NM ahead, 4.5 NM behind */
   private slotFree(a: Ac) {
-    const t = dist([a.x, a.y], a.wps[4]) / 82 + 30;
+    const t = dist([a.x, a.y], a.wps[4]) / 95 + 30;
     return ![...this.ac.values()].some((f) => {
       if (f === a) return false;
       if (f.phase === "GO_AROUND") return f.wi >= 4;
@@ -471,7 +477,7 @@ export class Sim {
         case "LINEUP":
           if (!(a.pen & 1) && this.strip(a)) { // first crossing of the runway edge
             a.pen |= 1;
-            if (this.busy(a)) this.penalty(1, `RUNWAY INCURSION ${a.callsign}: RUNWAY OCCUPIED`);
+            if (this.busyAt(a, a.along - 250, a.along + 250)) this.penalty(1, `RUNWAY INCURSION ${a.callsign}: TRAFFIC AT THE ENTRY POINT`);
             else if (this.finalNear(1800)) this.penalty(1, `${a.callsign} LINED UP WITH TRAFFIC ON SHORT FINAL`);
           }
           if (this.ground(a, dt, 6)) a.phase = "LINED_UP";
@@ -483,7 +489,7 @@ export class Sim {
             if (a.cto) {
               a.phase = "ROLL"; a.v = 0; a.since = this.t;
               const gap = this.t - this.lastDepRoll, need = this.lastDepWake === "H" ? 120 : 60;
-              if (this.busy(a)) this.penalty(1, `${a.callsign} TOOK OFF ONTO OCCUPIED RUNWAY`);
+              if (this.busyAt(a, a.along - 100, r.len + 60)) this.penalty(1, `${a.callsign} TOOK OFF WITH TRAFFIC ON THE RUNWAY AHEAD`);
               else if (this.finalNear(2000)) this.penalty(0.5, `${a.callsign} DEPARTED WITH TRAFFIC ON SHORT FINAL`);
               if (gap < need) this.penalty(0.2, `WAKE SEPARATION ${a.callsign}: ${Math.round(gap)}s < ${need}s`);
               this.lastDepRoll = this.t; this.lastDepWake = a.wake; this.say(a, `rolling runway ${r.name}`, 0.3);
@@ -503,12 +509,12 @@ export class Sim {
           const vt = a.alt < 1500 ? 165 : a.alt < 3000 ? 190 : a.alt < 10000 ? 250 : a.alt < 20000 ? 300 : 330; // 250 kt below FL100
           a.v += clamp(vt * KT - a.v, -1.5 * dt, 1.1 * dt); a.gs = a.v / KT;
           a.alt = Math.min(a.tgtAlt, a.alt + ((a.alt < 3000 ? 2800 : a.alt < 10000 ? 2400 : a.alt < 20000 ? 1800 : 1300) / 60) * dt);
-          if (a.alt < 400) { const f = fwd(a.hdg); a.x += f[0] * a.v * dt; a.y += f[1] * a.v * dt; }
+          if (a.alt < 400 || a.ours) { const f = fwd(a.hdg); a.x += f[0] * a.v * dt; a.y += f[1] * a.v * dt; } // runway heading until they leave the tower's airspace
           else {
             this.fly(a, dt, a.wps[a.wi]);
             if (a.wi < a.wps.length - 1 && dist([a.x, a.y], a.wps[a.wi]) < 2500) a.wi++;
           }
-          if (a.ours && a.alt >= 1500 && Math.hypot(a.x, a.y) > 6000) this.handoff(a);
+          if (a.ours && a.alt >= 2500 && Math.hypot(a.x, a.y) > 9000) this.handoff(a);
           if (Math.hypot(a.x, a.y) > 85000) this.ac.delete(a.callsign);
           break;
         }
@@ -525,7 +531,7 @@ export class Sim {
           a.x = r.thr[0] - r.u[0] * a.d + r.left[0] * a.lat; a.y = r.thr[1] - r.u[1] * a.d + r.left[1] * a.lat;
           if (a.d < 1800 && this.wxGo.has(a.callsign)) { const why = this.wxGo.get(a.callsign)!; this.wxGo.delete(a.callsign); this.goAround(a, why, false); }
           else if (a.d < 1500 && !a.cleared) this.goAround(a, "no landing clearance");
-          else if (a.d < 1200 && this.busy(a)) this.goAround(a, "runway occupied");
+          else if (a.d < 1200 && this.busyAt(a, -200, 2200)) this.goAround(a, "runway occupied");
           else if (a.d <= -300) {
             a.phase = "LANDING"; a.along = 300; a.alt = 39; a.lat = 0; a.exit = this.pickExit(a); this.stats.arr++; { const r2 = this.aRec.get(a.callsign); if (r2) r2.land = this.t; }
           }
@@ -552,7 +558,8 @@ export class Sim {
         case "TAXI_IN": if (this.ground(a, dt, 10)) { a.phase = "PARKED"; a.since = this.t; a.hdg = a.standH; this.say(a, "on stand, thank you", 0.5); } break;
         case "PARKED": if (this.t - a.since > 150) this.ac.delete(a.callsign); break;
         case "GO_AROUND": {
-          a.v += clamp(82 - a.v, -1.5 * dt, 1.5 * dt); a.gs = a.v / KT;
+          const vt = a.wi === 0 && a.alt < 1500 ? 155 : a.wi >= 4 ? 175 : 200; // Vapp+15 until clean, then circuit speed, slow for base/final
+          a.v += clamp(vt * KT - a.v, -1.2 * dt, 1.5 * dt); a.gs = a.v / KT;
           if (a.wi < 4) {
             a.alt = Math.min(3000, a.alt + (a.alt < 1500 ? 33 : 25) * dt);
             this.fly(a, dt, a.wps[a.wi]);

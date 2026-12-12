@@ -51,28 +51,53 @@ export function nearestNode(p: XY): number {
   return best;
 }
 
+const refNodes = new Map<string, number[]>();
+nodes.forEach((n, i) => n.edges.forEach((e) => { if (e.ref) { const a = refNodes.get(e.ref) ?? []; if (!a.includes(i)) a.push(i); refNodes.set(e.ref, a); } }));
+
 /**
- * A*. Cleared taxiways (`via`) are strongly preferred, other named taxiways and unnamed apron lanes are discouraged,
- * stand lead-ins and lanes next to parked aircraft are almost never used. Returns the points plus the taxiway refs actually used.
+ * cheapest path from `from` to any node in `goals`. Cleared taxiways are cheap, other named taxiways cost extra,
+ * stand lanes / parked aircraft are avoided. With `need`, the aircraft must actually travel along that taxiway to finish the leg.
  */
-export function route(from: number, to: number, via: string[] = [], avoid: XY[] = []): { pts: XY[]; refs: string[] } | null {
-  const g = new Map<number, number>([[from, 0]]), prev = new Map<number, [number, string | undefined]>(), open = new Set([from]);
-  const h = (n: number) => dist(nodes[n].p, nodes[to].p);
+function leg(from: number, goals: Set<number>, via: Set<string>, avoid: XY[], need?: string): { ids: number[]; refs: (string | undefined)[] } | null {
+  const k0 = from * 2, g = new Map<number, number>([[k0, 0]]), prev = new Map<number, [number, string | undefined]>(), open = new Set([k0]), done = new Set<number>();
   while (open.size) {
     let cur = -1, best = Infinity;
-    for (const n of open) { const f = g.get(n)! + h(n); if (f < best) { best = f; cur = n; } }
-    if (cur === to) {
-      const ids = [to], refs: string[] = [];
-      while (prev.has(ids[0])) { const [p, r] = prev.get(ids[0])!; if (r && refs[0] !== r) refs.unshift(r); ids.unshift(p); }
-      return { pts: ids.map((i) => nodes[i].p), refs };
+    for (const n of open) { const f = g.get(n)!; if (f < best) { best = f; cur = n; } }
+    const node = cur >> 1, flag = cur & 1;
+    if (goals.has(node) && (!need || flag)) {
+      const ids = [node], refs: (string | undefined)[] = []; let k = cur;
+      while (prev.has(k)) { const [p, r] = prev.get(k)!; refs.unshift(r); ids.unshift(p >> 1); k = p; }
+      return { ids, refs };
     }
-    open.delete(cur);
-    for (const e of nodes[cur].edges) {
-      const m = e.ref && via.includes(e.ref) ? 0.3 : via.length ? (e.ref ? 3 : 1.6) : 1;
-      const mid: XY = [(nodes[cur].p[0] + nodes[e.to].p[0]) / 2, (nodes[cur].p[1] + nodes[e.to].p[1]) / 2];
-      const c = g.get(cur)! + e.len * m * (e.st ? 6 : 1) * (avoid.some((q) => dist(q, mid) < 40) ? 12 : 1); // keep wings clear of parked aircraft
-      if (c < (g.get(e.to) ?? Infinity)) { g.set(e.to, c); prev.set(e.to, [cur, e.ref]); open.add(e.to); }
+    open.delete(cur); done.add(cur);
+    for (const e of nodes[node].edges) {
+      const nk = e.to * 2 + (need && e.ref === need ? 1 : 0);
+      if (done.has(nk)) continue;
+      const named = e.ref && !e.ref.startsWith("Apron");
+      const m = e.ref && via.has(e.ref) ? 0.25 : via.size ? (named ? 2.5 : 1.3) : 1;
+      const mid: XY = [(nodes[node].p[0] + nodes[e.to].p[0]) / 2, (nodes[node].p[1] + nodes[e.to].p[1]) / 2];
+      const c = g.get(cur)! + e.len * m * (e.st ? 6 : 1) * (avoid.some((q) => dist(q, mid) < 40) ? 12 : 1);
+      if (c < (g.get(nk) ?? Infinity)) { g.set(nk, c); prev.set(nk, [cur, e.ref]); open.add(nk); }
     }
   }
   return null;
+}
+
+/**
+ * The route the controller gave: visit every taxiway in `via` in that order, then go on to `to`.
+ * The controller is in charge, so this only fails when the taxiways physically cannot be joined.
+ */
+export function route(from: number, to: number, via: string[] = [], avoid: XY[] = []): { pts: XY[]; refs: string[] } | null {
+  const vs = new Set(via), ids = [from], refs: string[] = [];
+  let cur = from;
+  const add = (r: { ids: number[]; refs: (string | undefined)[] }) => {
+    for (const x of r.refs) if (x && refs[refs.length - 1] !== x) refs.push(x);
+    ids.push(...r.ids.slice(1)); cur = r.ids[r.ids.length - 1];
+  };
+  for (const v of via) {
+    const set = refNodes.get(v); if (!set) return null;
+    const r = leg(cur, new Set(set), vs, avoid, v); if (!r) return null; add(r);
+  }
+  const r = leg(cur, new Set([to]), vs, avoid); if (!r) return null; add(r);
+  return { pts: ids.map((i) => nodes[i].p), refs };
 }
